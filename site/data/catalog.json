@@ -8780,6 +8780,15 @@
           "scholar": true
         },
         {
+          "title": "Virtual-time-enabled Mininet for Scalable and Accurate Programmable Network Emulation",
+          "year": 2023,
+          "url": "https://kjincs.github.io/research/publication.html",
+          "track": "Lab bibliography",
+          "people": [
+            "kevin"
+          ]
+        },
+        {
           "title": "Cyber-physical simulation testbed for madiot attack detection and mitigation",
           "year": 2022,
           "url": "https://scholar.google.com/scholar?q=%22Cyber-physical+simulation+testbed+for+madiot+attack+detection+and+mitigation%22",
@@ -8839,7 +8848,8 @@
         "pages": 10,
         "note": "full papers, excluding references and appendices",
         "source": "https://sigsim.acm.org/conf/pads/2027/blog/ifa/"
-      }
+      },
+      "location": "Atlanta, GA, USA"
     },
     {
       "id": "wsc",
@@ -8872,12 +8882,58 @@
             "kevin"
           ],
           "scholar": true
+        },
+        {
+          "title": "Dynamic Data Driven Application Systems: Research Challenges and Opportunities",
+          "year": 2018,
+          "url": "https://kjincs.github.io/research/publication.html",
+          "track": "Lab bibliography",
+          "people": [
+            "kevin"
+          ]
+        },
+        {
+          "title": "Just-In-Time Parallel Simulation",
+          "year": 2018,
+          "url": "https://kjincs.github.io/research/publication.html",
+          "track": "Lab bibliography",
+          "people": [
+            "kevin"
+          ]
+        },
+        {
+          "title": "A Hardware-in-the-loop Emulation Testbed for High Fidelity and Reproducible Network Experiments",
+          "year": 2017,
+          "url": "https://kjincs.github.io/research/publication.html",
+          "track": "Lab bibliography",
+          "people": [
+            "kevin"
+          ]
+        },
+        {
+          "title": "ConVenus: Congestion Verification of Network Updates in Software-defined Networks",
+          "year": 2016,
+          "url": "https://kjincs.github.io/research/publication.html",
+          "track": "Lab bibliography",
+          "people": [
+            "kevin"
+          ]
+        },
+        {
+          "title": "Dynamic Data Driven Application Systems for Smart Cities and Urban Infrastructures",
+          "year": 2016,
+          "url": "https://kjincs.github.io/research/publication.html",
+          "track": "Lab bibliography",
+          "people": [
+            "kevin"
+          ]
         }
       ],
       "edition": 2027,
       "start": "2027-12-12",
       "end": "2027-12-15",
-      "location": "San Diego, California, USA"
+      "location": "San Diego, California, USA",
+      "discovery": "pending"
     },
     {
       "id": "acm-tomacs",
@@ -8929,6 +8985,15 @@
           "scholar": true
         },
         {
+          "title": "VT-IO: A Virtual Time System Enabling High-fidelity Container-based Network Emulation for I/O Intensive Applications",
+          "year": 2024,
+          "url": "https://kjincs.github.io/research/publication.html",
+          "track": "Lab bibliography",
+          "people": [
+            "kevin"
+          ]
+        },
+        {
           "title": "A scalable quantum key distribution network testbed using parallel discrete-event simulation",
           "year": 2022,
           "url": "https://scholar.google.com/scholar?q=%22A+scalable+quantum+key+distribution+network+testbed+using+parallel+discrete-event+simulation%22",
@@ -8947,6 +9012,33 @@
             "kevin"
           ],
           "scholar": true
+        },
+        {
+          "title": "Combining Simulation and Emulation Systems for Smart Grid Planning and Evaluation",
+          "year": 2018,
+          "url": "https://kjincs.github.io/research/publication.html",
+          "track": "Lab bibliography",
+          "people": [
+            "kevin"
+          ]
+        },
+        {
+          "title": "A Modeling and Simulation of Extreme-Scale Fat-Tree Networks for HPC Systems and Data Centers",
+          "year": 2017,
+          "url": "https://kjincs.github.io/research/publication.html",
+          "track": "Lab bibliography",
+          "people": [
+            "kevin"
+          ]
+        },
+        {
+          "title": "Parallel Simulation and Virtual-machine-based Emulation of Software-defined Networks",
+          "year": 2015,
+          "url": "https://kjincs.github.io/research/publication.html",
+          "track": "Lab bibliography",
+          "people": [
+            "kevin"
+          ]
         }
       ]
     },
@@ -8968,6 +9060,15 @@
             "kevin"
           ],
           "scholar": true
+        },
+        {
+          "title": "A Lightweight Container-based Virtual Time System for Software-defined Network Emulation",
+          "year": 2016,
+          "url": "https://kjincs.github.io/research/publication.html",
+          "track": "Lab bibliography",
+          "people": [
+            "kevin"
+          ]
         },
         {
           "title": "A Parallel Network Simulation and Virtual-Time-Based Network Emulation Testbed",
@@ -9034,7 +9135,8 @@
           ],
           "scholar": true
         }
-      ]
+      ],
+      "discovery": "pending"
     },
     {
       "id": "iop-qst",
@@ -9097,7 +9199,14 @@
         "smart-grid"
       ],
       "url": "https://powertech2027.com/",
-      "deadlines": [],
+      "deadlines": [
+        {
+          "kind": "paper",
+          "cycle": "",
+          "date": "2027-04-23",
+          "source": "https://powertech2027.com/call-for-papers/"
+        }
+      ],
       "publications": [
         {
           "title": "Real-time anomaly detection and classification in streaming PMU data",
@@ -9111,7 +9220,8 @@
         }
       ],
       "cfp": "https://powertech2027.com/call-for-papers/",
-      "edition": 2027
+      "edition": 2027,
+      "discovery": "found"
     },
     {
       "id": "ieee-coins",
@@ -9126,7 +9236,14 @@
         "International Conference on Omni-Layer Intelligent Systems"
       ],
       "url": "https://coinsconf.com/",
-      "deadlines": [],
+      "deadlines": [
+        {
+          "kind": "paper",
+          "cycle": "",
+          "date": "2026-04-29",
+          "source": "https://coinsconf.com/cfp/"
+        }
+      ],
       "publications": [
         {
           "title": "Bitcoin payment-channels for resource limited IoT devices",
@@ -9138,7 +9255,9 @@
           ],
           "scholar": true
         }
-      ]
+      ],
+      "cfp": "https://coinsconf.com/cfp/",
+      "discovery": "found"
     },
     {
       "id": "ieee-greentech",
@@ -9152,6 +9271,15 @@
       "url": "https://ieeegreentech.org/",
       "deadlines": [],
       "publications": [
+        {
+          "title": "A Novel AI-based Chrome Extension to Enhance User Awareness of Privacy Leakage towards Green Web Browsing",
+          "year": 2024,
+          "url": "https://haic.uark.edu/publications/",
+          "track": "Lab bibliography",
+          "people": [
+            "qinghua"
+          ]
+        },
         {
           "title": "In-Network Logging and Missing Data Recovery In PMU Networks via Programmable Data Plane Devices",
           "year": 2024,
@@ -9182,7 +9310,8 @@
           ],
           "scholar": true
         }
-      ]
+      ],
+      "discovery": "pending"
     },
     {
       "id": "mpce",
@@ -9287,7 +9416,9 @@
           ],
           "scholar": true
         }
-      ]
+      ],
+      "edition": 2026,
+      "discovery": "pending"
     },
     {
       "id": "ieee-tmc",
@@ -9329,7 +9460,14 @@
       "series": [
         "conf/iccnc"
       ],
-      "deadlines": [],
+      "deadlines": [
+        {
+          "kind": "paper",
+          "cycle": "",
+          "date": "2026-10-18",
+          "source": "https://www.conf-icnc.org/2027/cfp.html"
+        }
+      ],
       "publications": [
         {
           "title": "Safeguarding Industrial Automation: A Fuzzing Framework for PLC Control Logic",
@@ -9363,7 +9501,8 @@
         }
       ],
       "cfp": "https://www.conf-icnc.org/2027/cfp.html",
-      "edition": 2027
+      "edition": 2027,
+      "discovery": "found"
     },
     {
       "id": "icnc-cnc",
@@ -9413,7 +9552,8 @@
           ],
           "scholar": true
         }
-      ]
+      ],
+      "discovery": "unavailable"
     },
     {
       "id": "ieee-tcc",
@@ -9510,7 +9650,14 @@
       "series": [
         "conf/mass"
       ],
-      "deadlines": [],
+      "deadlines": [
+        {
+          "kind": "paper",
+          "cycle": "",
+          "date": "2026-05-24",
+          "source": "https://mass-conf.github.io/2026/callforpapers.html"
+        }
+      ],
       "publications": [
         {
           "title": "Privacy-preserving mec-enabled contextual online learning via sdn for service selection in iot",
@@ -9522,7 +9669,10 @@
           ],
           "scholar": true
         }
-      ]
+      ],
+      "cfp": "https://mass-conf.github.io/2026/callforpapers.html",
+      "edition": 2026,
+      "discovery": "found"
     },
     {
       "id": "eai-mobiquitous",
@@ -9537,7 +9687,14 @@
       "series": [
         "conf/mobiquitous"
       ],
-      "deadlines": [],
+      "deadlines": [
+        {
+          "kind": "paper",
+          "cycle": "",
+          "date": "2024-07-10",
+          "source": "https://mobiquitous.eai-conferences.org/2027/call-for-papers/"
+        }
+      ],
       "publications": [
         {
           "title": "Privacy Protection against Shoulder Surfing in Mobile Environments",
@@ -9550,7 +9707,11 @@
           "scholar": true
         }
       ],
-      "edition": 2027
+      "edition": 2027,
+      "cfp": "https://mobiquitous.eai-conferences.org/2027/call-for-papers/",
+      "start": "2027-06-25",
+      "end": "2027-06-27",
+      "discovery": "found"
     },
     {
       "id": "eai-security-safety",
@@ -9752,7 +9913,9 @@
           "scholar": true
         }
       ],
-      "cfp": "https://www.ieee-ecce.org/2027/call-for-papers/"
+      "cfp": "https://www.ieee-ecce.org/2027/call-for-papers/",
+      "edition": 2027,
+      "discovery": "pending"
     },
     {
       "id": "ieee-apec",
@@ -9786,7 +9949,8 @@
           ],
           "scholar": true
         }
-      ]
+      ],
+      "discovery": "pending"
     },
     {
       "id": "icpe-ecce-asia",
@@ -9807,7 +9971,9 @@
           ],
           "scholar": true
         }
-      ]
+      ],
+      "edition": 2027,
+      "discovery": "pending"
     },
     {
       "id": "ieee-ojpel",
@@ -9877,7 +10043,8 @@
           "scholar": true
         }
       ],
-      "cfp": "https://pcim.mesago.com/nuernberg/en/conference/call_for_papers.html"
+      "cfp": "https://pcim.mesago.com/nuernberg/en/conference/call_for_papers.html",
+      "discovery": "pending"
     },
     {
       "id": "ieee-itec-eats",
@@ -9901,7 +10068,9 @@
           ],
           "scholar": true
         }
-      ]
+      ],
+      "edition": 2027,
+      "discovery": "pending"
     },
     {
       "id": "ieee-compsac",
@@ -9916,7 +10085,14 @@
       "series": [
         "conf/compsac"
       ],
-      "deadlines": [],
+      "deadlines": [
+        {
+          "kind": "paper",
+          "cycle": "",
+          "date": "2027-01-31",
+          "source": "https://ieeecompsac.computer.org/2027/call-for-papers/"
+        }
+      ],
       "publications": [
         {
           "title": "DDAF: Deceptive Data Acquisition Framework against Stealthy Attacks in Cyber-Physical Systems",
@@ -9938,7 +10114,10 @@
           ],
           "scholar": true
         }
-      ]
+      ],
+      "cfp": "https://ieeecompsac.computer.org/2027/call-for-papers/",
+      "edition": 2027,
+      "discovery": "found"
     },
     {
       "id": "ieee-iotj",
