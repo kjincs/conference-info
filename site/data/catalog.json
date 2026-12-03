@@ -87,7 +87,8 @@
       "end": "2027-08-10",
       "series": [
         "conf/vehiclesec"
-      ]
+      ],
+      "discovery": "found"
     },
     {
       "id": "usenix-security",
@@ -145,7 +146,8 @@
       "end": "2027-08-13",
       "series": [
         "conf/uss"
-      ]
+      ],
+      "discovery": "found"
     },
     {
       "id": "securecomm",
@@ -172,6 +174,15 @@
       ],
       "publications": [
         {
+          "title": "SAFE: Secret Algebraic Fusion of Embeddings for Private Multi-Modal Biometric Authentication,",
+          "year": 2026,
+          "url": "https://haic.uark.edu/publications/",
+          "track": "Lab bibliography",
+          "people": [
+            "qinghua"
+          ]
+        },
+        {
           "title": "POP-HIT: Partially Order-Preserving Hash-Induced Transformation for Privacy Protection in Face Recognition Access Control",
           "year": 2023,
           "url": "https://haic.uark.edu/publications/",
@@ -188,6 +199,51 @@
           "people": [
             "qinghua"
           ]
+        },
+        {
+          "title": "Towards Automated Assessment of Vulnerability Exposures in Security Operations,",
+          "year": 2021,
+          "url": "https://haic.uark.edu/publications/",
+          "track": "Lab bibliography",
+          "people": [
+            "qinghua"
+          ]
+        },
+        {
+          "title": "Automated Bystander Detection and Anonymization in Mobile Photography,",
+          "year": 2020,
+          "url": "https://haic.uark.edu/publications/",
+          "track": "Lab bibliography",
+          "people": [
+            "qinghua"
+          ]
+        },
+        {
+          "title": "PoliteCamera: Respecting Strangers’ Privacy in Mobile Photographing,",
+          "year": 2018,
+          "url": "https://haic.uark.edu/publications/",
+          "track": "Lab bibliography",
+          "people": [
+            "qinghua"
+          ]
+        },
+        {
+          "title": "Privacy-Preserving Multiparty Learning for Logistic Regression,",
+          "year": 2018,
+          "url": "https://haic.uark.edu/publications/",
+          "track": "Lab bibliography",
+          "people": [
+            "qinghua"
+          ]
+        },
+        {
+          "title": "Privacy-Preserving Outsourcing of Large-Scale Nonlinear Programming to the Cloud,",
+          "year": 2018,
+          "url": "https://haic.uark.edu/publications/",
+          "track": "Lab bibliography",
+          "people": [
+            "qinghua"
+          ]
         }
       ],
       "cfp": "https://securecomm.eai-conferences.org/2027/call-for-papers/",
@@ -199,7 +255,8 @@
       ],
       "aliases": [
         "SecureComm"
-      ]
+      ],
+      "discovery": "found"
     },
     {
       "id": "sais",
@@ -227,7 +284,8 @@
       "end": "2027-06-08",
       "series": [
         "conf/sais"
-      ]
+      ],
+      "discovery": "found"
     },
     {
       "id": "pets",
@@ -300,7 +358,8 @@
         "Privacy Enhancing Technologies",
         "PETS",
         "PoPETs"
-      ]
+      ],
+      "discovery": "found"
     },
     {
       "id": "acm-ccs",
@@ -316,7 +375,8 @@
       "end": "2027-10-15",
       "series": [
         "conf/ccs"
-      ]
+      ],
+      "discovery": "pending"
     },
     {
       "id": "ieee-sp",
@@ -374,7 +434,8 @@
       "end": "2027-05-20",
       "series": [
         "conf/sp"
-      ]
+      ],
+      "discovery": "found"
     },
     {
       "id": "ndss",
@@ -412,7 +473,8 @@
       "end": "2027-03-26",
       "series": [
         "conf/ndss"
-      ]
+      ],
+      "discovery": "found"
     },
     {
       "id": "ieee-dmc",
@@ -441,6 +503,15 @@
           "people": [
             "kevin"
           ]
+        },
+        {
+          "title": "Fuzzing for Power Grid Systems: A Comparative Study and New Approaches,",
+          "year": 2023,
+          "url": "https://haic.uark.edu/publications/",
+          "track": "Lab bibliography",
+          "people": [
+            "qinghua"
+          ]
         }
       ],
       "location": "Aalborg, Denmark",
@@ -448,7 +519,8 @@
       "end": "2026-11-20",
       "aliases": [
         "DMC"
-      ]
+      ],
+      "discovery": "pending"
     }
   ]
 }
