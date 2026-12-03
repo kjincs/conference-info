@@ -440,7 +440,7 @@ elements.form.addEventListener("submit", (event) => {
   location.assign(destination.href);
 });
 
-fetch("./data/catalog.json").then((response) => {
+fetch("./data/catalog.json", { cache: "no-cache" }).then((response) => {
   if (!response.ok) throw new Error(`Catalog returned ${response.status}`);
   return response.json();
 }).then(initialize).catch((error) => {
