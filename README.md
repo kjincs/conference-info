@@ -14,7 +14,7 @@ GitHub Actions saves each accepted venue and looks for publication matches and a
 
 The initial power, networking, and journal selections came from the collaborator’s Word lists. Historical workshops link to their archived programs or proceedings. For source-linked dates, verify any tentative dates with the organizer. When an organizer moves to a new website and provides no redirect or current CFP link, update the venue URL in the [catalog](site/data/catalog.json).
 
-[Publication sources](scripts/profiles.json) lists the DBLP and researcher bibliographies used to match group publications. The website links to each researcher’s Google Scholar profile. Add a venue alias or exact DBLP series key in the catalog to improve matching.
+[Publication sources](scripts/profiles.json) lists the DBLP and researcher bibliographies checked weekly. The [Google Scholar snapshot](site/data/scholar-publications.json) records the most recent manual review of all four profiles, including listings outside the tracked venues. Verified venue matches in the snapshot take precedence when indexes file workshop papers under their parent conferences or reuse an acronym. Run `python3 scripts/refresh.py publications` to reapply the snapshot locally after editing it.
 
 ## Preview and deployment
 

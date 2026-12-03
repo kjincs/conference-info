@@ -20,6 +20,7 @@ from sources import Page, clean, discover, fetch, web_url
 
 ROOT = Path(__file__).resolve().parents[1]
 CATALOG = ROOT / "site/data/catalog.json"
+SCHOLAR = ROOT / "site/data/scholar-publications.json"
 PROFILES = ROOT / "scripts/profiles.json"
 ACKNOWLEDGMENTS = ROOT / ".conference-submissions.json"
 PREFIXES = ("Add venue: ", "Add conference: ")
@@ -35,7 +36,7 @@ def normalized(text):
 
 
 def venue_name(text):
-    return re.sub(r"\b20\d{2}\b", "", normalized(text)).strip()
+    return clean(re.sub(r"\b(?:19|20)\d{2}\b", "", normalized(text)))
 
 
 def parse_submission(issue, areas):
@@ -164,8 +165,16 @@ def dblp_works(url, author):
 
 
 def bibliography_venue(venue_details, year):
-    series = [clean(venue_details[:year.start()].rstrip(" ,("))]
-    series.extend(re.findall(r"\(([^()]{2,36})\)", venue_details))
+    label = re.sub(r"^\s*20\d{2}\s+", "", venue_details).strip()
+    if year.start():
+        label = clean(venue_details[:year.start()].rstrip(" ,("))
+    label = re.split(r",\s*(?:vol\.|volume|no\.|issue|pp\.|"
+                     r"January|February|March|April|May|June|July|August|September|October|November|December)\b", label,
+                     maxsplit=1, flags=re.I)[0]
+    series = [label.strip(" ,")]
+    acronym = re.search(r"\(([A-Z][A-Za-z0-9&/-]{1,22})\)\s*[,.;]?\s*$", label)
+    if acronym:
+        series.extend([label[:acronym.start()].strip(), acronym[1]])
     return series
 
 
@@ -230,7 +239,9 @@ def get_author_data(researcher, profiles):
     return works
 
 
-def work_matches(work, venue):
+def work_matches(work, venue, ambiguous_names):
+    if work.get("venueId"):
+        return work["venueId"] == venue["id"]
     series = venue.get("series", [])
     if work["series"]:
         if series:
@@ -240,27 +251,84 @@ def work_matches(work, venue):
     elif "journal" in work and work["journal"] != (venue.get("kind") == "journal"):
         return False
     titles = [work["venue"]] if isinstance(work["venue"], str) else work["venue"]
-    names = {venue_name(name) for name in [venue["name"], venue.get("short", ""), *venue.get("aliases", [])]} - {""}
+    names = venue_names(venue) - ambiguous_names
     return any(venue_name(title) in names for title in titles)
 
 
-def paper_key(paper):
-    return normalized(paper["title"]), paper["year"]
+def venue_names(venue):
+    return {venue_name(name) for name in [venue["name"], venue.get("short", ""), *venue.get("aliases", [])]} - {""}
 
 
-def update_papers(venue, author_works):
-    known = {paper_key(paper): paper for paper in venue["publications"]}
+def title_key(title):
+    return normalized(title).replace(" ", "")
+
+
+def match_publications(catalog, venues, author_works):
+    snapshot = json.loads(SCHOLAR.read_text(encoding="utf-8"))
+    venue_names_seen = set()
+    ambiguous_names = set()
+    for venue in catalog["venues"]:
+        names = venue_names(venue)
+        ambiguous_names.update(names & venue_names_seen)
+        venue_names_seen.update(names)
+    aliases = {}
+    placements = {}
+    for person, records in snapshot["researchers"].items():
+        for record in records:
+            venue_id = record.get("venueId")
+            if not venue_id or record.get("authorship"):
+                continue
+            title = title_key(record["title"])
+            for alias in record.get("alternateTitles", []):
+                aliases[title_key(alias)] = title
+            placements.setdefault((person, title, record["year"]), set()).add(venue_id)
+            kind = "Poster" if re.search(r"\bposter\s*$", record["title"], re.I) else "Publication"
+            author_works.setdefault(person, []).append({
+                **record, "track": kind, "scholar": True, "series": "",
+            })
+    for venue in venues:
+        update_papers(venue, author_works, ambiguous_names, aliases, placements)
+
+
+def update_papers(venue, author_works, ambiguous_names, aliases, placements):
+    def key(record):
+        title = title_key(record["title"])
+        return aliases.get(title, title), record["year"]
+
+    def belongs(author, identity):
+        recorded_venues = placements.get((author, *identity))
+        return recorded_venues is None or venue["id"] in recorded_venues
+
+    known = {}
+    for paper in venue["publications"]:
+        identity = key(paper)
+        people = [author for author in paper["people"] if belongs(author, identity)]
+        if people:
+            if identity in known:
+                known[identity]["people"] = list(dict.fromkeys([*known[identity]["people"], *people]))
+            else:
+                known[identity] = {**paper, "people": people}
+
     for author, works in author_works.items():
         for work in works:
-            if not work_matches(work, venue) or not work["title"]:
+            if not work["title"] or not work_matches(work, venue, ambiguous_names):
                 continue
-            key = paper_key(work)
-            if key in known:
-                if author not in known[key]["people"]:
-                    known[key]["people"].append(author)
+            identity = key(work)
+            if not belongs(author, identity):
                 continue
-            known[key] = {"title": work["title"], "year": work["year"], "url": work["url"],
-                          "track": work["track"], "people": [author]}
+            if identity in known:
+                entry = known[identity]
+                if author not in entry["people"]:
+                    entry["people"].append(author)
+                if work.get("scholar"):
+                    entry["scholar"] = True
+                    if not work["url"].startswith("https://scholar.google.com/"):
+                        entry["url"] = work["url"]
+                continue
+            known[identity] = {"title": work["title"], "year": work["year"], "url": work["url"],
+                               "track": work["track"], "people": [author]}
+            if work.get("scholar"):
+                known[identity]["scholar"] = True
     venue["publications"] = sorted(known.values(), key=lambda paper: (-paper["year"], paper["title"]))
 
 
@@ -276,8 +344,7 @@ def refresh(catalog, venues):
         for future in dates:
             future.result()
         author_works = {author: future.result() for author, future in works.items()}
-    for venue in venues:
-        update_papers(venue, author_works)
+    match_publications(catalog, venues, author_works)
 
 
 def write_json(path, data):
@@ -288,7 +355,7 @@ def write_json(path, data):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("mode", choices=("refresh", "acknowledge", "check"))
+    parser.add_argument("mode", choices=("refresh", "acknowledge", "check", "publications"))
     args = parser.parse_args()
     if args.mode == "acknowledge":
         acknowledge()
@@ -296,6 +363,11 @@ def main():
     catalog = json.loads(CATALOG.read_text(encoding="utf-8"))
     if args.mode == "check":
         validate(catalog)
+        return
+    if args.mode == "publications":
+        match_publications(catalog, catalog["venues"], {})
+        validate(catalog)
+        write_json(CATALOG, catalog)
         return
     previous = json.dumps(catalog, sort_keys=True)
     issue_event = os.environ.get("GITHUB_EVENT_NAME") == "issues"
@@ -340,6 +412,15 @@ def validate(catalog):
         for paper in venue["publications"]:
             assert paper["people"] and set(paper["people"]) <= researchers, paper["title"]
             web_url(paper["url"])
+    snapshot = json.loads(SCHOLAR.read_text(encoding="utf-8"))
+    datetime.fromisoformat(snapshot["reviewedOn"])
+    for researcher, records in snapshot["researchers"].items():
+        assert researcher in researchers, researcher
+        for record in records:
+            assert record["title"], record
+            web_url(record["url"])
+            if record.get("venueId"):
+                assert record["venueId"] in ids and record.get("year") and not record.get("authorship"), record["title"]
 
 
 if __name__ == "__main__":

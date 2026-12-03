@@ -90,7 +90,8 @@
           "track": "Poster proceedings",
           "people": [
             "hasan"
-          ]
+          ],
+          "scholar": true
         }
       ],
       "cfp": "https://www.usenix.org/conference/vehiclesec27/call-for-papers",
@@ -194,7 +195,8 @@
           "track": "Lab bibliography",
           "people": [
             "qinghua"
-          ]
+          ],
+          "scholar": true
         },
         {
           "title": "POP-HIT: Partially Order-Preserving Hash-Induced Transformation for Privacy Protection in Face Recognition Access Control",
@@ -203,7 +205,8 @@
           "track": "Proceedings",
           "people": [
             "qinghua"
-          ]
+          ],
+          "scholar": true
         },
         {
           "title": "A Distributed Ledger for Non-Attributable Cyber Threat Intelligence Exchange",
@@ -212,7 +215,8 @@
           "track": "Proceedings",
           "people": [
             "qinghua"
-          ]
+          ],
+          "scholar": true
         },
         {
           "title": "Towards Automated Assessment of Vulnerability Exposures in Security Operations",
@@ -221,7 +225,8 @@
           "track": "Lab bibliography",
           "people": [
             "qinghua"
-          ]
+          ],
+          "scholar": true
         },
         {
           "title": "iDDAF: An Intelligent Deceptive Data Acquisition Framework for Secure Cyber-physical Systems",
@@ -230,7 +235,8 @@
           "track": "Researcher bibliography",
           "people": [
             "hasan"
-          ]
+          ],
+          "scholar": true
         },
         {
           "title": "Automated Bystander Detection and Anonymization in Mobile Photography",
@@ -239,7 +245,8 @@
           "track": "Lab bibliography",
           "people": [
             "qinghua"
-          ]
+          ],
+          "scholar": true
         },
         {
           "title": "PoliteCamera: Respecting Strangers’ Privacy in Mobile Photographing",
@@ -248,7 +255,8 @@
           "track": "Lab bibliography",
           "people": [
             "qinghua"
-          ]
+          ],
+          "scholar": true
         },
         {
           "title": "Privacy-Preserving Multiparty Learning for Logistic Regression",
@@ -257,7 +265,8 @@
           "track": "Lab bibliography",
           "people": [
             "qinghua"
-          ]
+          ],
+          "scholar": true
         },
         {
           "title": "Privacy-Preserving Outsourcing of Large-Scale Nonlinear Programming to the Cloud",
@@ -266,7 +275,8 @@
           "track": "Lab bibliography",
           "people": [
             "qinghua"
-          ]
+          ],
+          "scholar": true
         }
       ],
       "cfp": "https://securecomm.eai-conferences.org/2027/call-for-papers/",
@@ -369,7 +379,8 @@
           "track": "Proceedings",
           "people": [
             "qinghua"
-          ]
+          ],
+          "scholar": true
         }
       ],
       "location": "Delft, Netherlands",
@@ -539,6 +550,36 @@
       "deadlines": [],
       "publications": [
         {
+          "title": "A Digital Forensics Investigation on Various Industrial Control System Cyber Attacks",
+          "year": 2025,
+          "url": "https://scholar.google.com/scholar?q=%22A+Digital+Forensics+Investigation+on+Various+Industrial+Control+System+Cyber+Attacks%22",
+          "track": "Publication",
+          "people": [
+            "chris"
+          ],
+          "scholar": true
+        },
+        {
+          "title": "A Dynamic Waveform Analysis Methodology in a FPGA Embedded Digital Twin for Secure ANPC Inverter Firmware Validation",
+          "year": 2025,
+          "url": "https://scholar.google.com/scholar?q=%22A+Dynamic+Waveform+Analysis+Methodology+in+a+FPGA+Embedded+Digital+Twin+for+Secure+ANPC+Inverter+Firmware+Validation%22",
+          "track": "Publication",
+          "people": [
+            "chris"
+          ],
+          "scholar": true
+        },
+        {
+          "title": "A Scalable Edge-ML Solution for Power Electronic Predictive Diagnostics",
+          "year": 2025,
+          "url": "https://scholar.google.com/scholar?q=%22A+Scalable+Edge-ML+Solution+for+Power+Electronic+Predictive+Diagnostics%22",
+          "track": "Publication",
+          "people": [
+            "chris"
+          ],
+          "scholar": true
+        },
+        {
           "title": "Developing P4-Based Applications on Academic Cloud Platforms for Smart Grid Security, Resilience, and Workforce Development",
           "year": 2025,
           "url": "https://doi.org/10.1109/dmc65958.2025.11475307",
@@ -546,7 +587,18 @@
           "people": [
             "chris",
             "kevin"
-          ]
+          ],
+          "scholar": true
+        },
+        {
+          "title": "Real-Time Anomaly Detection in OT Networks Using GRU-Based Autoencoders",
+          "year": 2025,
+          "url": "https://scholar.google.com/scholar?q=%22Real-Time+Anomaly+Detection+in+OT+Networks+Using+GRU-Based+Autoencoders%22",
+          "track": "Publication",
+          "people": [
+            "chris"
+          ],
+          "scholar": true
         },
         {
           "title": "Self-Healing PMU Networks Using Data Plane Programmable Switches",
@@ -555,7 +607,58 @@
           "track": "Proceedings",
           "people": [
             "kevin"
-          ]
+          ],
+          "scholar": true
+        },
+        {
+          "title": "Simulation-Based Modeling of Industrial Systems for Applied Cybersecurity Education",
+          "year": 2025,
+          "url": "https://scholar.google.com/scholar?q=%22Simulation-Based+Modeling+of+Industrial+Systems+for+Applied+Cybersecurity+Education%22",
+          "track": "Publication",
+          "people": [
+            "chris"
+          ],
+          "scholar": true
+        },
+        {
+          "title": "Towards decentralization of distributed energy resource telemetry through a Solid to Modbus bridge",
+          "year": 2025,
+          "url": "https://scholar.google.com/scholar?q=%22Towards+decentralization+of+distributed+energy+resource+telemetry+through+a+Solid+to+Modbus+bridge%22",
+          "track": "Publication",
+          "people": [
+            "chris"
+          ],
+          "scholar": true
+        },
+        {
+          "title": "Addressing Cybersecurity Data and Workforce Scarcity with TROY: Testbed for Resilient Operational sYstems",
+          "year": 2024,
+          "url": "https://scholar.google.com/scholar?q=%22Addressing+Cybersecurity+Data+and+Workforce+Scarcity+with+TROY%3A+Testbed+for+Resilient+Operational+sYstems%22",
+          "track": "Publication",
+          "people": [
+            "chris"
+          ],
+          "scholar": true
+        },
+        {
+          "title": "Integration and field testing of a multilevel cybersecurity solution for photovoltaic systems",
+          "year": 2024,
+          "url": "https://scholar.google.com/scholar?q=%22Integration+and+field+testing+of+a+multilevel+cybersecurity+solution+for+photovoltaic+systems%22",
+          "track": "Publication",
+          "people": [
+            "chris"
+          ],
+          "scholar": true
+        },
+        {
+          "title": "Real-Time Simulation and Workforce Development with TROY: Testbed for Resilient Operational Systems",
+          "year": 2024,
+          "url": "https://scholar.google.com/scholar?q=%22Real-Time+Simulation+and+Workforce+Development+with+TROY%3A+Testbed+for+Resilient+Operational+Systems%22",
+          "track": "Publication",
+          "people": [
+            "chris"
+          ],
+          "scholar": true
         },
         {
           "title": "Fuzzing for Power Grid Systems: A Comparative Study and New Approaches",
@@ -565,6 +668,36 @@
           "people": [
             "qinghua"
           ]
+        },
+        {
+          "title": "Rapid prototyping of a SiC-based PMSM motor drive for aerospace applications",
+          "year": 2023,
+          "url": "https://scholar.google.com/scholar?q=%22Rapid+prototyping+of+a+SiC-based+PMSM+motor+drive+for+aerospace+applications%22",
+          "track": "Publication",
+          "people": [
+            "chris"
+          ],
+          "scholar": true
+        },
+        {
+          "title": "Digital Twin of an ANPC inverter with integrated Design-For-Trust",
+          "year": 2022,
+          "url": "https://scholar.google.com/scholar?q=%22Digital+Twin+of+an+ANPC+inverter+with+integrated+Design-For-Trust%22",
+          "track": "Publication",
+          "people": [
+            "chris"
+          ],
+          "scholar": true
+        },
+        {
+          "title": "Cyber protection of grid-connected devices through embedded online security",
+          "year": 2021,
+          "url": "https://scholar.google.com/scholar?q=%22Cyber+protection+of+grid-connected+devices+through+embedded+online+security%22",
+          "track": "Publication",
+          "people": [
+            "chris"
+          ],
+          "scholar": true
         }
       ],
       "location": "Aalborg, Denmark",
@@ -645,7 +778,8 @@
           "track": "Researcher bibliography",
           "people": [
             "hasan"
-          ]
+          ],
+          "scholar": true
         }
       ],
       "location": "Rome, Italy",
@@ -687,7 +821,18 @@
           "origin": "sec-deadlines"
         }
       ],
-      "publications": [],
+      "publications": [
+        {
+          "title": "Noise, Why Can’t You Bend? Detecting Adversarial Perturbations in Wireless Sensing via Structural Fragility",
+          "year": 2026,
+          "url": "https://dl.acm.org/doi/abs/10.1145/3779208.3806083",
+          "track": "Publication",
+          "people": [
+            "hasan"
+          ],
+          "scholar": true
+        }
+      ],
       "location": "Macau",
       "series": [
         "conf/asiaccs"
@@ -841,11 +986,32 @@
         {
           "title": "V-PASS: Sybil-Resistant Pseudonym Self-Provisioning for V2X",
           "year": 2026,
-          "url": "https://shahriar0651.github.io/publications/",
+          "url": "https://dl.acm.org/doi/abs/10.1145/3765613.3811692",
           "track": "Researcher bibliography",
           "people": [
             "hasan"
-          ]
+          ],
+          "scholar": true
+        },
+        {
+          "title": "MS-PTP: Protecting Network Timing from Byzantine Attacks",
+          "year": 2023,
+          "url": "https://scholar.google.com/scholar?q=%22MS-PTP%3A+Protecting+Network+Timing+from+Byzantine+Attacks%22",
+          "track": "Publication",
+          "people": [
+            "hasan"
+          ],
+          "scholar": true
+        },
+        {
+          "title": "False data injection attacks against contingency analysis in power grids: poster",
+          "year": 2019,
+          "url": "https://dl.acm.org/doi/abs/10.1145/3317549.3326323",
+          "track": "Poster",
+          "people": [
+            "hasan"
+          ],
+          "scholar": true
         }
       ],
       "location": "Singapore",
@@ -1264,17 +1430,7 @@
           "origin": "sec-deadlines"
         }
       ],
-      "publications": [
-        {
-          "title": "Cornering the Stealthy Attacker: A Calibrated Ladder of Physics-Consistency Checks for Power-Grid State Estimation",
-          "year": 2027,
-          "url": "https://haic.uark.edu/publications/",
-          "track": "Lab bibliography",
-          "people": [
-            "qinghua"
-          ]
-        }
-      ],
+      "publications": [],
       "location": "Victoria, British Columbia, Canada",
       "series": [
         "conf/sacrypt"
@@ -1853,7 +2009,8 @@
           "track": "Lab bibliography",
           "people": [
             "qinghua"
-          ]
+          ],
+          "scholar": true
         }
       ],
       "location": "Gwangju, South Korea",
@@ -1923,7 +2080,8 @@
           "track": "Lab bibliography",
           "people": [
             "kevin"
-          ]
+          ],
+          "scholar": true
         },
         {
           "title": "Classifying Malware Represented as Control Flow Graphs using Deep Graph Convolutional Neural Network",
@@ -1932,7 +2090,8 @@
           "track": "Lab bibliography",
           "people": [
             "kevin"
-          ]
+          ],
+          "scholar": true
         },
         {
           "title": "Privacy Disclosure Through Smart Meters: Reactive Power Based Attack and Defense",
@@ -1941,7 +2100,8 @@
           "track": "Lab bibliography",
           "people": [
             "qinghua"
-          ]
+          ],
+          "scholar": true
         }
       ],
       "location": "Berlin, Germany",
@@ -2093,7 +2253,18 @@
           "origin": "sec-deadlines"
         }
       ],
-      "publications": [],
+      "publications": [
+        {
+          "title": "A recommender system for tracking vulnerabilities",
+          "year": 2021,
+          "url": "https://scholar.google.com/scholar?q=%22A+recommender+system+for+tracking+vulnerabilities%22",
+          "track": "Publication",
+          "people": [
+            "qinghua"
+          ],
+          "scholar": true
+        }
+      ],
       "location": "Linköping, Sweden",
       "series": [
         "conf/IEEEares"
@@ -3105,7 +3276,8 @@
           "track": "Researcher bibliography",
           "people": [
             "hasan"
-          ]
+          ],
+          "scholar": true
         }
       ],
       "location": "Reykjavik, Iceland",
@@ -3927,7 +4099,8 @@
           "track": "Lab bibliography",
           "people": [
             "qinghua"
-          ]
+          ],
+          "scholar": true
         },
         {
           "title": "Non-Linear Polynomial Approximations of the Sigmoid for Plain and Encrypted Models",
@@ -3936,7 +4109,8 @@
           "track": "Lab bibliography",
           "people": [
             "qinghua"
-          ]
+          ],
+          "scholar": true
         },
         {
           "title": "POP-FA: Paillier and Order-Preserving encryption-based Facial Authentication",
@@ -3945,7 +4119,8 @@
           "track": "Lab bibliography",
           "people": [
             "qinghua"
-          ]
+          ],
+          "scholar": true
         },
         {
           "title": "Protecting Control Commands Using Low-Cost EM Sensors in the Smart Grid",
@@ -3954,7 +4129,8 @@
           "track": "Lab bibliography",
           "people": [
             "qinghua"
-          ]
+          ],
+          "scholar": true
         },
         {
           "title": "iAttackGen: Generative Synthesis of False Data Injection Attacks in Cyber-physical Systems",
@@ -3963,7 +4139,8 @@
           "track": "Researcher bibliography",
           "people": [
             "hasan"
-          ]
+          ],
+          "scholar": true
         },
         {
           "title": "A Machine Learning-based Approach for Automated Vulnerability Remediation Analysis",
@@ -3972,7 +4149,8 @@
           "track": "Lab bibliography",
           "people": [
             "qinghua"
-          ]
+          ],
+          "scholar": true
         },
         {
           "title": "Dynamic Risk-Aware Patch Scheduling",
@@ -3981,7 +4159,8 @@
           "track": "Lab bibliography",
           "people": [
             "qinghua"
-          ]
+          ],
+          "scholar": true
         },
         {
           "title": "Deep Learning-Based Data Forgery Detection in Automatic Generation Control",
@@ -3990,7 +4169,8 @@
           "track": "Lab bibliography",
           "people": [
             "qinghua"
-          ]
+          ],
+          "scholar": true
         },
         {
           "title": "Secure and Efficient Outsourcing of Large-Scale Nonlinear Programming",
@@ -3999,7 +4179,8 @@
           "track": "Lab bibliography",
           "people": [
             "qinghua"
-          ]
+          ],
+          "scholar": true
         },
         {
           "title": "Privacy-Aware and Trustworthy Data Aggregation in Mobile Sensing",
@@ -4008,7 +4189,8 @@
           "track": "Lab bibliography",
           "people": [
             "qinghua"
-          ]
+          ],
+          "scholar": true
         }
       ],
       "location": "Newark, DE, USA",
@@ -4355,7 +4537,8 @@
           "track": "Researcher bibliography",
           "people": [
             "hasan"
-          ]
+          ],
+          "scholar": true
         }
       ],
       "location": "Denver, CO, USA",
@@ -4792,7 +4975,18 @@
           "origin": "sec-deadlines"
         }
       ],
-      "publications": [],
+      "publications": [
+        {
+          "title": "The Virtual Power System Testbed and Inter-Testbed Integration.",
+          "year": 2009,
+          "url": "https://scholar.google.com/scholar?q=%22The+Virtual+Power+System+Testbed+and+Inter-Testbed+Integration.%22",
+          "track": "Publication",
+          "people": [
+            "kevin"
+          ],
+          "scholar": true
+        }
+      ],
       "location": "Honolulu, Hawaii, USA",
       "start": "2025-12-08",
       "end": "2025-12-08"
@@ -5300,20 +5494,12 @@
         {
           "title": "Optimizing the Selection of Vulnerability Remediation Actions in Operational Technology Environments",
           "year": 2025,
-          "url": "https://haic.uark.edu/publications/",
+          "url": "https://ieeexplore.ieee.org/abstract/document/11194985/",
           "track": "Lab bibliography",
           "people": [
             "qinghua"
-          ]
-        },
-        {
-          "title": "Deep Learning-Based Data Forgery Detection in Automatic Generation Control",
-          "year": 2017,
-          "url": "https://haic.uark.edu/publications/",
-          "track": "Lab bibliography",
-          "people": [
-            "qinghua"
-          ]
+          ],
+          "scholar": true
         }
       ],
       "location": "Avignon, France",
@@ -6860,7 +7046,48 @@
       "kind": "journal",
       "area": "smart-grid",
       "deadlines": [],
-      "publications": [],
+      "publications": [
+        {
+          "title": "Towards optimal and executable distribution grid restoration planning with a fine-grained power-communication interdependency model",
+          "year": 2022,
+          "url": "https://scholar.google.com/scholar?q=%22Towards+optimal+and+executable+distribution+grid+restoration+planning+with+a+fine-grained+power-communication+interdependency+model%22",
+          "track": "Publication",
+          "people": [
+            "kevin"
+          ],
+          "scholar": true
+        },
+        {
+          "title": "Toward a cyber resilient and secure microgrid using software-defined networking",
+          "year": 2017,
+          "url": "https://scholar.google.com/scholar?q=%22Toward+a+cyber+resilient+and+secure+microgrid+using+software-defined+networking%22",
+          "track": "Publication",
+          "people": [
+            "kevin"
+          ],
+          "scholar": true
+        },
+        {
+          "title": "Self-healing attack-resilient PMU network for power system operation",
+          "year": 2016,
+          "url": "https://scholar.google.com/scholar?q=%22Self-healing+attack-resilient+PMU+network+for+power+system+operation%22",
+          "track": "Publication",
+          "people": [
+            "kevin"
+          ],
+          "scholar": true
+        },
+        {
+          "title": "Multicast authentication in the smart grid with one-time signature",
+          "year": 2011,
+          "url": "https://scholar.google.com/scholar?q=%22Multicast+authentication+in+the+smart+grid+with+one-time+signature%22",
+          "track": "Publication",
+          "people": [
+            "qinghua"
+          ],
+          "scholar": true
+        }
+      ],
       "url": "https://ieee-pes.org/publications/transactions-on-smart-grid/",
       "series": [
         "journals/tsg"
@@ -6944,6 +7171,16 @@
           "track": "Publication"
         },
         {
+          "title": "PPM-HDA: privacy-preserving and multifunctional health data aggregation with fault tolerance",
+          "year": 2015,
+          "url": "https://scholar.google.com/scholar?q=%22PPM-HDA%3A+privacy-preserving+and+multifunctional+health+data+aggregation+with+fault+tolerance%22",
+          "track": "Publication",
+          "people": [
+            "qinghua"
+          ],
+          "scholar": true
+        },
+        {
           "title": "Mitigating Routing Misbehavior in Disruption Tolerant Networks",
           "year": 2012,
           "url": "https://dblp.org/rec/journals/tifs/LiC12",
@@ -6951,6 +7188,16 @@
             "qinghua"
           ],
           "track": "Publication"
+        },
+        {
+          "title": "Mitigating routing misbehavior in disruption tolerant networks",
+          "year": 2011,
+          "url": "https://scholar.google.com/scholar?q=%22Mitigating+routing+misbehavior+in+disruption+tolerant+networks%22",
+          "track": "Publication",
+          "people": [
+            "qinghua"
+          ],
+          "scholar": true
         },
         {
           "title": "PPM-HDA: Privacypreserving and multifunctional health data aggregation with fault tolerance for cloud assisted WBANs",
@@ -6978,7 +7225,18 @@
       "kind": "journal",
       "area": "security-privacy",
       "deadlines": [],
-      "publications": [],
+      "publications": [
+        {
+          "title": "VehiGAN: Generative Adversarial Networks for Adversarially Robust V2X Misbehavior Detection Systems",
+          "year": 2025,
+          "url": "https://scholar.google.com/scholar?q=%22VehiGAN%3A+Generative+Adversarial+Networks+for+Adversarially+Robust+V2X+Misbehavior+Detection+Systems%22",
+          "track": "Publication",
+          "people": [
+            "hasan"
+          ],
+          "scholar": true
+        }
+      ],
       "url": "https://dl.acm.org/journal/tcps",
       "series": [
         "journals/tcps"
@@ -7032,56 +7290,62 @@
         {
           "title": "An In-Network Approach for PMU Missing Data Recovery with Data Plane Programmability",
           "year": 2025,
-          "url": "https://kjincs.github.io/research/publication.html",
+          "url": "https://ieeexplore.ieee.org/abstract/document/11204568/",
           "people": [
             "kevin"
           ],
-          "track": "Publication"
+          "track": "Publication",
+          "scholar": true
         },
         {
           "title": "InVue: Inferring Vulnerabilities From Encrypted Web Traffic",
           "year": 2025,
-          "url": "https://haic.uark.edu/publications/",
+          "url": "https://ieeexplore.ieee.org/abstract/document/11204622/",
           "track": "Lab bibliography",
           "people": [
             "qinghua"
-          ]
+          ],
+          "scholar": true
         },
         {
           "title": "A Deep Learning Approach for In-Network Synchrophasor Missing Data Recovery Using Programmable Network Switches",
           "year": 2024,
-          "url": "https://kjincs.github.io/research/publication.html",
+          "url": "https://ieeexplore.ieee.org/abstract/document/10738098/",
           "track": "Lab bibliography",
           "people": [
             "kevin"
-          ]
+          ],
+          "scholar": true
         },
         {
           "title": "Leveraging Compact Data Accumulator to Enable In-Network Anomaly Detection in Programmable Switches for Power Grids",
           "year": 2024,
-          "url": "https://kjincs.github.io/research/publication.html",
+          "url": "https://ieeexplore.ieee.org/abstract/document/10738074/",
           "track": "Lab bibliography",
           "people": [
             "kevin"
-          ]
+          ],
+          "scholar": true
         },
         {
           "title": "Industrial Network Protocol Security Enhancement Using Programmable Switches",
           "year": 2023,
-          "url": "https://kjincs.github.io/research/publication.html",
+          "url": "https://ieeexplore.ieee.org/abstract/document/10333874/",
           "people": [
             "kevin"
           ],
-          "track": "Publication"
+          "track": "Publication",
+          "scholar": true
         },
         {
           "title": "A Framework to Evaluate PMU Networks for Resiliency Under Network Failure Conditions",
           "year": 2022,
-          "url": "https://kjincs.github.io/research/publication.html",
+          "url": "https://ieeexplore.ieee.org/abstract/document/9961035/",
           "track": "Lab bibliography",
           "people": [
             "kevin"
-          ]
+          ],
+          "scholar": true
         },
         {
           "title": "Automatically Locating Mitigation Information for Security Vulnerabilities",
@@ -7090,34 +7354,38 @@
           "track": "Lab bibliography",
           "people": [
             "qinghua"
-          ]
+          ],
+          "scholar": true
         },
         {
           "title": "Cyber-Resilience Enhancement of PMU Networks Using Software-Defined Networking",
           "year": 2020,
-          "url": "https://kjincs.github.io/research/publication.html",
+          "url": "https://ieeexplore.ieee.org/abstract/document/9303004/",
           "track": "Lab bibliography",
           "people": [
             "kevin"
-          ]
+          ],
+          "scholar": true
         },
         {
           "title": "Flooding Attacks against Secure Time-Critical Communications in the Power Grid",
           "year": 2017,
-          "url": "https://haic.uark.edu/publications/",
+          "url": "https://www.proceedings.com/content/038/038966webtoc.pdf",
           "track": "Lab bibliography",
           "people": [
             "qinghua"
-          ]
+          ],
+          "scholar": true
         },
         {
           "title": "iHEMS: An Information-Centric Approach to Secure Home Energy Management",
           "year": 2012,
-          "url": "https://haic.uark.edu/publications/",
+          "url": "https://doi.org/10.1109/SmartGridComm.2012.6485986",
           "track": "Lab bibliography",
           "people": [
             "qinghua"
-          ]
+          ],
+          "scholar": true
         }
       ],
       "url": "https://www.comsoc.org/conferences-events/ieee-international-conference-communications-control-and-computing-technologies-smart-grids-2027",
@@ -7153,7 +7421,28 @@
           "verified": true
         }
       ],
-      "publications": [],
+      "publications": [
+        {
+          "title": "Online dynamic cyber-attack diagnosis in power electronics systems based on few-shot learning",
+          "year": 2024,
+          "url": "https://ieeexplore.ieee.org/abstract/document/10689030/",
+          "track": "Publication",
+          "people": [
+            "chris"
+          ],
+          "scholar": true
+        },
+        {
+          "title": "False Relay Operation Attacks in Power Systems with High Renewables",
+          "year": 2021,
+          "url": "https://scholar.google.com/scholar?q=%22False+Relay+Operation+Attacks+in+Power+Systems+with+High+Renewables%22",
+          "track": "Publication",
+          "people": [
+            "hasan"
+          ],
+          "scholar": true
+        }
+      ],
       "url": "https://pes-gm.org/",
       "series": [
         "conf/pes"
@@ -7187,7 +7476,8 @@
           "track": "Lab bibliography",
           "people": [
             "qinghua"
-          ]
+          ],
+          "scholar": true
         },
         {
           "title": "Simulation models for evaluation of network design and hierarchical transactive control mechanisms in smart grids",
@@ -7196,7 +7486,18 @@
           "track": "Lab bibliography",
           "people": [
             "kevin"
-          ]
+          ],
+          "scholar": true
+        },
+        {
+          "title": "Distributed non-intrusive load monitoring",
+          "year": 2011,
+          "url": "https://doi.org/10.1109/ISGT.2011.5759180",
+          "track": "Publication",
+          "people": [
+            "kevin"
+          ],
+          "scholar": true
         }
       ],
       "url": "https://ieee-pes.org/events/upcoming-events/",
@@ -7224,7 +7525,8 @@
           "people": [
             "kevin"
           ],
-          "track": "Publication"
+          "track": "Publication",
+          "scholar": true
         }
       ],
       "url": "https://energy.acm.org/conferences/eenergy/2027/",
@@ -7350,12 +7652,13 @@
         {
           "title": "Physical and Cyber Security Vulnerabilities in Substation Infrastructure",
           "year": 2025,
-          "url": "https://kjincs.github.io/research/publication.html",
+          "url": "https://ieeexplore.ieee.org/abstract/document/11272314/",
           "people": [
             "chris",
             "kevin"
           ],
-          "track": "Publication"
+          "track": "Publication",
+          "scholar": true
         },
         {
           "title": "A Survey of Machine Learning-Based Cyber-Physical Attack Generation, Detection, and Mitigation in Smart-Grid",
@@ -7364,7 +7667,8 @@
           "people": [
             "hasan"
           ],
-          "track": "Publication"
+          "track": "Publication",
+          "scholar": true
         }
       ],
       "url": "https://www.mtu.edu/ece/naps-2026/index.html",
@@ -7433,7 +7737,28 @@
       "kind": "conference",
       "area": "power-systems",
       "deadlines": [],
-      "publications": [],
+      "publications": [
+        {
+          "title": "In-Network Recovery of Delayed and Missing PMU Measurements using Programmable Switches",
+          "year": 2025,
+          "url": "https://scholar.google.com/scholar?q=%22In-Network+Recovery+of+Delayed+and+Missing+PMU+Measurements+using+Programmable+Switches%22",
+          "track": "Publication",
+          "people": [
+            "kevin"
+          ],
+          "scholar": true
+        },
+        {
+          "title": "CVSS Base Score Prediction Using an Optimized Machine Learning Scheme",
+          "year": 2023,
+          "url": "https://scholar.google.com/scholar?q=%22CVSS+Base+Score+Prediction+Using+an+Optimized+Machine+Learning+Scheme%22",
+          "track": "Publication",
+          "people": [
+            "qinghua"
+          ],
+          "scholar": true
+        }
+      ],
       "url": "https://inl.gov/resilience/resilience-week/",
       "aliases": [
         "IEEE Resilience Week",
@@ -7466,7 +7791,58 @@
           "source": "https://www.comsoc.org/conferences-events/ieee-international-conference-computer-communications-2027"
         }
       ],
-      "publications": [],
+      "publications": [
+        {
+          "title": "Enhancing privacy through caching in location-based services",
+          "year": 2015,
+          "url": "https://scholar.google.com/scholar?q=%22Enhancing+privacy+through+caching+in+location-based+services%22",
+          "track": "Publication",
+          "people": [
+            "qinghua"
+          ],
+          "scholar": true
+        },
+        {
+          "title": "Achieving k-anonymity in privacy-aware location-based services",
+          "year": 2014,
+          "url": "https://scholar.google.com/scholar?q=%22Achieving+k-anonymity+in+privacy-aware+location-based+services%22",
+          "track": "Publication",
+          "people": [
+            "qinghua"
+          ],
+          "scholar": true
+        },
+        {
+          "title": "Forwarding redundancy in opportunistic mobile networks: Investigation and elimination",
+          "year": 2014,
+          "url": "https://scholar.google.com/scholar?q=%22Forwarding+redundancy+in+opportunistic+mobile+networks%3A+Investigation+and+elimination%22",
+          "track": "Publication",
+          "people": [
+            "qinghua"
+          ],
+          "scholar": true
+        },
+        {
+          "title": "Wakeup Scheduling For Energy-Efficient Communication in Opportunistic Mobile Networks",
+          "year": 2013,
+          "url": "https://scholar.google.com/scholar?q=%22Wakeup+Scheduling+For+Energy-Efficient+Communication+in+Opportunistic+Mobile+Networks%22",
+          "track": "Publication",
+          "people": [
+            "qinghua"
+          ],
+          "scholar": true
+        },
+        {
+          "title": "Routing in socially selfish delay tolerant networks",
+          "year": 2010,
+          "url": "https://scholar.google.com/scholar?q=%22Routing+in+socially+selfish+delay+tolerant+networks%22",
+          "track": "Publication",
+          "people": [
+            "qinghua"
+          ],
+          "scholar": true
+        }
+      ],
       "url": "https://infocom2027.ieee-infocom.org/",
       "series": [
         "conf/infocom"
@@ -7504,7 +7880,18 @@
           "at": "2026-09-17T23:59:00-04:00"
         }
       ],
-      "publications": [],
+      "publications": [
+        {
+          "title": "Enforcing Customizable Consistency Properties in Software-Defined Networks",
+          "year": 2015,
+          "url": "https://scholar.google.com/scholar?q=%22Enforcing+Customizable+Consistency+Properties+in+Software-Defined+Networks%22",
+          "track": "Publication",
+          "people": [
+            "kevin"
+          ],
+          "scholar": true
+        }
+      ],
       "url": "https://www.usenix.org/conference/nsdi27/",
       "series": [
         "conf/nsdi"
@@ -7533,13 +7920,34 @@
       ],
       "publications": [
         {
-          "title": "Real-Time Power System Event Detection on Programmable Network Switches with Synchrophasor Data",
-          "year": 2025,
-          "url": "https://kjincs.github.io/research/publication.html",
+          "title": "Programmable Data Plane Approaches for ML-Based Anomalous Event Classification in Grid Sensor Networks",
+          "year": 2026,
+          "url": "https://ieeexplore.ieee.org/abstract/document/11587266/",
+          "track": "Publication",
           "people": [
             "kevin"
           ],
-          "track": "Publication"
+          "scholar": true
+        },
+        {
+          "title": "Real-Time Power System Event Detection on Programmable Network Switches with Synchrophasor Data",
+          "year": 2025,
+          "url": "https://dblp.org/rec/conf/icc/HeQJ25",
+          "people": [
+            "kevin"
+          ],
+          "track": "Publication",
+          "scholar": true
+        },
+        {
+          "title": "Evading User-Specific Offensive Web Pages via Large-Scale Collaborations",
+          "year": 2008,
+          "url": "https://ieeexplore.ieee.org/abstract/document/4534107/",
+          "track": "Publication",
+          "people": [
+            "qinghua"
+          ],
+          "scholar": true
         }
       ],
       "url": "https://www.comsoc.org/conferences-events/ieee-international-conference-communications-2027",
@@ -7592,7 +8000,28 @@
           "verified": true
         }
       ],
-      "publications": [],
+      "publications": [
+        {
+          "title": "VehiGAN: Generative Adversarial Networks for Adversarially Robust V2X Misbehavior Detection Systems",
+          "year": 2024,
+          "url": "https://scholar.google.com/scholar?q=%22VehiGAN%3A+Generative+Adversarial+Networks+for+Adversarially+Robust+V2X+Misbehavior+Detection+Systems%22",
+          "track": "Publication",
+          "people": [
+            "hasan"
+          ],
+          "scholar": true
+        },
+        {
+          "title": "Providing efficient privacy-aware incentives for mobile sensing",
+          "year": 2014,
+          "url": "https://scholar.google.com/scholar?q=%22Providing+efficient+privacy-aware+incentives+for+mobile+sensing%22",
+          "track": "Publication",
+          "people": [
+            "qinghua"
+          ],
+          "scholar": true
+        }
+      ],
       "url": "https://icdcs2027.icdcs.org/",
       "series": [
         "conf/icdcs"
@@ -7635,7 +8064,8 @@
           "track": "Lab bibliography",
           "people": [
             "qinghua"
-          ]
+          ],
+          "scholar": true
         },
         {
           "title": "A Fine-Grained Spatial Cloaking Scheme for Privacy-Aware Users in Location-Based Services",
@@ -7644,7 +8074,8 @@
           "track": "Lab bibliography",
           "people": [
             "qinghua"
-          ]
+          ],
+          "scholar": true
         }
       ],
       "url": "https://www.icccn.org/icccn27/",
@@ -7762,7 +8193,18 @@
       "kind": "conference",
       "area": "systems-networking",
       "deadlines": [],
-      "publications": [],
+      "publications": [
+        {
+          "title": "Vt-mininet: Virtual-time-enabled mininet for scalable and accurate software-define network emulation",
+          "year": 2015,
+          "url": "https://scholar.google.com/scholar?q=%22Vt-mininet%3A+Virtual-time-enabled+mininet+for+scalable+and+accurate+software-define+network+emulation%22",
+          "track": "Publication",
+          "people": [
+            "kevin"
+          ],
+          "scholar": true
+        }
+      ],
       "series": [
         "conf/sosr"
       ],
@@ -7782,7 +8224,28 @@
           "source": "https://www.ieee-csr.org/call-information/"
         }
       ],
-      "publications": [],
+      "publications": [
+        {
+          "title": "Towards Robust LLM-Enabled Fuzzing: Enhancing Test Generation Prompts via Execution Feedback",
+          "year": 2026,
+          "url": "https://scholar.google.com/scholar?q=%22Towards+Robust+LLM-Enabled+Fuzzing%3A+Enhancing+Test+Generation+Prompts+via+Execution+Feedback%22",
+          "track": "Publication",
+          "people": [
+            "qinghua"
+          ],
+          "scholar": true
+        },
+        {
+          "title": "A reinforcement learning approach to multi-parametric input mutation for fuzzing",
+          "year": 2025,
+          "url": "https://scholar.google.com/scholar?q=%22A+reinforcement+learning+approach+to+multi-parametric+input+mutation+for+fuzzing%22",
+          "track": "Publication",
+          "people": [
+            "qinghua"
+          ],
+          "scholar": true
+        }
+      ],
       "url": "https://www.ieee-csr.org/",
       "series": [
         "conf/ieeecsr"
@@ -8077,7 +8540,8 @@
           "track": "Lab bibliography",
           "people": [
             "kevin"
-          ]
+          ],
+          "scholar": true
         }
       ],
       "url": "https://www.usenix.org/conference/leet13",

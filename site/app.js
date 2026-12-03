@@ -166,6 +166,7 @@ function renderVenue(venue, state, now) {
       const row = el("li");
       const meta = el("div", "paper-meta");
       meta.append(el("span", "", [paper.year, paper.track].filter(Boolean).join(" · ")), authorTags(paper.people));
+      if (paper.scholar) meta.append(el("span", "pill area", "Scholar verified"));
       row.append(link(paper.title, paper.url), meta);
       list.append(row);
     }
@@ -240,6 +241,73 @@ function addOptions(target, items) {
   for (const [value, label] of items) target.add(new Option(label, value));
 }
 
+function initializeScholar(data) {
+  const panel = $("#scholar-list");
+  const person = $("#scholar-person");
+  const search = $("#scholar-search");
+  const list = $("#scholar-entries");
+  const more = $("#scholar-more");
+  const pageSize = 20;
+  let limit = pageSize;
+  const venues = new Map(catalog.venues.map((venue) => [venue.id, venue.name]));
+
+  function render() {
+    const terms = search.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+    const bibliography = data.researchers[person.value] || [];
+    const matches = bibliography.filter((entry) => {
+      const text = [entry.title, entry.year, entry.venue, venues.get(entry.venueId)].join(" ").toLowerCase();
+      return terms.every((term) => text.includes(term));
+    });
+    const rows = matches.slice(0, limit).map((entry) => {
+      const row = el("li");
+      row.append(link(entry.title, entry.url));
+      const label = [entry.year, venues.get(entry.venueId) || entry.venue].filter(Boolean).join(" · ");
+      if (label) row.append(el("p", "", label));
+      if (entry.authorship) {
+        const note = entry.authorship === "uncredited" ? "Profile listing without author credit" : "Authorship unverified";
+        row.append(el("span", "pill tentative", note));
+      }
+      return row;
+    });
+    list.replaceChildren(...rows);
+    $("#scholar-results").textContent = matches.length
+      ? `Showing ${rows.length} of ${matches.length} listings`
+      : "No listings match this search.";
+    more.hidden = rows.length >= matches.length;
+  }
+
+  function reset() {
+    limit = pageSize;
+    render();
+  }
+
+  const researchers = catalog.researchers.filter((item) => data.researchers[item.id]?.length);
+  addOptions(person, researchers.map((item) => [item.id, item.name]));
+  $("#scholar-date").textContent = `Profile snapshot from ${dateLabel(data.reviewedOn)}`;
+  person.addEventListener("change", reset);
+  search.addEventListener("input", reset);
+  more.addEventListener("click", () => {
+    const firstNew = limit;
+    limit += pageSize;
+    render();
+    list.children[firstNew]?.querySelector("a")?.focus();
+  });
+  for (const account of researchers) {
+    const actions = elements.researchers.querySelector(`[data-researcher="${account.id}"] .researcher-actions`);
+    const button = el("button", "", `Browse ${data.researchers[account.id].length} Scholar listings`);
+    button.type = "button";
+    button.addEventListener("click", () => {
+      person.value = account.id;
+      search.value = "";
+      panel.hidden = false;
+      reset();
+      person.focus();
+      panel.scrollIntoView({ block: "nearest" });
+    });
+    actions.append(button);
+  }
+}
+
 function initialize(config) {
   catalog = config;
   repository = /^[A-Za-z\d-]+\/[A-Za-z\d_.-]+$/.test(config.repository || "") ? config.repository : null;
@@ -259,13 +327,20 @@ function initialize(config) {
   $("#updated").textContent = lastChecked ? `Last checked ${dateLabel(lastChecked)} · Weekly refresh` : "Shared venue catalog";
   for (const person of catalog.researchers) {
     const card = el("article", "researcher-card");
+    card.dataset.researcher = person.id;
     const initials = person.name.split(" ").map((part) => part[0]).join("");
     const count = papers.filter((paper) => paper.people.includes(person.id)).length;
+    const actions = el("div", "researcher-actions");
+    actions.append(link("Google Scholar ↗", person.scholar));
     card.append(el("span", `group-chip group-chip-${person.id}`, initials), el("h3", "", `Dr. ${person.name}`),
       el("p", "", `${count} ${count === 1 ? "publication" : "publications"} in tracked venues`),
-      link("Google Scholar ↗", person.scholar));
+      actions);
     elements.researchers.append(card);
   }
+  fetch("./data/scholar-publications.json").then((response) => {
+    if (!response.ok) throw new Error(`Scholar snapshot returned ${response.status}`);
+    return response.json();
+  }).then(initializeScholar).catch((error) => console.error(error));
   for (const selector of [elements.area, elements.kind, elements.person]) selector.addEventListener("change", resetList);
   elements.zone.addEventListener("change", renderList);
   elements.search.addEventListener("input", resetList);
