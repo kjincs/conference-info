@@ -7831,7 +7831,7 @@
       "end": "2027-01-08",
       "edition": 2027,
       "location": "Hilton Waikoloa Village",
-      "discovery": "pending"
+      "discovery": "unavailable"
     },
     {
       "id": "resilience-week",
@@ -7881,7 +7881,7 @@
       "area": "systems-networking",
       "deadlines": [
         {
-          "kind": "registration",
+          "kind": "abstract",
           "cycle": "",
           "date": "2026-07-24",
           "source": "https://infocom2027.ieee-infocom.org/call-papers"
