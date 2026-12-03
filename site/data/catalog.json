@@ -521,6 +521,23 @@
         "DMC"
       ],
       "discovery": "pending"
+    },
+    {
+      "id": "issue-1",
+      "name": "International Conference on Privacy, Security, and Trust",
+      "short": "PST",
+      "area": "security-privacy",
+      "url": "https://pstnet.ca/pst2027/",
+      "deadlines": [
+        {
+          "kind": "paper",
+          "cycle": "",
+          "date": "2027-04-10",
+          "source": "https://pstnet.ca/pst2027/"
+        }
+      ],
+      "publications": [],
+      "discovery": "found"
     }
   ]
 }
