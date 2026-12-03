@@ -50,7 +50,7 @@
         </label>
       </div>
       <div class="filters">
-        <div class="search-box"><span aria-hidden="true" class="search-icon"></span><input id="search" type="search" aria-label="Search venues or papers" placeholder="Search venues or papers"></div>
+        <div class="search-box"><span aria-hidden="true" class="search-icon"></span><input id="search" type="search" aria-label="Search venues or latest papers" placeholder="Search venues or latest papers"></div>
         <select id="area" aria-label="Research area"><option value="">All research areas</option></select>
         <select id="kind" aria-label="Venue type">
           <option value="">All venue types</option>
@@ -75,18 +75,6 @@
     <section id="researchers" class="researchers" aria-labelledby="researchers-title">
       <div class="section-header"><div><h2 id="researchers-title">Research group</h2><p>Publication counts cover the venues tracked here.</p></div></div>
       <div id="researcher-list" class="researcher-list"></div>
-      <div id="scholar-list" class="scholar-list" hidden>
-        <div class="section-header">
-          <div><h3 id="scholar-title">Google Scholar listings</h3><p id="scholar-date"></p></div>
-        </div>
-        <div class="scholar-filters">
-          <select id="scholar-person" aria-label="Scholar researcher"></select>
-          <input id="scholar-search" type="search" aria-label="Search Scholar listings" placeholder="Search by title, venue, or year">
-        </div>
-        <p id="scholar-results" class="scholar-results" aria-live="polite"></p>
-        <ol id="scholar-entries" class="scholar-entries"></ol>
-        <button id="scholar-more" class="button button-outline more-venues" type="button" hidden>Show more listings</button>
-      </div>
     </section>
   </main>
   <footer class="container footer"><a class="brand footer-brand" href="./"><span class="brand-mark" aria-hidden="true">◈</span> Venue Watch</a><a href="https://sec-deadlines.github.io/">Security &amp; Privacy Conference Deadlines ↗</a><a id="repository-link" hidden>GitHub repository ↗</a></footer>

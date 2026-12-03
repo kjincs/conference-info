@@ -119,7 +119,7 @@ select { padding-right: 1.25rem; }
 .detail-body ol { list-style: none; margin: 0; padding: 0; }
 .detail-body li { border-top: 1px solid #e6ebe9; padding: .55rem 0; overflow-wrap: anywhere; }
 .detail-body p { margin: .2rem 0; color: var(--muted); }
-.paper-meta { margin-top: .25rem; color: var(--muted); }
+.paper-meta { margin-bottom: .25rem; color: var(--muted); }
 .empty { padding: 20px; color: var(--muted); margin: 0; }
 .researchers { margin: 45px 0 38px; }
 .researcher-list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
@@ -127,17 +127,6 @@ select { padding-right: 1.25rem; }
 .researcher-card h3 { margin: .5rem 0 .2rem; font-size: .98rem; }
 .researcher-card p { margin: 0 0 .5rem; color: var(--muted); font-size: .8rem; }
 .researcher-card a { font-size: .8rem; color: var(--green); }
-.researcher-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem; }
-.researcher-actions button { border: 0; padding: 0; background: transparent; color: var(--green); font-size: .8rem; text-decoration: underline; text-underline-offset: .2em; }
-.scholar-list { margin-top: 22px; padding: clamp(15px, 3vw, 24px); border: 1px solid var(--line); border-radius: 10px; background: white; }
-.scholar-list h3 { margin: 0; font-size: 1.25rem; }
-.scholar-filters { display: flex; flex-wrap: wrap; gap: 8px; }
-.scholar-filters input { flex: 1; min-width: min(100%, 215px); }
-.scholar-results { font: .73rem var(--mono); color: var(--muted); margin: 13px 0 8px; }
-.scholar-entries { list-style: none; margin: 0; padding: 0; }
-.scholar-entries li { padding: .65rem 0; border-top: 1px solid var(--line); font-size: .88rem; overflow-wrap: anywhere; }
-.scholar-entries p { margin: .28rem 0 0; color: var(--muted); font-size: .76rem; }
-.scholar-entries .pill { display: inline-block; margin-top: .3rem; }
 .footer { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; border-top: 1px solid var(--line); color: var(--muted); padding-block: 16px 24px; font-size: .82rem; }
 .footer-brand .brand-mark { color: var(--green); }
 dialog { margin: auto; border: 1px solid var(--line); border-radius: 14px; width: min(540px, calc(100% - 36px)); max-height: calc(100% - 36px); padding: 25px; box-shadow: 0 20px 70px #0005; color: var(--ink); }
