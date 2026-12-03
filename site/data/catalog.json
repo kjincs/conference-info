@@ -426,7 +426,7 @@
       "series": [
         "conf/ccs"
       ],
-      "discovery": "pending",
+      "discovery": "found",
       "referenceKey": "ccs"
     },
     {
@@ -637,7 +637,17 @@
           "origin": "sec-deadlines"
         }
       ],
-      "publications": [],
+      "publications": [
+        {
+          "title": "Let the Noise Speak: Harnessing Noise for a Unified Defense Against Adversarial and Backdoor Attacks",
+          "year": 2025,
+          "url": "https://shahriar0651.github.io/publications/",
+          "track": "Researcher bibliography",
+          "people": [
+            "hasan"
+          ]
+        }
+      ],
       "location": "Rome, Italy",
       "series": [
         "conf/esorics"
@@ -827,7 +837,17 @@
           "origin": "sec-deadlines"
         }
       ],
-      "publications": [],
+      "publications": [
+        {
+          "title": "V-PASS: Sybil-Resistant Pseudonym Self-Provisioning for V2X",
+          "year": 2026,
+          "url": "https://shahriar0651.github.io/publications/",
+          "track": "Researcher bibliography",
+          "people": [
+            "hasan"
+          ]
+        }
+      ],
       "location": "Singapore",
       "series": [
         "conf/wisec"
@@ -1244,7 +1264,17 @@
           "origin": "sec-deadlines"
         }
       ],
-      "publications": [],
+      "publications": [
+        {
+          "title": "Cornering the Stealthy Attacker: A Calibrated Ladder of Physics-Consistency Checks for Power-Grid State Estimation",
+          "year": 2027,
+          "url": "https://haic.uark.edu/publications/",
+          "track": "Lab bibliography",
+          "people": [
+            "qinghua"
+          ]
+        }
+      ],
       "location": "Victoria, British Columbia, Canada",
       "series": [
         "conf/sacrypt"
@@ -1815,7 +1845,17 @@
           "origin": "sec-deadlines"
         }
       ],
-      "publications": [],
+      "publications": [
+        {
+          "title": "Cornering the Stealthy Attacker: A Calibrated Ladder of Physics-Consistency Checks for Power-Grid State Estimation",
+          "year": 2027,
+          "url": "https://haic.uark.edu/publications/",
+          "track": "Lab bibliography",
+          "people": [
+            "qinghua"
+          ]
+        }
+      ],
       "location": "Gwangju, South Korea",
       "series": [
         "conf/sac"
@@ -1875,7 +1915,35 @@
           "origin": "sec-deadlines"
         }
       ],
-      "publications": [],
+      "publications": [
+        {
+          "title": "I-DETECT: In-network Deep Packet Inspection for Timed Event Correlation in Industrial Control Systems",
+          "year": 2026,
+          "url": "https://kjincs.github.io/research/publication.html",
+          "track": "Lab bibliography",
+          "people": [
+            "kevin"
+          ]
+        },
+        {
+          "title": "Classifying Malware Represented as Control Flow Graphs using Deep Graph Convolutional Neural Network",
+          "year": 2019,
+          "url": "https://kjincs.github.io/research/publication.html",
+          "track": "Lab bibliography",
+          "people": [
+            "kevin"
+          ]
+        },
+        {
+          "title": "Privacy Disclosure Through Smart Meters: Reactive Power Based Attack and Defense",
+          "year": 2017,
+          "url": "https://haic.uark.edu/publications/",
+          "track": "Lab bibliography",
+          "people": [
+            "qinghua"
+          ]
+        }
+      ],
       "location": "Berlin, Germany",
       "series": [
         "conf/dsn"
@@ -3029,7 +3097,17 @@
           "origin": "sec-deadlines"
         }
       ],
-      "publications": [],
+      "publications": [
+        {
+          "title": "Temporal Misalignment Attacks against Multimodal Perception in Autonomous Driving",
+          "year": 2026,
+          "url": "https://shahriar0651.github.io/publications/",
+          "track": "Researcher bibliography",
+          "people": [
+            "hasan"
+          ]
+        }
+      ],
       "location": "Reykjavik, Iceland",
       "start": "2027-05-03",
       "end": "2027-05-06"
@@ -3841,7 +3919,98 @@
           "origin": "sec-deadlines"
         }
       ],
-      "publications": [],
+      "publications": [
+        {
+          "title": "CAPTure: Classifying APT Stages and Techniques via Graph-Enhanced Network Flow Representations",
+          "year": 2025,
+          "url": "https://haic.uark.edu/publications/",
+          "track": "Lab bibliography",
+          "people": [
+            "qinghua"
+          ]
+        },
+        {
+          "title": "Non-Linear Polynomial Approximations of the Sigmoid for Plain and Encrypted Models",
+          "year": 2025,
+          "url": "https://haic.uark.edu/publications/",
+          "track": "Lab bibliography",
+          "people": [
+            "qinghua"
+          ]
+        },
+        {
+          "title": "POP-FA: Paillier and Order-Preserving encryption-based Facial Authentication",
+          "year": 2024,
+          "url": "https://haic.uark.edu/publications/",
+          "track": "Lab bibliography",
+          "people": [
+            "qinghua"
+          ]
+        },
+        {
+          "title": "Protecting Control Commands Using Low-Cost EM Sensors in the Smart Grid",
+          "year": 2023,
+          "url": "https://haic.uark.edu/publications/",
+          "track": "Lab bibliography",
+          "people": [
+            "qinghua"
+          ]
+        },
+        {
+          "title": "iAttackGen: Generative Synthesis of False Data Injection Attacks in Cyber-physical Systems",
+          "year": 2021,
+          "url": "https://shahriar0651.github.io/publications/",
+          "track": "Researcher bibliography",
+          "people": [
+            "hasan"
+          ]
+        },
+        {
+          "title": "A Machine Learning-based Approach for Automated Vulnerability Remediation Analysis",
+          "year": 2020,
+          "url": "https://haic.uark.edu/publications/",
+          "track": "Lab bibliography",
+          "people": [
+            "qinghua"
+          ]
+        },
+        {
+          "title": "Dynamic Risk-Aware Patch Scheduling",
+          "year": 2020,
+          "url": "https://haic.uark.edu/publications/",
+          "track": "Lab bibliography",
+          "people": [
+            "qinghua"
+          ]
+        },
+        {
+          "title": "Deep Learning-Based Data Forgery Detection in Automatic Generation Control",
+          "year": 2017,
+          "url": "https://haic.uark.edu/publications/",
+          "track": "Lab bibliography",
+          "people": [
+            "qinghua"
+          ]
+        },
+        {
+          "title": "Secure and Efficient Outsourcing of Large-Scale Nonlinear Programming",
+          "year": 2017,
+          "url": "https://haic.uark.edu/publications/",
+          "track": "Lab bibliography",
+          "people": [
+            "qinghua"
+          ]
+        },
+        {
+          "title": "Privacy-Aware and Trustworthy Data Aggregation in Mobile Sensing",
+          "year": 2015,
+          "url": "https://haic.uark.edu/publications/",
+          "track": "Lab bibliography",
+          "people": [
+            "qinghua"
+          ]
+        }
+      ],
       "location": "Newark, DE, USA",
       "start": "2026-09-14",
       "end": "2026-09-17",
@@ -4178,7 +4347,17 @@
           "origin": "sec-deadlines"
         }
       ],
-      "publications": [],
+      "publications": [
+        {
+          "title": "HotWire: Real-World Impersonation and Discharge Attacks on Electric Vehicle Charging Systems",
+          "year": 2026,
+          "url": "https://shahriar0651.github.io/publications/",
+          "track": "Researcher bibliography",
+          "people": [
+            "hasan"
+          ]
+        }
+      ],
       "location": "Denver, CO, USA",
       "start": "2027-08-09",
       "end": "2027-08-10",
@@ -5117,7 +5296,26 @@
           "origin": "sec-deadlines"
         }
       ],
-      "publications": [],
+      "publications": [
+        {
+          "title": "Optimizing the Selection of Vulnerability Remediation Actions in Operational Technology Environments",
+          "year": 2025,
+          "url": "https://haic.uark.edu/publications/",
+          "track": "Lab bibliography",
+          "people": [
+            "qinghua"
+          ]
+        },
+        {
+          "title": "Deep Learning-Based Data Forgery Detection in Automatic Generation Control",
+          "year": 2017,
+          "url": "https://haic.uark.edu/publications/",
+          "track": "Lab bibliography",
+          "people": [
+            "qinghua"
+          ]
+        }
+      ],
       "location": "Avignon, France",
       "start": "2025-09-11",
       "end": "2025-09-11"
@@ -6737,6 +6935,15 @@
       "deadlines": [],
       "publications": [
         {
+          "title": "PPM-HDA: Privacy-Preserving and Multifunctional Health Data Aggregation with Fault Tolerance for Cloud Assisted WBANs",
+          "year": 2016,
+          "url": "https://haic.uark.edu/publications/",
+          "people": [
+            "qinghua"
+          ],
+          "track": "Publication"
+        },
+        {
           "title": "Mitigating Routing Misbehavior in Disruption Tolerant Networks",
           "year": 2012,
           "url": "https://dblp.org/rec/journals/tifs/LiC12",
@@ -6746,13 +6953,13 @@
           "track": "Publication"
         },
         {
-          "title": "PPM-HDA: Privacy-Preserving and Multifunctional Health Data Aggregation with Fault Tolerance for Cloud Assisted WBANs",
-          "year": 2016,
+          "title": "PPM-HDA: Privacypreserving and multifunctional health data aggregation with fault tolerance for cloud assisted WBANs",
+          "year": 1940,
           "url": "https://haic.uark.edu/publications/",
+          "track": "Lab bibliography",
           "people": [
             "qinghua"
-          ],
-          "track": "Publication"
+          ]
         }
       ],
       "url": "https://signalprocessingsociety.org/publications-resources/ieee-transactions-information-forensics-and-security/about-transactions",
@@ -6814,6 +7021,15 @@
       ],
       "publications": [
         {
+          "title": "Enhancing Security of Grid Control Systems through In-network Collaboration of Programmable Data Planes",
+          "year": 2026,
+          "url": "https://kjincs.github.io/research/publication.html",
+          "track": "Lab bibliography",
+          "people": [
+            "kevin"
+          ]
+        },
+        {
           "title": "An In-Network Approach for PMU Missing Data Recovery with Data Plane Programmability",
           "year": 2025,
           "url": "https://kjincs.github.io/research/publication.html",
@@ -6823,6 +7039,33 @@
           "track": "Publication"
         },
         {
+          "title": "InVue: Inferring Vulnerabilities From Encrypted Web Traffic",
+          "year": 2025,
+          "url": "https://haic.uark.edu/publications/",
+          "track": "Lab bibliography",
+          "people": [
+            "qinghua"
+          ]
+        },
+        {
+          "title": "A Deep Learning Approach for In-Network Synchrophasor Missing Data Recovery Using Programmable Network Switches",
+          "year": 2024,
+          "url": "https://kjincs.github.io/research/publication.html",
+          "track": "Lab bibliography",
+          "people": [
+            "kevin"
+          ]
+        },
+        {
+          "title": "Leveraging Compact Data Accumulator to Enable In-Network Anomaly Detection in Programmable Switches for Power Grids",
+          "year": 2024,
+          "url": "https://kjincs.github.io/research/publication.html",
+          "track": "Lab bibliography",
+          "people": [
+            "kevin"
+          ]
+        },
+        {
           "title": "Industrial Network Protocol Security Enhancement Using Programmable Switches",
           "year": 2023,
           "url": "https://kjincs.github.io/research/publication.html",
@@ -6830,6 +7073,51 @@
             "kevin"
           ],
           "track": "Publication"
+        },
+        {
+          "title": "A Framework to Evaluate PMU Networks for Resiliency Under Network Failure Conditions",
+          "year": 2022,
+          "url": "https://kjincs.github.io/research/publication.html",
+          "track": "Lab bibliography",
+          "people": [
+            "kevin"
+          ]
+        },
+        {
+          "title": "Automatically Locating Mitigation Information for Security Vulnerabilities",
+          "year": 2020,
+          "url": "https://haic.uark.edu/publications/",
+          "track": "Lab bibliography",
+          "people": [
+            "qinghua"
+          ]
+        },
+        {
+          "title": "Cyber-Resilience Enhancement of PMU Networks Using Software-Defined Networking",
+          "year": 2020,
+          "url": "https://kjincs.github.io/research/publication.html",
+          "track": "Lab bibliography",
+          "people": [
+            "kevin"
+          ]
+        },
+        {
+          "title": "Flooding Attacks against Secure Time-Critical Communications in the Power Grid",
+          "year": 2017,
+          "url": "https://haic.uark.edu/publications/",
+          "track": "Lab bibliography",
+          "people": [
+            "qinghua"
+          ]
+        },
+        {
+          "title": "iHEMS: An Information-Centric Approach to Secure Home Energy Management",
+          "year": 2012,
+          "url": "https://haic.uark.edu/publications/",
+          "track": "Lab bibliography",
+          "people": [
+            "qinghua"
+          ]
         }
       ],
       "url": "https://www.comsoc.org/conferences-events/ieee-international-conference-communications-control-and-computing-technologies-smart-grids-2027",
@@ -6847,7 +7135,8 @@
       "edition": 2027,
       "start": "2027-10-25",
       "end": "2027-10-28",
-      "location": "Tokyo, Japan"
+      "location": "Tokyo, Japan",
+      "discovery": "found"
     },
     {
       "id": "ieee-pesgm",
@@ -6880,7 +7169,8 @@
       "start": "2027-07-25",
       "end": "2027-07-29",
       "location": "San Francisco, California, USA",
-      "cfp": "https://pes-gm.org/2026-montreal/program-at-a-glance/2027-call-for-papers/"
+      "cfp": "https://pes-gm.org/2026-montreal/program-at-a-glance/2027-call-for-papers/",
+      "discovery": "found"
     },
     {
       "id": "ieee-isgt-na",
@@ -6889,7 +7179,26 @@
       "kind": "conference",
       "area": "smart-grid",
       "deadlines": [],
-      "publications": [],
+      "publications": [
+        {
+          "title": "The Effects of Flooding Attacks on Time-Critical Communications in the Smart Grid",
+          "year": 2015,
+          "url": "https://haic.uark.edu/publications/",
+          "track": "Lab bibliography",
+          "people": [
+            "qinghua"
+          ]
+        },
+        {
+          "title": "Simulation models for evaluation of network design and hierarchical transactive control mechanisms in smart grids",
+          "year": 2012,
+          "url": "https://kjincs.github.io/research/publication.html",
+          "track": "Lab bibliography",
+          "people": [
+            "kevin"
+          ]
+        }
+      ],
       "url": "https://ieee-pes.org/events/upcoming-events/",
       "aliases": [
         "ISGT",
@@ -6897,7 +7206,8 @@
       ],
       "relatedAreas": [
         "power-systems"
-      ]
+      ],
+      "discovery": "pending"
     },
     {
       "id": "acm-e-energy",
@@ -6928,7 +7238,8 @@
       "relatedAreas": [
         "smart-grid"
       ],
-      "edition": 2027
+      "edition": 2027,
+      "discovery": "unavailable"
     },
     {
       "id": "iccps",
@@ -6948,7 +7259,17 @@
           "at": "2026-11-05T23:59:59-12:00"
         }
       ],
-      "publications": [],
+      "publications": [
+        {
+          "title": "C-BADE: Concept‑Based Anomaly Detection and Explanation Using Genetic Algorithm for Power Grids",
+          "year": 2026,
+          "url": "https://haic.uark.edu/publications/",
+          "track": "Lab bibliography",
+          "people": [
+            "qinghua"
+          ]
+        }
+      ],
       "url": "https://iccps.acm.org/",
       "series": [
         "conf/iccps",
@@ -6965,7 +7286,8 @@
       "start": "2027-05-17",
       "end": "2027-05-20",
       "location": "Boulder, Colorado, USA",
-      "cfp": "https://hscc-iccps2027.taylortjohnson.com/call-for-papers/"
+      "cfp": "https://hscc-iccps2027.taylortjohnson.com/call-for-papers/",
+      "discovery": "found"
     },
     {
       "id": "allerton",
@@ -6993,7 +7315,8 @@
       "edition": 2026,
       "start": "2026-09-15",
       "end": "2026-09-18",
-      "location": "Urbana, Illinois, USA"
+      "location": "Urbana, Illinois, USA",
+      "discovery": "found"
     },
     {
       "id": "ifip-cip",
@@ -7013,7 +7336,8 @@
       ],
       "edition": 2027,
       "start": "2027-03-15",
-      "end": "2027-03-16"
+      "end": "2027-03-16",
+      "discovery": "pending"
     },
     {
       "id": "naps",
@@ -7050,7 +7374,8 @@
       "relatedAreas": [
         "smart-grid"
       ],
-      "edition": 2026
+      "edition": 2026,
+      "discovery": "pending"
     },
     {
       "id": "critis",
@@ -7058,7 +7383,14 @@
       "name": "International Conference on Critical Information Infrastructures Security",
       "kind": "conference",
       "area": "security-privacy",
-      "deadlines": [],
+      "deadlines": [
+        {
+          "kind": "paper",
+          "cycle": "",
+          "date": "2026-07-24",
+          "source": "https://critis2026.com/call-for-papers-2/"
+        }
+      ],
       "publications": [],
       "url": "https://critis2026.com/",
       "series": [
@@ -7068,7 +7400,9 @@
         "power-systems",
         "smart-grid"
       ],
-      "edition": 2026
+      "edition": 2026,
+      "cfp": "https://critis2026.com/call-for-papers-2/",
+      "discovery": "found"
     },
     {
       "id": "hicss",
@@ -7085,7 +7419,12 @@
       "relatedAreas": [
         "power-systems",
         "smart-grid"
-      ]
+      ],
+      "start": "2027-01-05",
+      "end": "2027-01-08",
+      "edition": 2027,
+      "location": "Hilton Waikoloa Village",
+      "discovery": "pending"
     },
     {
       "id": "resilience-week",
@@ -7103,7 +7442,8 @@
       "relatedAreas": [
         "smart-grid",
         "security-privacy"
-      ]
+      ],
+      "discovery": "unavailable"
     },
     {
       "id": "infocom",
@@ -7112,6 +7452,12 @@
       "kind": "conference",
       "area": "systems-networking",
       "deadlines": [
+        {
+          "kind": "registration",
+          "cycle": "",
+          "date": "2026-07-24",
+          "source": "https://infocom2027.ieee-infocom.org/call-papers"
+        },
         {
           "date": "2026-07-31",
           "cycle": "",
@@ -7128,7 +7474,9 @@
       "edition": 2027,
       "start": "2027-05-24",
       "end": "2027-05-27",
-      "location": "Honolulu, Hawaii, USA"
+      "location": "Honolulu, Hawaii, USA",
+      "cfp": "https://infocom2027.ieee-infocom.org/call-papers",
+      "discovery": "found"
     },
     {
       "id": "nsdi",
@@ -7136,7 +7484,26 @@
       "name": "USENIX Symposium on Networked Systems Design and Implementation",
       "kind": "conference",
       "area": "systems-networking",
-      "deadlines": [],
+      "deadlines": [
+        {
+          "kind": "paper",
+          "cycle": "Spring Deadline",
+          "date": "2026-04-23",
+          "source": "https://www.usenix.org/conference/nsdi27/call-for-papers",
+          "time": "23:59",
+          "zone": "EDT",
+          "at": "2026-04-23T23:59:00-04:00"
+        },
+        {
+          "kind": "paper",
+          "cycle": "Fall Deadline",
+          "date": "2026-09-17",
+          "source": "https://www.usenix.org/conference/nsdi27/call-for-papers",
+          "time": "23:59",
+          "zone": "EDT",
+          "at": "2026-09-17T23:59:00-04:00"
+        }
+      ],
       "publications": [],
       "url": "https://www.usenix.org/conference/nsdi27/",
       "series": [
@@ -7146,7 +7513,8 @@
       "start": "2027-05-11",
       "end": "2027-05-13",
       "location": "Providence, Rhode Island, USA",
-      "cfp": "https://www.usenix.org/conference/nsdi27/call-for-papers"
+      "cfp": "https://www.usenix.org/conference/nsdi27/call-for-papers",
+      "discovery": "found"
     },
     {
       "id": "ieee-icc",
@@ -7181,7 +7549,8 @@
       "edition": 2027,
       "start": "2027-05-30",
       "end": "2027-06-03",
-      "location": "Washington, DC, USA"
+      "location": "Washington, DC, USA",
+      "discovery": "found"
     },
     {
       "id": "globecom",
@@ -7198,7 +7567,8 @@
       "edition": 2026,
       "start": "2026-12-07",
       "end": "2026-12-11",
-      "location": "Macau"
+      "location": "Macau",
+      "discovery": "pending"
     },
     {
       "id": "icdcs",
@@ -7228,7 +7598,8 @@
         "conf/icdcs"
       ],
       "edition": 2027,
-      "cfp": "https://icdcs2027.icdcs.org/calls/call-for-research-papers/"
+      "cfp": "https://icdcs2027.icdcs.org/calls/call-for-research-papers/",
+      "discovery": "found"
     },
     {
       "id": "icccn",
@@ -7236,14 +7607,53 @@
       "name": "International Conference on Computer Communications and Networks",
       "kind": "conference",
       "area": "systems-networking",
-      "deadlines": [],
-      "publications": [],
+      "deadlines": [
+        {
+          "kind": "registration",
+          "cycle": "",
+          "date": "2027-02-12",
+          "source": "https://www.icccn.org/icccn27/call-for-papers/index.html",
+          "time": "23:59",
+          "zone": "AoE",
+          "at": "2027-02-12T23:59:00-12:00"
+        },
+        {
+          "kind": "paper",
+          "cycle": "",
+          "date": "2027-03-07",
+          "source": "https://www.icccn.org/icccn27/call-for-papers/index.html",
+          "time": "23:59",
+          "zone": "AoE",
+          "at": "2027-03-07T23:59:00-12:00"
+        }
+      ],
+      "publications": [
+        {
+          "title": "Key-HIT: Hash-Induced Transformation for Keystroke Dynamics-Based Private Continuous Authentication",
+          "year": 2026,
+          "url": "https://haic.uark.edu/publications/",
+          "track": "Lab bibliography",
+          "people": [
+            "qinghua"
+          ]
+        },
+        {
+          "title": "A Fine-Grained Spatial Cloaking Scheme for Privacy-Aware Users in Location-Based Services",
+          "year": 2014,
+          "url": "https://haic.uark.edu/publications/",
+          "track": "Lab bibliography",
+          "people": [
+            "qinghua"
+          ]
+        }
+      ],
       "url": "https://www.icccn.org/icccn27/",
       "series": [
         "conf/icccn"
       ],
       "edition": 2027,
-      "cfp": "https://www.icccn.org/icccn27/call-for-papers/index.html"
+      "cfp": "https://www.icccn.org/icccn27/call-for-papers/index.html",
+      "discovery": "found"
     },
     {
       "id": "iotdi",
@@ -7259,7 +7669,8 @@
       ],
       "relatedAreas": [
         "security-privacy"
-      ]
+      ],
+      "discovery": "pending"
     },
     {
       "id": "safecomp",
@@ -7277,7 +7688,8 @@
         "security-privacy"
       ],
       "edition": 2027,
-      "cfp": "https://safecomp2027.hosted.york.ac.uk/call-for-papers/"
+      "cfp": "https://safecomp2027.hosted.york.ac.uk/call-for-papers/",
+      "discovery": "pending"
     },
     {
       "id": "issre",
@@ -7285,7 +7697,20 @@
       "name": "IEEE International Symposium on Software Reliability Engineering",
       "kind": "conference",
       "area": "systems-networking",
-      "deadlines": [],
+      "deadlines": [
+        {
+          "kind": "registration",
+          "cycle": "",
+          "date": "2027-04-09",
+          "source": "https://conf.researchr.org/track/issre-2027/issre-2027-papers"
+        },
+        {
+          "kind": "paper",
+          "cycle": "",
+          "date": "2027-04-16",
+          "source": "https://conf.researchr.org/track/issre-2027/issre-2027-papers"
+        }
+      ],
       "publications": [],
       "url": "https://conf.researchr.org/home/issre-2027",
       "series": [
@@ -7295,7 +7720,8 @@
         "security-privacy"
       ],
       "edition": 2027,
-      "cfp": "https://conf.researchr.org/track/issre-2027/issre-2027-papers"
+      "cfp": "https://conf.researchr.org/track/issre-2027/issre-2027-papers",
+      "discovery": "found"
     },
     {
       "id": "ladc",
@@ -7348,7 +7774,14 @@
       "name": "IEEE International Conference on Cyber Security and Resilience",
       "kind": "conference",
       "area": "security-privacy",
-      "deadlines": [],
+      "deadlines": [
+        {
+          "kind": "paper",
+          "cycle": "",
+          "date": "2026-03-09",
+          "source": "https://www.ieee-csr.org/call-information/"
+        }
+      ],
       "publications": [],
       "url": "https://www.ieee-csr.org/",
       "series": [
@@ -7356,7 +7789,9 @@
       ],
       "relatedAreas": [
         "smart-grid"
-      ]
+      ],
+      "cfp": "https://www.ieee-csr.org/call-information/",
+      "discovery": "found"
     },
     {
       "id": "icisc",
@@ -7369,7 +7804,9 @@
       "url": "https://www.icisc.org/",
       "series": [
         "conf/icisc"
-      ]
+      ],
+      "edition": 2026,
+      "discovery": "pending"
     },
     {
       "id": "conpro",
@@ -7441,7 +7878,8 @@
       "publications": [],
       "url": "https://tpdp26.cs.uchicago.edu/",
       "edition": 2026,
-      "archived": false
+      "archived": false,
+      "discovery": "unavailable"
     },
     {
       "id": "tis",
@@ -7477,7 +7915,8 @@
       "publications": [],
       "url": "https://homomorphicencryption.org/wahc-2026-14th-workshop-on-encrypted-computing-applied-homomorphic-cryptography/",
       "edition": 2026,
-      "archived": false
+      "archived": false,
+      "discovery": "pending"
     },
     {
       "id": "cps-spc",
@@ -7569,11 +8008,23 @@
       "name": "Workshop on Binary Analysis Research",
       "kind": "workshop",
       "area": "security-privacy",
-      "deadlines": [],
+      "deadlines": [
+        {
+          "kind": "paper",
+          "cycle": "",
+          "date": "2026-01-16",
+          "source": "https://www.ndss-symposium.org/ndss2026/submissions/cfp-bar/",
+          "time": "23:59",
+          "zone": "AoE",
+          "at": "2026-01-16T23:59:00-12:00"
+        }
+      ],
       "publications": [],
       "url": "https://www.ndss-symposium.org/ndss2026/co-located-events/bar/",
       "edition": 2026,
-      "archived": false
+      "archived": false,
+      "cfp": "https://www.ndss-symposium.org/ndss2026/submissions/cfp-bar/",
+      "discovery": "found"
     },
     {
       "id": "din",
@@ -7618,10 +8069,21 @@
       "kind": "workshop",
       "area": "security-privacy",
       "deadlines": [],
-      "publications": [],
+      "publications": [
+        {
+          "title": "Reconstructing hash reversal proof of work",
+          "year": 2011,
+          "url": "https://kjincs.github.io/research/publication.html",
+          "track": "Lab bibliography",
+          "people": [
+            "kevin"
+          ]
+        }
+      ],
       "url": "https://www.usenix.org/conference/leet13",
       "edition": 2013,
       "archived": true
     }
-  ]
+  ],
+  "checkedAt": "2026-12-03"
 }
