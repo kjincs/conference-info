@@ -126,17 +126,36 @@ function cutoff(deadline, upcoming) {
   return upcoming ? Date.parse(deadline.date) : Date.parse(deadline.date) + dayMs * 1.5;
 }
 
+function closedForMoreThanTwoMonths(date, closedAt, now) {
+  const closingDay = new Date(date);
+  // Keep the cutoff's time relative to the official date, including any time-zone offset.
+  const offset = closedAt - closingDay.getTime();
+  const visibleUntil = new Date(Date.UTC(closingDay.getUTCFullYear(), closingDay.getUTCMonth() + 3, 0));
+  visibleUntil.setUTCDate(Math.min(closingDay.getUTCDate(), visibleUntil.getUTCDate()));
+  return now > visibleUntil.getTime() + offset;
+}
+
 function classify(venue, now) {
   const papers = venue.deadlines.filter((item) => item.kind === "paper");
   const next = papers.find((item) => cutoff(item, true) > now);
   if (next) return { status: "upcoming", deadline: next };
-  const abstract = venue.deadlines.find((item) => item.kind === "abstract" && cutoff(item, true) > now);
+  const abstracts = venue.deadlines.filter((item) => item.kind === "abstract");
+  const abstract = abstracts.find((item) => cutoff(item, true) > now);
   if (abstract) return { status: "upcoming", deadline: abstract };
-  const mostRecent = papers.at(-1);
-  if (mostRecent && cutoff(mostRecent, false) <= now) return { status: "closed", deadline: mostRecent };
+  const mostRecent = [...papers, ...abstracts].reduce((latest, deadline) =>
+    !latest || cutoff(deadline, false) > cutoff(latest, false) ? deadline : latest, undefined);
   if (!mostRecent && venue.kind === "journal") return { status: "journal" };
+  // An event's end gives an upper bound when the submission date is missing.
+  const eventEnd = venue.end || (venue.archived && Number.isInteger(venue.edition) ? `${venue.edition}-12-31` : "");
+  const closing = mostRecent || (eventEnd && { date: eventEnd });
+  if (closing) {
+    const closedAt = cutoff(closing, false);
+    if (closedAt <= now) {
+      const status = closedForMoreThanTwoMonths(closing.date, closedAt, now) ? "hidden" : "closed";
+      return { status, deadline: mostRecent };
+    }
+  }
   if (venue.archived) return { status: "closed" };
-  if (!mostRecent && venue.end && Date.parse(venue.end) + dayMs * 1.5 <= now) return { status: "closed" };
   return { status: "unannounced", deadline: mostRecent };
 }
 
@@ -287,8 +306,10 @@ function renderList() {
   const region = elements.location.value;
   const openDetails = new Set([...elements.venueList.querySelectorAll("details[open]")].map((item) =>
     `${item.closest("article").dataset.venue}/${item.className}`));
-  const entries = catalog.venues.map((venue) => ({ venue, latest: latestPublications(venue), ...classify(venue, now) }));
-  lastDeadlineState = entries.map(({ status }) => status).join("|");
+  const states = catalog.venues.map((venue) => ({ venue, ...classify(venue, now) }));
+  lastDeadlineState = states.map(({ status }) => status).join("|");
+  const entries = states.filter(({ status }) => status !== "hidden")
+    .map((state) => ({ ...state, latest: latestPublications(state.venue) }));
   const visible = entries.filter(({ venue, latest, status }) => {
     const searchable = [venue.name, venue.short, venue.location, venue.edition, ...(venue.aliases || []),
       ...[...latest.values()].flatMap((paper) => [paper.title, paper.year]),
@@ -314,7 +335,7 @@ function renderList() {
   elements.venueList.replaceChildren(...(cards.length ? cards : [el("p", "empty", "No venues match these filters.")]));
   elements.results.textContent = visible.length > cards.length
     ? `Showing ${cards.length} of ${visible.length} matches`
-    : `${visible.length} of ${catalog.venues.length} venues`;
+    : `${visible.length} of ${entries.length} venues`;
   elements.more.hidden = cards.length >= visible.length;
   $("#upcoming-count").textContent = entries.filter((entry) => entry.status === "upcoming" && !entry.deadline.tentative).length;
 }
