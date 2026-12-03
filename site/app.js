@@ -13,7 +13,31 @@ let statusFilter = "all";
 let lastDeadlineState;
 const labels = { upcoming: "Upcoming", journal: "Journal submissions", unannounced: "Awaiting dates", closed: "Closed" };
 const kinds = { conference: "Conference", workshop: "Workshop", journal: "Journal" };
-const usCountry = /^(?:u\.?s\.?(?:a\.?)?|united states(?: of america)?)$/;
+// UN M49 regions (unstats.un.org/unsd/methodology/m49/overview/), with TW in Asia for catalog matching.
+const regionCountries = {
+  us: "US",
+  europe: `AD AL AT AX BA BE BG BY CH CZ DE DK EE ES FI FO FR GB GG GI GR HR HU IE IM IS IT JE LI LT LU
+           LV MC MD ME MK MT NL NO PL PT RO RS RU SE SI SJ SK SM UA VA`,
+  asia: `AE AF AM AZ BD BH BN BT CN CY GE HK ID IL IN IQ IR JO JP KG KH KP KR KW KZ LA LB LK MM MN MO MV
+         MY NP OM PH PK PS QA SA SG SY TH TJ TL TM TR TW UZ VN YE`,
+  other: `AO BF BI BJ BW CD CF CG CI CM CV DJ DZ EG EH ER ET GA GH GM GN GQ GW IO KE KM LR LS LY MA MG ML
+          MR MU MW MZ NA NE NG RE RW SC SD SH SL SN SO SS ST SZ TD TF TG TN TZ UG YT ZA ZM ZW
+          AG AI AR AW BB BL BM BO BQ BR BS BV BZ CA CL CO CR CU CW DM DO EC FK GD GF GL GP GS GT GY HN HT
+          JM KN KY LC MF MQ MS MX NI PA PE PM PR PY SR SV SX TC TT UY VC VE VG VI
+          AS AU CC CK CX FJ FM GU HM KI MH MP NC NF NR NU NZ PF PG PN PW SB TK TO TV UM VU WF WS AQ`,
+};
+const regionByCountry = new Map(Object.entries(regionCountries).flatMap(([region, codes]) =>
+  codes.split(/\s+/).map((code) => [code, region])));
+const countryNames = new Intl.DisplayNames("en", { type: "region" });
+const countryByLocation = new Map([
+  ...Array.from(regionByCountry.keys(), (code) => [locationKey(countryNames.of(code)), code]),
+  ["usa", "US"], ["united states of america", "US"],
+  ["uk", "GB"], ["great britain", "GB"], ["england", "GB"], ["scotland", "GB"],
+  ["wales", "GB"], ["northern ireland", "GB"], ["the netherlands", "NL"], ["czech republic", "CZ"],
+  ["korea", "KR"], ["republic of korea", "KR"], ["hong kong", "HK"], ["hong kong sar", "HK"],
+  ["macao", "MO"], ["macau", "MO"], ["uae", "AE"], ["turkey", "TR"], ["turkiye", "TR"],
+  ["ivory coast", "CI"],
+]);
 // These region names and abbreviations can identify a US venue when the country is omitted.
 const usRegions = new Set([
   "alabama", "alaska", "arizona", "arkansas", "california", "colorado", "connecticut", "delaware",
@@ -79,13 +103,22 @@ function displayEvent(venue) {
   return formatter.formatRange(new Date(venue.start), new Date(venue.end));
 }
 
+function locationKey(value) {
+  return value.trim().toLowerCase().normalize("NFKD").replace(/\p{M}/gu, "").replace(/’/g, "'").replace(/\./g, "");
+}
+
 function locationRegion(location) {
-  const place = location?.trim().toLowerCase();
-  if (!place || /^(?:(?:online|virtual|remote)(?:[ -]only)?|tba|tbd|to be (?:announced|determined)|unknown|n\/?a)[.!]?$/.test(place)) {
-    return "";
-  }
-  const region = place.split(/\s*[,(]\s*/).at(-1).replace(/\)$/, "").trim();
-  return usCountry.test(region) || usRegions.has(region) ? "us" : "non-us";
+  if (!location || /^n\/?a\.?$/i.test(location.trim())) return "";
+  const parts = location.split(/[(),]/).map(locationKey).filter(Boolean);
+  const place = parts.at(-1) || "";
+  const country = countryByLocation.get(place) || place.toUpperCase();
+  return regionByCountry.get(country) || (usRegions.has(place) ? "us" : "");
+}
+
+function matchesLocation(location, filter) {
+  if (!filter) return true;
+  const region = locationRegion(location);
+  return filter === "non-us" ? Boolean(region) && region !== "us" : region === filter;
 }
 
 function cutoff(deadline, upcoming) {
@@ -264,7 +297,7 @@ function renderList() {
     return (statusFilter === "all" || status === statusFilter) &&
       (!elements.area.value || [venue.area, ...(venue.relatedAreas || [])].includes(elements.area.value)) &&
       (!elements.kind.value || elements.kind.value === (venue.kind || "conference")) &&
-      (!region || locationRegion(venue.location) === region) &&
+      matchesLocation(venue.location, region) &&
       (!elements.person.value || latest.has(elements.person.value)) &&
       terms.every((term) => searchable.includes(term));
   });
