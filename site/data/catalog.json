@@ -8,11 +8,7 @@
     },
     {
       "id": "power-systems",
-      "label": "Power systems"
-    },
-    {
-      "id": "smart-grid",
-      "label": "Smart grid"
+      "label": "Power systems & smart grid"
     },
     {
       "id": "systems-networking",
@@ -747,7 +743,6 @@
       ],
       "discovery": "pending",
       "relatedAreas": [
-        "smart-grid",
         "security-privacy"
       ]
     },
@@ -7141,7 +7136,7 @@
       "short": "IEEE TSG",
       "name": "IEEE Transactions on Smart Grid",
       "kind": "journal",
-      "area": "smart-grid",
+      "area": "power-systems",
       "deadlines": [],
       "publications": [
         {
@@ -7189,9 +7184,6 @@
       "series": [
         "journals/tsg"
       ],
-      "relatedAreas": [
-        "power-systems"
-      ],
       "pageLimit": {
         "pages": 10,
         "note": "initial submission",
@@ -7231,7 +7223,7 @@
       "short": "IEEE TII",
       "name": "IEEE Transactions on Industrial Informatics",
       "kind": "journal",
-      "area": "smart-grid",
+      "area": "power-systems",
       "deadlines": [],
       "publications": [],
       "url": "https://ieeexplore.ieee.org/xpl/RecentIssue.jsp?punumber=9424",
@@ -7239,7 +7231,6 @@
         "journals/tii"
       ],
       "relatedAreas": [
-        "power-systems",
         "security-privacy"
       ]
     },
@@ -7256,8 +7247,7 @@
         "journals/ijcip"
       ],
       "relatedAreas": [
-        "power-systems",
-        "smart-grid"
+        "power-systems"
       ]
     },
     {
@@ -7349,7 +7339,7 @@
         "journals/tcps"
       ],
       "relatedAreas": [
-        "smart-grid",
+        "power-systems",
         "systems-networking"
       ],
       "aliases": [
@@ -7374,7 +7364,7 @@
       "short": "IEEE SmartGridComm",
       "name": "IEEE International Conference on Communications, Control, and Computing Technologies for Smart Grids",
       "kind": "conference",
-      "area": "smart-grid",
+      "area": "power-systems",
       "deadlines": [
         {
           "date": "2027-03-31",
@@ -7504,7 +7494,6 @@
         "IEEE International Conference on Smart Grid Communications"
       ],
       "relatedAreas": [
-        "power-systems",
         "security-privacy"
       ],
       "edition": 2027,
@@ -7558,9 +7547,6 @@
         "PESGM",
         "PES GM"
       ],
-      "relatedAreas": [
-        "smart-grid"
-      ],
       "edition": 2027,
       "start": "2027-07-25",
       "end": "2027-07-29",
@@ -7573,7 +7559,7 @@
       "short": "IEEE PES ISGT North America",
       "name": "IEEE PES Innovative Smart Grid Technologies Conference North America",
       "kind": "conference",
-      "area": "smart-grid",
+      "area": "power-systems",
       "deadlines": [],
       "publications": [
         {
@@ -7612,9 +7598,6 @@
         "ISGT",
         "PES ISGT"
       ],
-      "relatedAreas": [
-        "power-systems"
-      ],
       "discovery": "pending"
     },
     {
@@ -7643,9 +7626,6 @@
       "aliases": [
         "e-Energy",
         "ACM e-Energy"
-      ],
-      "relatedAreas": [
-        "smart-grid"
       ],
       "edition": 2027,
       "discovery": "unavailable"
@@ -7689,7 +7669,7 @@
         "HSCC+ICCPS"
       ],
       "relatedAreas": [
-        "smart-grid",
+        "power-systems",
         "security-privacy",
         "simulation-modeling"
       ],
@@ -7742,8 +7722,7 @@
         "conf/ifip11-10"
       ],
       "relatedAreas": [
-        "power-systems",
-        "smart-grid"
+        "power-systems"
       ],
       "edition": 2027,
       "start": "2027-03-15",
@@ -7784,9 +7763,6 @@
       "aliases": [
         "North American Power Symposium"
       ],
-      "relatedAreas": [
-        "smart-grid"
-      ],
       "edition": 2026,
       "discovery": "pending"
     },
@@ -7810,8 +7786,7 @@
         "conf/critis"
       ],
       "relatedAreas": [
-        "power-systems",
-        "smart-grid"
+        "power-systems"
       ],
       "edition": 2026,
       "cfp": "https://critis2026.com/call-for-papers-2/",
@@ -7830,8 +7805,7 @@
         "conf/hicss"
       ],
       "relatedAreas": [
-        "power-systems",
-        "smart-grid"
+        "power-systems"
       ],
       "start": "2027-01-05",
       "end": "2027-01-08",
@@ -7874,7 +7848,6 @@
         "RWS"
       ],
       "relatedAreas": [
-        "smart-grid",
         "security-privacy"
       ],
       "discovery": "unavailable"
@@ -8378,7 +8351,7 @@
         "conf/ieeecsr"
       ],
       "relatedAreas": [
-        "smart-grid"
+        "power-systems"
       ],
       "cfp": "https://www.ieee-csr.org/call-information/",
       "discovery": "found"
@@ -9103,7 +9076,7 @@
       "area": "simulation-modeling",
       "relatedAreas": [
         "systems-networking",
-        "smart-grid"
+        "power-systems"
       ],
       "aliases": [
         "DDDAS",
@@ -9170,10 +9143,7 @@
       "name": "IET Smart Grid",
       "short": "",
       "kind": "journal",
-      "area": "smart-grid",
-      "relatedAreas": [
-        "power-systems"
-      ],
+      "area": "power-systems",
       "url": "https://ietresearch.onlinelibrary.wiley.com/journal/25152947",
       "deadlines": [],
       "publications": [
@@ -9195,9 +9165,6 @@
       "short": "IEEE PowerTech",
       "kind": "conference",
       "area": "power-systems",
-      "relatedAreas": [
-        "smart-grid"
-      ],
       "url": "https://powertech2027.com/",
       "deadlines": [
         {
@@ -9265,9 +9232,6 @@
       "short": "IEEE GreenTech",
       "kind": "conference",
       "area": "power-systems",
-      "relatedAreas": [
-        "smart-grid"
-      ],
       "url": "https://ieeegreentech.org/",
       "deadlines": [],
       "publications": [
@@ -9319,9 +9283,6 @@
       "short": "MPCE",
       "kind": "journal",
       "area": "power-systems",
-      "relatedAreas": [
-        "smart-grid"
-      ],
       "url": "https://www.mpce.info/mpce/home",
       "deadlines": [],
       "publications": [
@@ -9343,9 +9304,6 @@
       "short": "IEEE JESTPE",
       "kind": "journal",
       "area": "power-systems",
-      "relatedAreas": [
-        "smart-grid"
-      ],
       "url": "https://ieeexplore.ieee.org/xpl/aboutJournal.jsp?punumber=6245517",
       "deadlines": [],
       "publications": [
@@ -9536,9 +9494,6 @@
       "short": "IEEE PEDG",
       "kind": "conference",
       "area": "power-systems",
-      "relatedAreas": [
-        "smart-grid"
-      ],
       "url": "https://www.pedg2026.com/",
       "deadlines": [],
       "publications": [
@@ -9744,9 +9699,6 @@
       "short": "IEEE TPEL",
       "kind": "journal",
       "area": "power-systems",
-      "relatedAreas": [
-        "smart-grid"
-      ],
       "url": "https://tpel.ieee.org/about/",
       "deadlines": [],
       "publications": [
@@ -9830,8 +9782,7 @@
       "kind": "workshop",
       "area": "security-privacy",
       "relatedAreas": [
-        "power-systems",
-        "smart-grid"
+        "power-systems"
       ],
       "deadlines": [],
       "publications": [
@@ -9876,9 +9827,6 @@
       "short": "IEEE ECCE",
       "kind": "conference",
       "area": "power-systems",
-      "relatedAreas": [
-        "smart-grid"
-      ],
       "url": "https://www.ieee-ecce.org/",
       "deadlines": [],
       "publications": [
@@ -9923,9 +9871,6 @@
       "short": "IEEE APEC",
       "kind": "conference",
       "area": "power-systems",
-      "relatedAreas": [
-        "smart-grid"
-      ],
       "url": "https://apec-conf.org/",
       "deadlines": [],
       "publications": [
@@ -10003,7 +9948,7 @@
       "kind": "conference",
       "area": "systems-networking",
       "relatedAreas": [
-        "smart-grid",
+        "power-systems",
         "security-privacy"
       ],
       "deadlines": [],
@@ -10148,10 +10093,7 @@
       "name": "Sustainable Energy, Grids and Networks",
       "short": "SEGAN",
       "kind": "journal",
-      "area": "smart-grid",
-      "relatedAreas": [
-        "power-systems"
-      ],
+      "area": "power-systems",
       "url": "https://www.sciencedirect.com/journal/sustainable-energy-grids-and-networks",
       "deadlines": [],
       "publications": [

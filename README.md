@@ -1,6 +1,6 @@
 # Venue Watch
 
-Venue Watch tracks conferences, workshops, journals, submission deadlines, and group publications. The catalog covers security and privacy, power systems, smart grid, systems and networking, and simulation and modeling.
+Venue Watch tracks conferences, workshops, journals, submission deadlines, and group publications. The catalog covers security and privacy, power systems and smart grids, systems and networking, and simulation and modeling.
 
 Each venue displays one latest publication per researcher. Publication year determines recency. For tied years, the alphabetically first title appears.
 

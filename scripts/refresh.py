@@ -55,6 +55,8 @@ def parse_submission(issue, areas):
         raise ValueError("Enter a venue name of 1–120 characters.")
     if not isinstance(short, str) or len(clean(short)) > 40:
         raise ValueError("Use an abbreviation of at most 40 characters.")
+    if area == "smart-grid":  # Accept GitHub issues created before the areas were merged.
+        area = "power-systems"
     if not isinstance(area, str) or area not in areas:
         raise ValueError("Select a configured research area.")
     kind = data.get("kind", "conference")
