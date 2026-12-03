@@ -17,6 +17,10 @@
     {
       "id": "systems-networking",
       "label": "Systems & networking"
+    },
+    {
+      "id": "simulation-modeling",
+      "label": "Simulation & modeling"
     }
   ],
   "researchers": [
@@ -7672,7 +7676,8 @@
           "track": "Lab bibliography",
           "people": [
             "qinghua"
-          ]
+          ],
+          "scholar": true
         }
       ],
       "url": "https://iccps.acm.org/",
@@ -7685,7 +7690,8 @@
       ],
       "relatedAreas": [
         "smart-grid",
-        "security-privacy"
+        "security-privacy",
+        "simulation-modeling"
       ],
       "edition": 2027,
       "start": "2027-05-17",
@@ -8668,6 +8674,1319 @@
       "url": "https://www.usenix.org/conference/leet13",
       "edition": 2013,
       "archived": true
+    },
+    {
+      "id": "acm-pads",
+      "name": "ACM SIGSIM Conference on Principles of Advanced Discrete Simulation",
+      "short": "ACM SIGSIM PADS",
+      "kind": "conference",
+      "area": "simulation-modeling",
+      "relatedAreas": [
+        "systems-networking"
+      ],
+      "aliases": [
+        "Principles of Advanced Discrete Simulation",
+        "PADS"
+      ],
+      "url": "https://sigsim.acm.org/conf/pads/2027/",
+      "series": [
+        "conf/pads"
+      ],
+      "deadlines": [
+        {
+          "kind": "paper",
+          "cycle": "Cycle 1",
+          "date": "2026-11-13",
+          "source": "https://sigsim.acm.org/conf/pads/2027/blog/cfp/",
+          "verified": true
+        },
+        {
+          "kind": "paper",
+          "cycle": "Cycle 2",
+          "date": "2027-01-22",
+          "source": "https://sigsim.acm.org/conf/pads/2027/blog/cfp/",
+          "verified": true
+        }
+      ],
+      "publications": [
+        {
+          "title": "Data-Plane Programmable Network Emulation Testbed with Dynamic Hardware Offloading",
+          "year": 2026,
+          "url": "https://scholar.google.com/scholar?q=%22Data-Plane+Programmable+Network+Emulation+Testbed+with+Dynamic+Hardware+Offloading%22",
+          "track": "Publication",
+          "people": [
+            "kevin"
+          ],
+          "scholar": true
+        },
+        {
+          "title": "HPC Congestion Analysis via Programmable Data-Plane Network Emulation",
+          "year": 2026,
+          "url": "https://scholar.google.com/scholar?q=%22HPC+Congestion+Analysis+via+Programmable+Data-Plane+Network+Emulation%22",
+          "track": "Publication",
+          "people": [
+            "kevin"
+          ],
+          "scholar": true
+        },
+        {
+          "title": "Comparative analysis and evaluation of P4-based network emulation testing environments",
+          "year": 2024,
+          "url": "https://scholar.google.com/scholar?q=%22Comparative+analysis+and+evaluation+of+P4-based+network+emulation+testing+environments%22",
+          "track": "Publication",
+          "people": [
+            "kevin"
+          ],
+          "scholar": true
+        },
+        {
+          "title": "Synchronized Power Simulation and Programmable Network Emulation Testbed for SCADA System Security Evaluation",
+          "year": 2024,
+          "url": "https://scholar.google.com/scholar?q=%22Synchronized+Power+Simulation+and+Programmable+Network+Emulation+Testbed+for+SCADA+System+Security+Evaluation%22",
+          "track": "Publication",
+          "people": [
+            "kevin"
+          ],
+          "scholar": true
+        },
+        {
+          "title": "Combining power simulation and programmable network emulation for smart grid security application evaluation",
+          "year": 2023,
+          "url": "https://scholar.google.com/scholar?q=%22Combining+power+simulation+and+programmable+network+emulation+for+smart+grid+security+application+evaluation%22",
+          "track": "Publication",
+          "people": [
+            "kevin"
+          ],
+          "scholar": true
+        },
+        {
+          "title": "Enhancing fidelity of p4-based network emulation with a lightweight virtual time system",
+          "year": 2023,
+          "url": "https://scholar.google.com/scholar?q=%22Enhancing+fidelity+of+p4-based+network+emulation+with+a+lightweight+virtual+time+system%22",
+          "track": "Publication",
+          "people": [
+            "kevin"
+          ],
+          "scholar": true
+        },
+        {
+          "title": "HELICSAuto: Automating the Development of Cyber-Physical Co-Simulation Framework for Smart Grids",
+          "year": 2023,
+          "url": "https://scholar.google.com/scholar?q=%22HELICSAuto%3A+Automating+the+Development+of+Cyber-Physical+Co-Simulation+Framework+for+Smart+Grids%22",
+          "track": "Publication",
+          "people": [
+            "kevin"
+          ],
+          "scholar": true
+        },
+        {
+          "title": "Cyber-physical simulation testbed for madiot attack detection and mitigation",
+          "year": 2022,
+          "url": "https://scholar.google.com/scholar?q=%22Cyber-physical+simulation+testbed+for+madiot+attack+detection+and+mitigation%22",
+          "track": "Publication",
+          "people": [
+            "kevin"
+          ],
+          "scholar": true
+        },
+        {
+          "title": "Integrating I/O time to virtual time system for high fidelity container-based network emulation",
+          "year": 2022,
+          "url": "https://scholar.google.com/scholar?q=%22Integrating+I%2FO+time+to+virtual+time+system+for+high+fidelity+container-based+network+emulation%22",
+          "track": "Publication",
+          "people": [
+            "kevin"
+          ],
+          "scholar": true
+        },
+        {
+          "title": "Parallel simulation of quantum key distribution networks",
+          "year": 2020,
+          "url": "https://scholar.google.com/scholar?q=%22Parallel+simulation+of+quantum+key+distribution+networks%22",
+          "track": "Publication",
+          "people": [
+            "kevin"
+          ],
+          "scholar": true
+        },
+        {
+          "title": "A distributed virtual time system on embedded linux for evaluating cyber-physical systems",
+          "year": 2019,
+          "url": "https://scholar.google.com/scholar?q=%22A+distributed+virtual+time+system+on+embedded+linux+for+evaluating+cyber-physical+systems%22",
+          "track": "Publication",
+          "people": [
+            "kevin"
+          ],
+          "scholar": true
+        },
+        {
+          "title": "Virtual-time-accelerated emulation for blockchain network and application evaluation",
+          "year": 2019,
+          "url": "https://scholar.google.com/scholar?q=%22Virtual-time-accelerated+emulation+for+blockchain+network+and+application+evaluation%22",
+          "track": "Publication",
+          "people": [
+            "kevin"
+          ],
+          "scholar": true
+        }
+      ],
+      "edition": 2027,
+      "start": "2027-06-09",
+      "end": "2027-06-11",
+      "cfp": "https://sigsim.acm.org/conf/pads/2027/blog/cfp/",
+      "discovery": "found",
+      "pageLimit": {
+        "pages": 10,
+        "note": "full papers, excluding references and appendices",
+        "source": "https://sigsim.acm.org/conf/pads/2027/blog/ifa/"
+      }
+    },
+    {
+      "id": "wsc",
+      "name": "Winter Simulation Conference",
+      "short": "WSC",
+      "kind": "conference",
+      "area": "simulation-modeling",
+      "url": "https://www.informs.org/Meetings-Conferences/INFORMS-Conference-Calendar/2027-Winter-Simulation-Conference",
+      "series": [
+        "conf/wsc"
+      ],
+      "deadlines": [],
+      "publications": [
+        {
+          "title": "Simulation-based evaluation of handover mechanisms in high-speed railway control and communication systems",
+          "year": 2020,
+          "url": "https://scholar.google.com/scholar?q=%22Simulation-based+evaluation+of+handover+mechanisms+in+high-speed+railway+control+and+communication+systems%22",
+          "track": "Publication",
+          "people": [
+            "kevin"
+          ],
+          "scholar": true
+        },
+        {
+          "title": "A parallel simulation platform for train communication networks",
+          "year": 2019,
+          "url": "https://scholar.google.com/scholar?q=%22A+parallel+simulation+platform+for+train+communication+networks%22",
+          "track": "Publication",
+          "people": [
+            "kevin"
+          ],
+          "scholar": true
+        }
+      ],
+      "edition": 2027,
+      "start": "2027-12-12",
+      "end": "2027-12-15",
+      "location": "San Diego, California, USA"
+    },
+    {
+      "id": "acm-tomacs",
+      "name": "ACM Transactions on Modeling and Computer Simulation",
+      "short": "ACM TOMACS",
+      "kind": "journal",
+      "area": "simulation-modeling",
+      "relatedAreas": [
+        "systems-networking"
+      ],
+      "aliases": [
+        "TOMACS",
+        "ACM Trans. Model. Comput. Simul."
+      ],
+      "url": "https://dl.acm.org/journal/tomacs",
+      "series": [
+        "journals/tomacs"
+      ],
+      "deadlines": [],
+      "publications": [
+        {
+          "title": "Enhancing P4-based network emulation fidelity through a lightweight virtual time system and application evaluation",
+          "year": 2025,
+          "url": "https://scholar.google.com/scholar?q=%22Enhancing+P4-based+network+emulation+fidelity+through+a+lightweight+virtual+time+system+and+application+evaluation%22",
+          "track": "Publication",
+          "people": [
+            "kevin"
+          ],
+          "scholar": true
+        },
+        {
+          "title": "VT-IO: A virtual time system enabling high-fidelity container-based network emulation for I/O intensive applications",
+          "year": 2025,
+          "url": "https://scholar.google.com/scholar?q=%22VT-IO%3A+A+virtual+time+system+enabling+high-fidelity+container-based+network+emulation+for+I%2FO+intensive+applications%22",
+          "track": "Publication",
+          "people": [
+            "kevin"
+          ],
+          "scholar": true
+        },
+        {
+          "title": "Parallel simulation of quantum networks with distributed quantum state management",
+          "year": 2024,
+          "url": "https://doi.org/10.1145/3634701",
+          "track": "Publication",
+          "people": [
+            "kevin"
+          ],
+          "scholar": true
+        },
+        {
+          "title": "A scalable quantum key distribution network testbed using parallel discrete-event simulation",
+          "year": 2022,
+          "url": "https://scholar.google.com/scholar?q=%22A+scalable+quantum+key+distribution+network+testbed+using+parallel+discrete-event+simulation%22",
+          "track": "Publication",
+          "people": [
+            "kevin"
+          ],
+          "scholar": true
+        },
+        {
+          "title": "Distributed virtual time-based synchronization for simulation of cyber-physical systems",
+          "year": 2021,
+          "url": "https://scholar.google.com/scholar?q=%22Distributed+virtual+time-based+synchronization+for+simulation+of+cyber-physical+systems%22",
+          "track": "Publication",
+          "people": [
+            "kevin"
+          ],
+          "scholar": true
+        }
+      ]
+    },
+    {
+      "id": "journal-of-simulation",
+      "name": "Journal of Simulation",
+      "short": "",
+      "kind": "journal",
+      "area": "simulation-modeling",
+      "url": "https://www.tandfonline.com/tjsm",
+      "deadlines": [],
+      "publications": [
+        {
+          "title": "A lightweight container-based virtual time system for software-defined network emulation",
+          "year": 2017,
+          "url": "https://dblp.uni-trier.de/rec/journals/jos/YanJ17.html",
+          "track": "Publication",
+          "people": [
+            "kevin"
+          ],
+          "scholar": true
+        },
+        {
+          "title": "A Parallel Network Simulation and Virtual-Time-Based Network Emulation Testbed",
+          "year": 2014,
+          "url": "https://doi.org/10.1057/jos.2013.29",
+          "track": "Publication",
+          "people": [
+            "kevin"
+          ],
+          "scholar": true
+        },
+        {
+          "title": "A virtual time system for virtualization-based network emulations and simulations",
+          "year": 2012,
+          "url": "https://experts.illinois.edu/en/publications/a-virtual-time-system-for-virtualization-based-network-emulations/",
+          "track": "Publication",
+          "people": [
+            "kevin"
+          ],
+          "scholar": true
+        }
+      ],
+      "series": [
+        "journals/jos"
+      ]
+    },
+    {
+      "id": "dddas",
+      "name": "International Conference on Dynamic Data Driven Applications Systems",
+      "short": "InfoSymbiotics/DDDAS",
+      "kind": "conference",
+      "area": "simulation-modeling",
+      "relatedAreas": [
+        "systems-networking",
+        "smart-grid"
+      ],
+      "aliases": [
+        "DDDAS",
+        "International Conference on InfoSymbiotics/DDDAS"
+      ],
+      "url": "https://link.springer.com/conference/dddas",
+      "series": [
+        "conf/dddas"
+      ],
+      "deadlines": [],
+      "publications": [
+        {
+          "title": "Dynamic Data Driven Security Framework for Industrial Control Networks Using Programmable Switches",
+          "year": 2025,
+          "url": "https://scholar.google.com/scholar?q=%22Dynamic+Data+Driven+Security+Framework+for+Industrial+Control+Networks+Using+Programmable+Switches%22",
+          "track": "Publication",
+          "people": [
+            "kevin"
+          ],
+          "scholar": true
+        },
+        {
+          "title": "Dynamic data-driven self-healing application for phasor measurement unit networks",
+          "year": 2020,
+          "url": "https://scholar.google.com/scholar?q=%22Dynamic+data-driven+self-healing+application+for+phasor+measurement+unit+networks%22",
+          "track": "Publication",
+          "people": [
+            "kevin"
+          ],
+          "scholar": true
+        }
+      ]
+    },
+    {
+      "id": "iop-qst",
+      "name": "Quantum Science and Technology",
+      "short": "IOP QST",
+      "kind": "journal",
+      "area": "systems-networking",
+      "relatedAreas": [
+        "simulation-modeling"
+      ],
+      "aliases": [
+        "Quantum Science & Technology"
+      ],
+      "url": "https://publishingsupport.iopscience.iop.org/journals/quantum-science-technology/",
+      "deadlines": [],
+      "publications": [
+        {
+          "title": "SeQUeNCe: a customizable discrete-event simulator of quantum networks",
+          "year": 2021,
+          "url": "https://scholar.google.com/scholar?q=%22SeQUeNCe%3A+a+customizable+discrete-event+simulator+of+quantum+networks%22",
+          "track": "Publication",
+          "people": [
+            "kevin"
+          ],
+          "scholar": true
+        }
+      ]
+    },
+    {
+      "id": "iet-smart-grid",
+      "name": "IET Smart Grid",
+      "short": "",
+      "kind": "journal",
+      "area": "smart-grid",
+      "relatedAreas": [
+        "power-systems"
+      ],
+      "url": "https://ietresearch.onlinelibrary.wiley.com/journal/25152947",
+      "deadlines": [],
+      "publications": [
+        {
+          "title": "Electric power grid resilience with interdependencies between power and communication networks–a review",
+          "year": 2020,
+          "url": "https://doi.org/10.1049/iet-stg.2019.0202",
+          "track": "Publication",
+          "people": [
+            "kevin"
+          ],
+          "scholar": true
+        }
+      ]
+    },
+    {
+      "id": "ieee-powertech",
+      "name": "IEEE PowerTech",
+      "short": "IEEE PowerTech",
+      "kind": "conference",
+      "area": "power-systems",
+      "relatedAreas": [
+        "smart-grid"
+      ],
+      "url": "https://powertech2027.com/",
+      "deadlines": [],
+      "publications": [
+        {
+          "title": "Real-time anomaly detection and classification in streaming PMU data",
+          "year": 2021,
+          "url": "https://doi.org/10.1109/PowerTech46648.2021.9494800",
+          "track": "Publication",
+          "people": [
+            "kevin"
+          ],
+          "scholar": true
+        }
+      ],
+      "cfp": "https://powertech2027.com/call-for-papers/",
+      "edition": 2027
+    },
+    {
+      "id": "ieee-coins",
+      "name": "IEEE International Conference on Omni-Layer Intelligent Systems",
+      "short": "IEEE COINS",
+      "kind": "conference",
+      "area": "systems-networking",
+      "relatedAreas": [
+        "security-privacy"
+      ],
+      "aliases": [
+        "International Conference on Omni-Layer Intelligent Systems"
+      ],
+      "url": "https://coinsconf.com/",
+      "deadlines": [],
+      "publications": [
+        {
+          "title": "Bitcoin payment-channels for resource limited IoT devices",
+          "year": 2019,
+          "url": "https://scholar.google.com/scholar?q=%22Bitcoin+payment-channels+for+resource+limited+IoT+devices%22",
+          "track": "Publication",
+          "people": [
+            "kevin"
+          ],
+          "scholar": true
+        }
+      ]
+    },
+    {
+      "id": "ieee-greentech",
+      "name": "IEEE Green Technologies Conference",
+      "short": "IEEE GreenTech",
+      "kind": "conference",
+      "area": "power-systems",
+      "relatedAreas": [
+        "smart-grid"
+      ],
+      "url": "https://ieeegreentech.org/",
+      "deadlines": [],
+      "publications": [
+        {
+          "title": "In-Network Logging and Missing Data Recovery In PMU Networks via Programmable Data Plane Devices",
+          "year": 2024,
+          "url": "https://doi.org/10.1109/GreenTech58819.2024.10520614",
+          "track": "Publication",
+          "people": [
+            "kevin"
+          ],
+          "scholar": true
+        },
+        {
+          "title": "Towards secure and resilient synchrophasor networks using p4 programmable switches",
+          "year": 2024,
+          "url": "https://scholar.google.com/scholar?q=%22Towards+secure+and+resilient+synchrophasor+networks+using+p4+programmable+switches%22",
+          "track": "Publication",
+          "people": [
+            "kevin"
+          ],
+          "scholar": true
+        },
+        {
+          "title": "TraceMonitor: A Novel AI-Based Chrome Extension to Enhance User Awareness of Privacy Leakage towards Green Web Browsing",
+          "year": 2024,
+          "url": "https://scholar.google.com/scholar?q=%22TraceMonitor%3A+A+Novel+AI-Based+Chrome+Extension+to+Enhance+User+Awareness+of+Privacy+Leakage+towards+Green+Web+Browsing%22",
+          "track": "Publication",
+          "people": [
+            "qinghua"
+          ],
+          "scholar": true
+        }
+      ]
+    },
+    {
+      "id": "mpce",
+      "name": "Journal of Modern Power Systems and Clean Energy",
+      "short": "MPCE",
+      "kind": "journal",
+      "area": "power-systems",
+      "relatedAreas": [
+        "smart-grid"
+      ],
+      "url": "https://www.mpce.info/mpce/home",
+      "deadlines": [],
+      "publications": [
+        {
+          "title": "Discovering communities for microgrids with spatial-temporal net energy",
+          "year": 2019,
+          "url": "https://doi.org/10.1007/s40565-019-0543-4",
+          "track": "Publication",
+          "people": [
+            "kevin"
+          ],
+          "scholar": true
+        }
+      ]
+    },
+    {
+      "id": "ieee-jestpe",
+      "name": "IEEE Journal of Emerging and Selected Topics in Power Electronics",
+      "short": "IEEE JESTPE",
+      "kind": "journal",
+      "area": "power-systems",
+      "relatedAreas": [
+        "smart-grid"
+      ],
+      "url": "https://ieeexplore.ieee.org/xpl/aboutJournal.jsp?punumber=6245517",
+      "deadlines": [],
+      "publications": [
+        {
+          "title": "A review of cyber–physical security for photovoltaic systems",
+          "year": 2021,
+          "url": "https://scholar.google.com/scholar?q=%22A+review+of+cyber%E2%80%93physical+security+for+photovoltaic+systems%22",
+          "track": "Publication",
+          "people": [
+            "chris"
+          ],
+          "scholar": true
+        },
+        {
+          "title": "An overview of cyber-physical security of battery management systems and adoption of blockchain technology",
+          "year": 2020,
+          "url": "https://scholar.google.com/scholar?q=%22An+overview+of+cyber-physical+security+of+battery+management+systems+and+adoption+of+blockchain+technology%22",
+          "track": "Publication",
+          "people": [
+            "qinghua"
+          ],
+          "scholar": true
+        },
+        {
+          "title": "A test bed for detecting false data injection attacks in systems with distributed energy resources",
+          "year": 2019,
+          "url": "https://scholar.google.com/scholar?q=%22A+test+bed+for+detecting+false+data+injection+attacks+in+systems+with+distributed+energy+resources%22",
+          "track": "Publication",
+          "people": [
+            "chris"
+          ],
+          "scholar": true
+        }
+      ]
+    },
+    {
+      "id": "ieee-bigdata",
+      "name": "IEEE International Conference on Big Data",
+      "short": "IEEE BigData",
+      "kind": "conference",
+      "area": "systems-networking",
+      "relatedAreas": [
+        "security-privacy"
+      ],
+      "url": "https://bigdataieee.org/BigData2026",
+      "series": [
+        "conf/bigdataconf"
+      ],
+      "deadlines": [],
+      "publications": [
+        {
+          "title": "FedRoute: Adaptive Routing over Personalized Experts in Federated Learning",
+          "year": 2026,
+          "url": "https://scholar.google.com/scholar?q=%22FedRoute%3A+Adaptive+Routing+over+Personalized+Experts+in+Federated+Learning%22",
+          "track": "Publication",
+          "people": [
+            "qinghua"
+          ],
+          "scholar": true
+        },
+        {
+          "title": "Insider Threat Detection via Hierarchical Neural Temporal Point Processes",
+          "year": 2019,
+          "url": "https://scholar.google.com/scholar?q=%22Insider+Threat+Detection+via+Hierarchical+Neural+Temporal+Point+Processes%22",
+          "track": "Publication",
+          "people": [
+            "qinghua"
+          ],
+          "scholar": true
+        }
+      ]
+    },
+    {
+      "id": "ieee-tmc",
+      "name": "IEEE Transactions on Mobile Computing",
+      "short": "IEEE TMC",
+      "kind": "journal",
+      "area": "systems-networking",
+      "relatedAreas": [
+        "security-privacy"
+      ],
+      "url": "https://www.computer.org/csdl/journal/tm",
+      "series": [
+        "journals/tmc"
+      ],
+      "deadlines": [],
+      "publications": [
+        {
+          "title": "A framework for personalized location privacy",
+          "year": 2022,
+          "url": "https://scholar.google.com/scholar?q=%22A+framework+for+personalized+location+privacy%22",
+          "track": "Publication",
+          "people": [
+            "qinghua"
+          ],
+          "scholar": true
+        }
+      ]
+    },
+    {
+      "id": "ieee-icnc",
+      "name": "International Conference on Computing, Networking and Communications",
+      "short": "IEEE ICNC",
+      "kind": "conference",
+      "area": "systems-networking",
+      "relatedAreas": [
+        "security-privacy"
+      ],
+      "url": "https://www.conf-icnc.org/2027/",
+      "series": [
+        "conf/iccnc"
+      ],
+      "deadlines": [],
+      "publications": [
+        {
+          "title": "Safeguarding Industrial Automation: A Fuzzing Framework for PLC Control Logic",
+          "year": 2025,
+          "url": "https://scholar.google.com/scholar?q=%22Safeguarding+Industrial+Automation%3A+A+Fuzzing+Framework+for+PLC+Control+Logic%22",
+          "track": "Publication",
+          "people": [
+            "qinghua"
+          ],
+          "scholar": true
+        },
+        {
+          "title": "When ChatGPT Meets Vulnerability Management: the Good, the Bad, and the Ugly",
+          "year": 2024,
+          "url": "https://scholar.google.com/scholar?q=%22When+ChatGPT+Meets+Vulnerability+Management%3A+the+Good%2C+the+Bad%2C+and+the+Ugly%22",
+          "track": "Publication",
+          "people": [
+            "qinghua"
+          ],
+          "scholar": true
+        },
+        {
+          "title": "AI-based Cyber Event OSINT via Twitter Data",
+          "year": 2023,
+          "url": "https://scholar.google.com/scholar?q=%22AI-based+Cyber+Event+OSINT+via+Twitter+Data%22",
+          "track": "Publication",
+          "people": [
+            "qinghua"
+          ],
+          "scholar": true
+        }
+      ],
+      "cfp": "https://www.conf-icnc.org/2027/cfp.html",
+      "edition": 2027
+    },
+    {
+      "id": "icnc-cnc",
+      "name": "International Workshop on Computing, Networking and Communications",
+      "short": "ICNC CNC Workshop",
+      "kind": "workshop",
+      "area": "systems-networking",
+      "relatedAreas": [
+        "security-privacy"
+      ],
+      "url": "https://www.conf-icnc.org/2024/workshops.htm",
+      "deadlines": [],
+      "publications": [
+        {
+          "title": "Towards Automatically Matching Security Advisories to CPEs: String Similarity-based Vendor Matching",
+          "year": 2024,
+          "url": "https://scholar.google.com/scholar?q=%22Towards+Automatically+Matching+Security+Advisories+to+CPEs%3A+String+Similarity-based+Vendor+Matching%22",
+          "track": "Publication",
+          "people": [
+            "qinghua"
+          ],
+          "scholar": true
+        }
+      ],
+      "archived": true,
+      "edition": 2024
+    },
+    {
+      "id": "ieee-pedg",
+      "name": "IEEE International Symposium on Power Electronics for Distributed Generation Systems",
+      "short": "IEEE PEDG",
+      "kind": "conference",
+      "area": "power-systems",
+      "relatedAreas": [
+        "smart-grid"
+      ],
+      "url": "https://www.pedg2026.com/",
+      "deadlines": [],
+      "publications": [
+        {
+          "title": "Security Vulnerability and Mitigation in Photovoltaic Systems",
+          "year": 2021,
+          "url": "https://scholar.google.com/scholar?q=%22Security+Vulnerability+and+Mitigation+in+Photovoltaic+Systems%22",
+          "track": "Publication",
+          "people": [
+            "qinghua"
+          ],
+          "scholar": true
+        }
+      ]
+    },
+    {
+      "id": "ieee-tcc",
+      "name": "IEEE Transactions on Cloud Computing",
+      "short": "IEEE TCC",
+      "kind": "journal",
+      "area": "systems-networking",
+      "relatedAreas": [
+        "security-privacy"
+      ],
+      "url": "https://www.computer.org/csdl/journal/cc",
+      "series": [
+        "journals/tcc"
+      ],
+      "deadlines": [],
+      "publications": [
+        {
+          "title": "Privacy-Preserving and Secure Cloud Computing: A Case of Large-Scale Nonlinear Programming",
+          "year": 2023,
+          "url": "https://scholar.google.com/scholar?q=%22Privacy-Preserving+and+Secure+Cloud+Computing%3A+A+Case+of+Large-Scale+Nonlinear+Programming%22",
+          "track": "Publication",
+          "people": [
+            "qinghua"
+          ],
+          "scholar": true
+        }
+      ]
+    },
+    {
+      "id": "infocom-mobisec",
+      "name": "IEEE International Workshop on the Security, Privacy, and Digital Forensics of Mobile Systems and Networks",
+      "short": "INFOCOM MobiSec",
+      "kind": "workshop",
+      "area": "security-privacy",
+      "relatedAreas": [
+        "systems-networking"
+      ],
+      "url": "https://infocom.info/infocom23/workshops/track/MobiSec",
+      "deadlines": [],
+      "publications": [
+        {
+          "title": "Identification of Subjects and Bystanders in Photos with Feature-Based Machine Learning",
+          "year": 2019,
+          "url": "https://scholar.google.com/scholar?q=%22Identification+of+Subjects+and+Bystanders+in+Photos+with+Feature-Based+Machine+Learning%22",
+          "track": "Publication",
+          "people": [
+            "qinghua"
+          ],
+          "scholar": true
+        }
+      ],
+      "archived": true
+    },
+    {
+      "id": "sec-edgecom",
+      "name": "ACM/IEEE Workshop on Edge Computing and Communications",
+      "short": "EdgeCom",
+      "kind": "workshop",
+      "area": "systems-networking",
+      "relatedAreas": [
+        "security-privacy"
+      ],
+      "url": "https://acm-ieee-sec.org/2022/edgecom.php",
+      "deadlines": [],
+      "publications": [
+        {
+          "title": "Privacy-Preserving and Secure Divide-and-Conquer Learning",
+          "year": 2022,
+          "url": "https://scholar.google.com/scholar?q=%22Privacy-Preserving+and+Secure+Divide-and-Conquer+Learning%22",
+          "track": "Publication",
+          "people": [
+            "qinghua"
+          ],
+          "scholar": true
+        }
+      ],
+      "edition": 2022,
+      "archived": true,
+      "pageLimit": {
+        "pages": 5,
+        "source": "https://acm-ieee-sec.org/2022/edgecom.php"
+      }
+    },
+    {
+      "id": "ieee-mass",
+      "name": "IEEE International Conference on Mobile Ad Hoc and Smart Systems",
+      "short": "IEEE MASS",
+      "kind": "conference",
+      "area": "systems-networking",
+      "aliases": [
+        "IEEE International Conference on Mobile Ad Hoc and Sensor Systems"
+      ],
+      "url": "https://mass-conf.github.io/2026/",
+      "series": [
+        "conf/mass"
+      ],
+      "deadlines": [],
+      "publications": [
+        {
+          "title": "Privacy-preserving mec-enabled contextual online learning via sdn for service selection in iot",
+          "year": 2019,
+          "url": "https://scholar.google.com/scholar?q=%22Privacy-preserving+mec-enabled+contextual+online+learning+via+sdn+for+service+selection+in+iot%22",
+          "track": "Publication",
+          "people": [
+            "qinghua"
+          ],
+          "scholar": true
+        }
+      ]
+    },
+    {
+      "id": "eai-mobiquitous",
+      "name": "EAI International Conference on Mobile and Ubiquitous Systems: Computing, Networking and Services",
+      "short": "EAI MobiQuitous",
+      "kind": "conference",
+      "area": "systems-networking",
+      "relatedAreas": [
+        "security-privacy"
+      ],
+      "url": "https://mobiquitous.eai-conferences.org/2027/",
+      "series": [
+        "conf/mobiquitous"
+      ],
+      "deadlines": [],
+      "publications": [
+        {
+          "title": "Privacy Protection against Shoulder Surfing in Mobile Environments",
+          "year": 2022,
+          "url": "https://eudl.eu/doi/10.1007/978-3-031-34776-4_8",
+          "track": "Publication",
+          "people": [
+            "qinghua"
+          ],
+          "scholar": true
+        }
+      ],
+      "edition": 2027
+    },
+    {
+      "id": "eai-security-safety",
+      "name": "EAI Endorsed Transactions on Secure Technologies and Ethical Applications",
+      "short": "",
+      "kind": "journal",
+      "area": "security-privacy",
+      "aliases": [
+        "EAI Endorsed Transactions on Security and Safety",
+        "ICST Transactions on Security and Safety"
+      ],
+      "url": "https://publications.eai.eu/index.php/stea",
+      "deadlines": [],
+      "publications": [
+        {
+          "title": "Towards Automating the Assessment of Software Vulnerability Risk",
+          "year": 2021,
+          "url": "https://doi.org/10.4108/eai.25-6-2021.170247",
+          "track": "Publication",
+          "people": [
+            "qinghua"
+          ],
+          "scholar": true
+        }
+      ]
+    },
+    {
+      "id": "ieee-tpel",
+      "name": "IEEE Transactions on Power Electronics",
+      "short": "IEEE TPEL",
+      "kind": "journal",
+      "area": "power-systems",
+      "relatedAreas": [
+        "smart-grid"
+      ],
+      "url": "https://tpel.ieee.org/about/",
+      "deadlines": [],
+      "publications": [
+        {
+          "title": "Field Validation of an FPGA-Based Embedded Digital Twin for Firmware Security in a Grid-Connected ANPC Solar Inverter",
+          "year": 2026,
+          "url": "https://scholar.google.com/scholar?q=%22Field+Validation+of+an+FPGA-Based+Embedded+Digital+Twin+for+Firmware+Security+in+a+Grid-Connected+ANPC+Solar+Inverter%22",
+          "track": "Publication",
+          "people": [
+            "chris"
+          ],
+          "scholar": true
+        },
+        {
+          "title": "Development, Integration, and Flight Testing of a Silicon Carbide Propulsion Drive for a Hybrid Electric Aerospace Application",
+          "year": 2025,
+          "url": "https://scholar.google.com/scholar?q=%22Development%2C+Integration%2C+and+Flight+Testing+of+a+Silicon+Carbide+Propulsion+Drive+for+a+Hybrid+Electric+Aerospace+Application%22",
+          "track": "Publication",
+          "people": [
+            "chris"
+          ],
+          "scholar": true
+        },
+        {
+          "title": "An overview of cyber-resilient smart inverters based on practical attack models",
+          "year": 2023,
+          "url": "https://scholar.google.com/scholar?q=%22An+overview+of+cyber-resilient+smart+inverters+based+on+practical+attack+models%22",
+          "track": "Publication",
+          "people": [
+            "chris"
+          ],
+          "scholar": true
+        },
+        {
+          "title": "A wire bondless SiC switching cell with a vertically integrated gate driver",
+          "year": 2020,
+          "url": "https://scholar.google.com/scholar?q=%22A+wire+bondless+SiC+switching+cell+with+a+vertically+integrated+gate+driver%22",
+          "track": "Publication",
+          "people": [
+            "chris"
+          ],
+          "scholar": true
+        },
+        {
+          "title": "Adaptive multi-level active gate drivers for SiC power devices",
+          "year": 2019,
+          "url": "https://scholar.google.com/scholar?q=%22Adaptive+multi-level+active+gate+drivers+for+SiC+power+devices%22",
+          "track": "Publication",
+          "people": [
+            "chris"
+          ],
+          "scholar": true
+        }
+      ]
+    },
+    {
+      "id": "cjee",
+      "name": "Chinese Journal of Electrical Engineering",
+      "short": "CJEE",
+      "kind": "journal",
+      "area": "power-systems",
+      "url": "https://ieeexplore.ieee.org/xpl/aboutJournal.jsp?punumber=7873788",
+      "deadlines": [],
+      "publications": [
+        {
+          "title": "Evaluation of 1.2 kV SiC MOSFETs in multilevel cascaded H-bridge three-phase inverter for medium-voltage grid applications",
+          "year": 2019,
+          "url": "https://scholar.google.com/scholar?q=%22Evaluation+of+1.2+kV+SiC+MOSFETs+in+multilevel+cascaded+H-bridge+three-phase+inverter+for+medium-voltage+grid+applications%22",
+          "track": "Publication",
+          "people": [
+            "chris"
+          ],
+          "scholar": true
+        }
+      ]
+    },
+    {
+      "id": "ieee-cyberpels",
+      "name": "IEEE CyberPELS Workshop",
+      "short": "IEEE CyberPELS",
+      "kind": "workshop",
+      "area": "security-privacy",
+      "relatedAreas": [
+        "power-systems",
+        "smart-grid"
+      ],
+      "deadlines": [],
+      "publications": [
+        {
+          "title": "Integrating trusted platform modules in power electronics",
+          "year": 2020,
+          "url": "https://scholar.google.com/scholar?q=%22Integrating+trusted+platform+modules+in+power+electronics%22",
+          "track": "Publication",
+          "people": [
+            "chris"
+          ],
+          "scholar": true
+        },
+        {
+          "title": "Real-time simulation of a cyber-attack scenario on a power distribution substation",
+          "year": 2020,
+          "url": "https://scholar.google.com/scholar?q=%22Real-time+simulation+of+a+cyber-attack+scenario+on+a+power+distribution+substation%22",
+          "track": "Publication",
+          "people": [
+            "chris"
+          ],
+          "scholar": true
+        },
+        {
+          "title": "Enhanced uptime and firmware cybersecurity for grid-connected power electronics",
+          "year": 2019,
+          "url": "https://scholar.google.com/scholar?q=%22Enhanced+uptime+and+firmware+cybersecurity+for+grid-connected+power+electronics%22",
+          "track": "Publication",
+          "people": [
+            "chris"
+          ],
+          "scholar": true
+        }
+      ],
+      "edition": 2020,
+      "archived": true,
+      "bibliography": "https://www.proceedings.com/content/057/057411webtoc.pdf"
+    },
+    {
+      "id": "ieee-ecce",
+      "name": "IEEE Energy Conversion Congress and Exposition",
+      "short": "IEEE ECCE",
+      "kind": "conference",
+      "area": "power-systems",
+      "relatedAreas": [
+        "smart-grid"
+      ],
+      "url": "https://www.ieee-ecce.org/",
+      "deadlines": [],
+      "publications": [
+        {
+          "title": "Multi-objective Design Optimization for Current Sensor Rogowski Coil",
+          "year": 2022,
+          "url": "https://scholar.google.com/scholar?q=%22Multi-objective+Design+Optimization+for+Current+Sensor+Rogowski+Coil%22",
+          "track": "Publication",
+          "people": [
+            "chris"
+          ],
+          "scholar": true
+        },
+        {
+          "title": "A variable switching frequency virtual space vector pulse-width modulation based on the current ripple prediction",
+          "year": 2019,
+          "url": "https://scholar.google.com/scholar?q=%22A+variable+switching+frequency+virtual+space+vector+pulse-width+modulation+based+on+the+current+ripple+prediction%22",
+          "track": "Publication",
+          "people": [
+            "chris"
+          ],
+          "scholar": true
+        },
+        {
+          "title": "An intelligent model-based multi-level active gate driver for power semiconductor devices",
+          "year": 2019,
+          "url": "https://scholar.google.com/scholar?q=%22An+intelligent+model-based+multi-level+active+gate+driver+for+power+semiconductor+devices%22",
+          "track": "Publication",
+          "people": [
+            "chris"
+          ],
+          "scholar": true
+        }
+      ],
+      "cfp": "https://www.ieee-ecce.org/2027/call-for-papers/"
+    },
+    {
+      "id": "ieee-apec",
+      "name": "IEEE Applied Power Electronics Conference and Exposition",
+      "short": "IEEE APEC",
+      "kind": "conference",
+      "area": "power-systems",
+      "relatedAreas": [
+        "smart-grid"
+      ],
+      "url": "https://apec-conf.org/",
+      "deadlines": [],
+      "publications": [
+        {
+          "title": "A daily optimization method for a PV-battery microgrid considering the battery lifetime and time-of-use pricing",
+          "year": 2019,
+          "url": "https://scholar.google.com/scholar?q=%22A+daily+optimization+method+for+a+PV-battery+microgrid+considering+the+battery+lifetime+and+time-of-use+pricing%22",
+          "track": "Publication",
+          "people": [
+            "chris"
+          ],
+          "scholar": true
+        },
+        {
+          "title": "Novel circuit and method for fault reconfiguration in cascaded H-bridge multilevel inverters",
+          "year": 2019,
+          "url": "https://scholar.google.com/scholar?q=%22Novel+circuit+and+method+for+fault+reconfiguration+in+cascaded+H-bridge+multilevel+inverters%22",
+          "track": "Publication",
+          "people": [
+            "chris"
+          ],
+          "scholar": true
+        }
+      ]
+    },
+    {
+      "id": "icpe-ecce-asia",
+      "name": "International Conference on Power Electronics and ECCE Asia",
+      "short": "ICPE–ECCE Asia",
+      "kind": "conference",
+      "area": "power-systems",
+      "url": "https://www.icpe-conf.org/main/ci_overview.htm",
+      "deadlines": [],
+      "publications": [
+        {
+          "title": "Slew rate control of high-voltage sic mosfets using gate resistance vs. intermediate voltage level",
+          "year": 2019,
+          "url": "https://scholar.google.com/scholar?q=%22Slew+rate+control+of+high-voltage+sic+mosfets+using+gate+resistance+vs.+intermediate+voltage+level%22",
+          "track": "Publication",
+          "people": [
+            "chris"
+          ],
+          "scholar": true
+        }
+      ]
+    },
+    {
+      "id": "ieee-ojpel",
+      "name": "IEEE Open Journal of Power Electronics",
+      "short": "IEEE OJPEL",
+      "kind": "journal",
+      "area": "power-systems",
+      "url": "https://pels.org/publications/open-journal-of-power-electronics/",
+      "deadlines": [],
+      "publications": [
+        {
+          "title": "The national center for reliable electric power transmission test facility",
+          "year": 2024,
+          "url": "https://scholar.google.com/scholar?q=%22The+national+center+for+reliable+electric+power+transmission+test+facility%22",
+          "track": "Publication",
+          "people": [
+            "chris"
+          ],
+          "scholar": true
+        }
+      ]
+    },
+    {
+      "id": "ieee-cpscom",
+      "name": "IEEE International Conference on Cyber, Physical and Social Computing",
+      "short": "IEEE CPSCom",
+      "kind": "conference",
+      "area": "systems-networking",
+      "relatedAreas": [
+        "smart-grid",
+        "security-privacy"
+      ],
+      "deadlines": [],
+      "publications": [
+        {
+          "title": "CSPoweR-Watch: A cyber-resilient residential power management system",
+          "year": 2019,
+          "url": "https://doi.org/10.1109/iThings/GreenCom/CPSCom/SmartData.2019.00142",
+          "track": "Publication",
+          "people": [
+            "chris"
+          ],
+          "scholar": true
+        }
+      ],
+      "edition": 2019,
+      "archived": true,
+      "bibliography": "https://dblp.dagstuhl.de/db/conf/ithings/ithings2019.html"
+    },
+    {
+      "id": "pcim",
+      "name": "PCIM Expo & Conference",
+      "short": "PCIM",
+      "kind": "conference",
+      "area": "power-systems",
+      "url": "https://pcim.mesago.com/nuernberg/en/conference/conference.html",
+      "deadlines": [],
+      "publications": [
+        {
+          "title": "Fault identification testing methods for a commercial traction inverter",
+          "year": 2024,
+          "url": "https://scholar.google.com/scholar?q=%22Fault+identification+testing+methods+for+a+commercial+traction+inverter%22",
+          "track": "Publication",
+          "people": [
+            "chris"
+          ],
+          "scholar": true
+        }
+      ],
+      "cfp": "https://pcim.mesago.com/nuernberg/en/conference/call_for_papers.html"
+    },
+    {
+      "id": "ieee-itec-eats",
+      "name": "IEEE/AIAA Transportation Electrification Conference and Electric Aircraft Technologies Symposium",
+      "short": "IEEE ITEC+EATS",
+      "kind": "conference",
+      "area": "power-systems",
+      "relatedAreas": [
+        "systems-networking"
+      ],
+      "url": "https://itec-conf.com/",
+      "deadlines": [],
+      "publications": [
+        {
+          "title": "Envelope-Based Fault Detection and Identification in Three-Phase Motor Drive Systems",
+          "year": 2025,
+          "url": "https://scholar.google.com/scholar?q=%22Envelope-Based+Fault+Detection+and+Identification+in+Three-Phase+Motor+Drive+Systems%22",
+          "track": "Publication",
+          "people": [
+            "chris"
+          ],
+          "scholar": true
+        }
+      ]
+    },
+    {
+      "id": "ieee-compsac",
+      "name": "IEEE Annual Computers, Software, and Applications Conference",
+      "short": "IEEE COMPSAC",
+      "kind": "conference",
+      "area": "systems-networking",
+      "relatedAreas": [
+        "security-privacy"
+      ],
+      "url": "https://ieeecompsac.computer.org/2027/",
+      "series": [
+        "conf/compsac"
+      ],
+      "deadlines": [],
+      "publications": [
+        {
+          "title": "DDAF: Deceptive Data Acquisition Framework against Stealthy Attacks in Cyber-Physical Systems",
+          "year": 2021,
+          "url": "https://scholar.google.com/scholar?q=%22DDAF%3A+Deceptive+Data+Acquisition+Framework+against+Stealthy+Attacks+in+Cyber-Physical+Systems%22",
+          "track": "Publication",
+          "people": [
+            "hasan"
+          ],
+          "scholar": true
+        },
+        {
+          "title": "G-IDS: Generative Adversarial Networks Assisted Intrusion Detection System",
+          "year": 2020,
+          "url": "https://scholar.google.com/scholar?q=%22G-IDS%3A+Generative+Adversarial+Networks+Assisted+Intrusion+Detection+System%22",
+          "track": "Publication",
+          "people": [
+            "hasan"
+          ],
+          "scholar": true
+        }
+      ]
+    },
+    {
+      "id": "ieee-iotj",
+      "name": "IEEE Internet of Things Journal",
+      "short": "IEEE IoT Journal",
+      "kind": "journal",
+      "area": "systems-networking",
+      "relatedAreas": [
+        "security-privacy"
+      ],
+      "url": "https://iotjournal.ieee.org/",
+      "deadlines": [],
+      "publications": [
+        {
+          "title": "CANShield: deep-learning-based intrusion detection framework for controller area networks at the signal level",
+          "year": 2023,
+          "url": "https://shahriar0651.github.io/assets/pdf/paper_2023_CANShield.pdf",
+          "track": "Publication",
+          "people": [
+            "hasan"
+          ],
+          "scholar": true
+        }
+      ]
+    },
+    {
+      "id": "segan",
+      "name": "Sustainable Energy, Grids and Networks",
+      "short": "SEGAN",
+      "kind": "journal",
+      "area": "smart-grid",
+      "relatedAreas": [
+        "power-systems"
+      ],
+      "url": "https://www.sciencedirect.com/journal/sustainable-energy-grids-and-networks",
+      "deadlines": [],
+      "publications": [
+        {
+          "title": "Formal analytics for stealthy attacks against contingency analysis in power grids",
+          "year": 2024,
+          "url": "https://www.sciencedirect.com/science/article/pii/S2352467724000390",
+          "track": "Publication",
+          "people": [
+            "hasan"
+          ],
+          "scholar": true
+        }
+      ]
     }
   ],
   "checkedAt": "2026-12-03"
