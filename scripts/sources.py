@@ -29,6 +29,11 @@ DATE = re.compile(
     rf"\b(?:(?P<iso>20\d{{2}}-\d{{2}}-\d{{2}})|"
     rf"(?P<month1>{MONTH})\.?\s+(?P<day1>\d{{1,2}})(?:st|nd|rd|th)?(?:,\s*|\s+)(?P<year1>20\d{{2}})|"
     rf"(?P<day2>\d{{1,2}})(?:st|nd|rd|th)?\s+(?P<month2>{MONTH})\.?(?:,\s*|\s+)(?P<year2>20\d{{2}}))\b", re.I)
+EVENT_RANGE = re.compile(
+    rf"^(?:(?P<month1>{MONTH})\.?\s+(?P<first1>\d{{1,2}})\s*(?:[-–—]|to)\s*(?P<last1>\d{{1,2}})|"
+    rf"(?P<first2>\d{{1,2}})\s*(?:[-–—]|to)\s*(?P<last2>\d{{1,2}})\s+(?P<month2>{MONTH})\.?)"
+    rf"(?:,\s*|\s+)(?P<year>20\d{{2}})(?:\s*[·|]\s*(?P<place>[^·|]+))?$", re.I)
+EVENT_LABEL = re.compile(r"^(?:Conference|Symposium)(?: dates?|\s*(?:&|and)\s*workshops?)?[ :]*$", re.I)
 CLOCK = re.compile(r"(?<![\d:+-])(\d{1,2}):(\d{2})(?::(\d{2}))?\s*(a\.?m\.?|p\.?m\.?)?(?!\d)", re.I)
 ZONE = re.compile(r"(?:Anywhere on Earth|\bAoE\b|\b(?:UTC|GMT)\s*[+−-]\s*\d{1,2}(?::\d{2})?|"
                   r"\b(?:UTC|GMT|PST|PDT|EST|EDT|CST|CDT|CET|CEST|KST|JST)\b)", re.I)
@@ -294,6 +299,27 @@ def event_metadata(nodes):
     return {}
 
 
+def event_range(page):
+    for i, row in enumerate(page.rows):
+        match = EVENT_RANGE.fullmatch(row)
+        if not match or not (match["place"] or (i and EVENT_LABEL.fullmatch(page.rows[i - 1]))):
+            continue
+        month = datetime.strptime((match["month1"] or match["month2"])[:3].title(), "%b").month
+        year = int(match["year"])
+        try:
+            start = date(year, month, int(match["first1"] or match["first2"]))
+            end = date(year, month, int(match["last1"] or match["last2"]))
+        except ValueError:
+            continue
+        if end < start:
+            continue
+        result = {"start": start.isoformat(), "end": end.isoformat(), "edition": year}
+        if match["place"]:
+            result["location"] = clean(match["place"])[:120]
+        return result
+    return {}
+
+
 def linked_cfps(page, url):
     host = urlsplit(url).hostname.removeprefix("www.")
     candidates = []
@@ -325,19 +351,23 @@ def discover(venue):
         try:
             url, html = fetch(candidate, ("text/html", "application/xhtml+xml"))
             page = Page(html)
-            metadata.update({key: value for key, value in event_metadata(page.structured).items() if key not in metadata})
+            found_metadata = event_metadata(page.structured) or event_range(page)
+            for key, value in found_metadata.items():
+                metadata.setdefault(key, value)
             rows = extract_deadlines(page, url)
         except (ValueError, OSError, http.client.HTTPException, LookupError, RecursionError) as exc:
             source_failures += 1
             print(f"Website could not be read for {venue['id']}: {type(exc).__name__}")
             continue
         if not venue.get("edition"):
-            editions = set(re.findall(r"\b(20\d{2})\b", page.title))
+            editions = set(re.findall(r"(?<!\d)(20\d{2})(?!\d)", page.title))
             if len(editions) == 1:
                 metadata.setdefault("edition", int(editions.pop()))
         if candidate == venue["url"] and not venue.get("cfp"):
             candidates.extend(linked_cfps(page, url))
-        if sum(row["kind"] == "paper" for row in rows) > sum(row["kind"] == "paper" for row in best):
+        count = sum(row["kind"] == "paper" for row in rows)
+        best_count = sum(row["kind"] == "paper" for row in best)
+        if count > best_count or (count and count == best_count and best_source == venue["url"]):
             best, best_source = rows, url
     if best_source and best_source != venue["url"]:
         venue.setdefault("cfp", best_source)

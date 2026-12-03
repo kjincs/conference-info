@@ -157,9 +157,36 @@ def dblp_works(url, author):
                "track": "Publication"}
 
 
+def bibliography_venue(venue_details, year):
+    series = [clean(venue_details[:year.start()].rstrip(" ,("))]
+    series.extend(re.findall(r"\(([^()]{2,36})\)", venue_details))
+    return series
+
+
+def shahriar_works(page, url):
+    for i, row in enumerate(page.rows):
+        if i < 2 or not row.startswith("In "):
+            continue
+        year = re.search(r",\s*(20\d{2}|19\d{2})\s*$", row)
+        if not year or not re.search(r"\b(?:conference|symposium|workshop)\b", row, re.I):
+            continue
+        title = page.rows[i - 2]
+        if not title or len(title) > 350:
+            continue
+        venues = bibliography_venue(row[3:], re.search(r",\s*(20\d{2}|19\d{2})\s*$", row[3:]))
+        name = re.search(r",\s*([A-Za-z0-9-]+)\s+20\d{2},\s+20\d{2}$", row)
+        if name:
+            venues.append(name[1])
+        yield {"title": clean(title), "year": int(year[1]), "url": url, "series": "",
+               "venue": venues, "track": "Researcher bibliography"}
+
+
 def lab_works(url, names, source_type):
     _, html = fetch(url, ("text/html", "application/xhtml+xml"))
     page = Page(html)
+    if source_type == "shahriar":
+        yield from shahriar_works(page, url)
+        return
     for row in page.rows:
         if source_type == "haic":
             match = re.match(r'^(.+?),\s*[“"](.+?)[”"]\s*,?\s*(.+)$', row)
@@ -174,10 +201,8 @@ def lab_works(url, names, source_type):
         year = re.search(r"\b(20\d{2}|19\d{2})\b", venue_details)
         if not year or not re.search(r"\b(?:conference|symposium|workshop|proceedings|PETS)\b", venue_details, re.I):
             continue
-        series = [clean(venue_details[:year.start()].rstrip(" ,("))]
-        series.extend(re.findall(r"\(([^()]{2,36})\)", venue_details))
-        yield {"title": clean(title), "year": int(year[0]), "url": url, "series": "",
-               "venue": series, "track": "Lab bibliography"}
+        yield {"title": clean(title).rstrip(","), "year": int(year[0]), "url": url, "series": "",
+               "venue": bibliography_venue(venue_details, year), "track": "Lab bibliography"}
 
 
 def get_author_data(researcher, profiles):
@@ -190,7 +215,7 @@ def get_author_data(researcher, profiles):
             else:
                 works.extend(lab_works(profile["url"], names, profile["type"]))
         except FETCH_ERRORS as exc:
-            print(f"Bibliography unavailable for {researcher['id']}: {type(exc).__name__}")
+            print(f"Bibliography unavailable for {researcher['id']}: {type(exc).__name__}: {exc}")
     return works
 
 
