@@ -210,6 +210,15 @@
           ]
         },
         {
+          "title": "iDDAF: An Intelligent Deceptive Data Acquisition Framework for Secure Cyber-physical Systems",
+          "year": 2021,
+          "url": "https://shahriar0651.github.io/publications/",
+          "track": "Researcher bibliography",
+          "people": [
+            "hasan"
+          ]
+        },
+        {
           "title": "Automated Bystander Detection and Anonymization in Mobile Photography",
           "year": 2020,
           "url": "https://haic.uark.edu/publications/",
@@ -359,7 +368,8 @@
         "PETS",
         "PoPETs"
       ],
-      "discovery": "found"
+      "discovery": "found",
+      "cfp": "https://petsymposium.org/cfp27.php"
     },
     {
       "id": "acm-ccs",
@@ -533,11 +543,16 @@
           "kind": "paper",
           "cycle": "",
           "date": "2027-04-10",
-          "source": "https://pstnet.ca/pst2027/"
+          "source": "https://pstnet.ca/pst2027/callforpapers.html"
         }
       ],
       "publications": [],
-      "discovery": "found"
+      "discovery": "found",
+      "cfp": "https://pstnet.ca/pst2027/callforpapers.html",
+      "start": "2027-08-25",
+      "end": "2027-08-27",
+      "edition": 2027,
+      "location": "University of Sheffield, United Kingdom"
     }
   ]
 }
