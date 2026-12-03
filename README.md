@@ -1,22 +1,23 @@
 # Venue Watch
 
-Venue Watch is a shared conference deadline and publication tracker. The initial catalog covers security and privacy and includes a cross-disciplinary conference with a cyber-physical security track.
+Venue Watch tracks conferences, workshops, journals, submission deadlines, and group publications. The catalog covers security and privacy, power systems, smart grid, and systems and networking.
 
-## Add a conference
+## Add a venue
 
-Choose **Add conference** on the site, enter the name and official website or call for papers, then create the prefilled GitHub issue. The optional abbreviation helps match venue citations. A GitHub account with write access to this repository can submit to the shared catalog.
+Choose **Add venue**, enter the name and official website, and select a venue type and research area. Then create the prefilled GitHub issue. A GitHub account with write access to this repository can submit to the shared catalog. The optional abbreviation helps match publications.
 
-GitHub Actions saves each accepted venue in the repository, checks the official site for paper and abstract dates, and looks up publications by the four researchers. If the site has no readable or unambiguous deadline, the entry still appears with a link to the official website. A countdown requires an identifiable cutoff time and time zone.
+GitHub Actions saves each accepted venue and looks for publication matches and available conference or workshop deadlines. Journal entries without dated calls link to the publisher’s submission guidelines.
 
-## Sources and maintenance
+## Weekly refresh
 
-- Dates link to the official conference pages. Conference pages that publish app-rendered content or unusual date formats may need a manual entry.
-- Publication matches use disambiguated DBLP author records and the researchers’ own lab publication pages. The site links to all four Google Scholar profiles. Publication counts reflect indexed and checked records in the tracked venues.
-- The shared [catalog](site/data/catalog.json) stores conference records, verified dates, and checked publications. Add a research area there to expose it in the search filter and submission form. Set the venue URL and call for papers to the new edition when organizers move to a different website.
-- [Publication sources](scripts/profiles.json) configure the bibliographies that the workflow reads. Venue aliases and exact DBLP series keys can be added to the catalog to improve matching.
+**Update Venue Watch** runs every Monday at 12:23 UTC and processes new submissions separately when they arrive. It checks the [Security & Privacy Conference Deadlines source catalog](https://sec-deadlines.github.io/), the official pages for locally maintained conferences and workshops, and the group bibliographies. The last successful source check appears in the site header. Run the same workflow manually from the **Actions** tab.
+
+The initial power, networking, and journal selections came from the collaborator’s Word lists. Historical workshops link to their archived programs or proceedings. For source-linked dates, verify any tentative dates with the organizer. When an organizer moves to a new website and provides no redirect or current CFP link, update the venue URL in the [catalog](site/data/catalog.json).
+
+[Publication sources](scripts/profiles.json) lists the DBLP and researcher bibliographies used to match group publications. The website links to each researcher’s Google Scholar profile. Add a venue alias or exact DBLP series key in the catalog to improve matching.
 
 ## Preview and deployment
 
-Run `python3 -m http.server 8765 --directory site` and open `http://127.0.0.1:8765/` for a local preview. Run `python3 scripts/refresh.py check` to validate the catalog.
+Run `python3 -m http.server 8765 --directory site` and open `http://127.0.0.1:8765/` for a local preview. Run `python3 scripts/refresh.py check` to validate the catalog. A local online refresh also needs PyYAML.
 
-The workflow refreshes the catalog once a day and when a collaborator submits a venue. It can also be run manually from the **Actions** tab. To publish, select **GitHub Actions** in **Settings → Pages**, then run **Update Venue Watch**. GitHub Pages can serve a private site only for eligible GitHub Enterprise Cloud organizations. A private personal repository can have a publicly readable Pages site on a supported plan.
+To publish, select **GitHub Actions** in **Settings → Pages**, then run **Update Venue Watch**. GitHub Pages can serve a private site only for eligible GitHub Enterprise Cloud organizations. A private personal repository can have a publicly readable Pages site on a supported plan.

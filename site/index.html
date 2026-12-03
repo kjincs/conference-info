@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A shared conference deadline and publication tracker for research collaborators.">
-  <title>Venue Watch · Conference tracker</title>
+  <meta name="description" content="A shared academic venue, deadline, and publication tracker for research collaborators.">
+  <title>Venue Watch · Research venue tracker</title>
   <link rel="icon" href="data:,">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,26 +13,26 @@
   <script src="./app.js" type="module"></script>
 </head>
 <body>
-  <a class="skip" href="#conferences">Skip to conferences</a>
+  <a class="skip" href="#conferences">Skip to venues</a>
   <header class="masthead">
     <div class="container topbar">
       <a class="brand" href="./"><span class="brand-mark" aria-hidden="true">◈</span> Venue Watch</a>
       <nav aria-label="Main navigation">
-        <a href="#conferences">Conferences</a>
+        <a href="#conferences">Venues</a>
         <a href="#researchers">Research group</a>
       </nav>
-      <button class="button button-accent add-venue" type="button"><span aria-hidden="true">＋</span> Add conference</button>
+      <button class="button button-accent add-venue" type="button"><span aria-hidden="true">＋</span> Add venue</button>
     </div>
     <div class="container hero">
       <div class="hero-copy">
-        <p class="eyebrow"><span class="signal"></span> Shared conference tracker</p>
-        <h1>Conference <em>deadlines</em></h1>
-        <p class="hero-summary">Track calls for papers in security and privacy, and see where your collaborators have published.</p>
+        <p class="eyebrow"><span class="signal"></span> Shared research tracker</p>
+        <h1>Research <em>venues</em></h1>
+        <p class="hero-summary">Find conferences, workshops, and journals in security, privacy, power systems, and smart grid research.</p>
       </div>
       <div class="radar" aria-hidden="true"><span></span><span></span><span></span><span></span><i></i><i></i><i></i></div>
     </div>
     <div class="container overview" aria-label="Catalog overview">
-      <div><strong id="upcoming-count">–</strong><span>Upcoming conferences</span></div>
+      <div><strong id="upcoming-count">–</strong><span>Upcoming submissions</span></div>
       <div><strong id="tracked-count">–</strong><span>Tracked venues</span></div>
       <div><strong id="paper-count">–</strong><span>Group publications</span></div>
     </div>
@@ -40,7 +40,7 @@
   <main class="container" id="main">
     <section id="conferences" aria-labelledby="conferences-title">
       <div class="section-header">
-        <div><h2 id="conferences-title">Conferences</h2><p id="updated">Loading the shared catalog…</p></div>
+        <div><h2 id="conferences-title">Venue catalog</h2><p id="updated">Loading the shared catalog…</p></div>
         <label class="zone-label">Times shown in
           <select id="timezone">
             <option value="local">My time zone</option>
@@ -50,8 +50,14 @@
         </label>
       </div>
       <div class="filters">
-        <div class="search-box"><span aria-hidden="true" class="search-icon"></span><input id="search" type="search" aria-label="Search conferences or papers" placeholder="Search venues or papers"></div>
+        <div class="search-box"><span aria-hidden="true" class="search-icon"></span><input id="search" type="search" aria-label="Search venues or papers" placeholder="Search venues or papers"></div>
         <select id="area" aria-label="Research area"><option value="">All research areas</option></select>
+        <select id="kind" aria-label="Venue type">
+          <option value="">All venue types</option>
+          <option value="conference">Conferences</option>
+          <option value="workshop">Workshops</option>
+          <option value="journal">Journals</option>
+        </select>
         <select id="person" aria-label="Researcher"><option value="">All researchers</option></select>
       </div>
       <div class="list-toolbar">
@@ -63,23 +69,25 @@
         </div>
         <p id="results" aria-live="polite"></p>
       </div>
-      <div id="venue-list" class="venue-list"><p class="empty">Loading conferences…</p></div>
+      <div id="venue-list" class="venue-list"><p class="empty">Loading venues…</p></div>
+      <button id="more-venues" class="button button-outline more-venues" type="button" hidden>Show more venues</button>
     </section>
     <section id="researchers" class="researchers" aria-labelledby="researchers-title">
       <div class="section-header"><div><h2 id="researchers-title">Research group</h2><p>Publication counts cover the venues tracked here.</p></div></div>
       <div id="researcher-list" class="researcher-list"></div>
     </section>
   </main>
-  <footer class="container footer"><a class="brand footer-brand" href="./"><span class="brand-mark" aria-hidden="true">◈</span> Venue Watch</a><a id="repository-link" hidden>GitHub repository ↗</a></footer>
+  <footer class="container footer"><a class="brand footer-brand" href="./"><span class="brand-mark" aria-hidden="true">◈</span> Venue Watch</a><a href="https://sec-deadlines.github.io/">Security &amp; Privacy Conference Deadlines ↗</a><a id="repository-link" hidden>GitHub repository ↗</a></footer>
   <dialog id="submission">
     <form id="submission-form">
-      <div class="dialog-heading"><h2>Add a conference</h2><button class="close" type="button" aria-label="Close">×</button></div>
-      <p>Add the official conference website or call for papers. Venue Watch checks it for submission dates and searches for group publications.</p>
-      <label>Conference name <input name="name" required maxlength="120" placeholder="e.g. IEEE Symposium on Security and Privacy"></label>
+      <div class="dialog-heading"><h2>Add a venue</h2><button class="close" type="button" aria-label="Close">×</button></div>
+      <p>Enter the official website for a conference, workshop, or journal. Venue Watch looks for deadlines and group publications.</p>
+      <label>Venue name <input name="name" required maxlength="120" placeholder="e.g. IEEE Transactions on Smart Grid"></label>
       <label>Official website <input name="url" type="url" required maxlength="500" placeholder="https://"></label>
       <div class="form-row">
-        <label><span>Abbreviation <span class="optional">(optional)</span></span><input name="short" maxlength="40" placeholder="e.g. IEEE S&P"></label>
+        <label><span>Abbreviation <span class="optional">(optional)</span></span><input name="short" maxlength="40" placeholder="e.g. IEEE TSG"></label>
         <label>Research area <select name="area" required></select></label>
+        <label>Venue type <select name="kind" required></select></label>
       </div>
       <p class="form-help" id="submission-help"></p>
       <p class="form-error" id="form-error" role="alert" hidden></p>

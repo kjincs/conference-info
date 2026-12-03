@@ -19,6 +19,7 @@ EXCLUDED_TRACK = re.compile(r"\b(?:workshops?|posters?|demos?|tutorials?|doctor(
 PAPER = re.compile(r"\b(?:paper\s+submissions?(?:\s+(?:deadline|due))?|"
                    r"(?:full|regular|main track)\s+papers?\s+(?:due|deadline)|"
                    r"complete paper submissions?|(?:deadline|due date)\s+for\s+(?:full\s+)?papers?|"
+                   r"(?:call for )?technical papers?\s+deadline|"
                    r"(?:full |regular )?papers?\s+(?:due|deadline))\b", re.I)
 REGISTRATION = re.compile(r"\b(?:(?:abstract|paper|mandatory|title)\s+registration|"
                           r"abstract\s+(?:deadline|submissions?(?:\s+(?:deadline|due))?|due))\b", re.I)

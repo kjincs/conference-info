@@ -15,14 +15,16 @@ from pathlib import Path
 from urllib.parse import quote
 from xml.etree import ElementTree
 
+from security_catalog import sync_security
 from sources import Page, clean, discover, fetch, web_url
 
 ROOT = Path(__file__).resolve().parents[1]
 CATALOG = ROOT / "site/data/catalog.json"
 PROFILES = ROOT / "scripts/profiles.json"
 ACKNOWLEDGMENTS = ROOT / ".conference-submissions.json"
-PREFIX = "Add conference: "
+PREFIXES = ("Add venue: ", "Add conference: ")
 MARKER = "Venue Watch submission v1"
+KINDS = {"conference", "workshop", "journal"}
 FETCH_ERRORS = (ValueError, OSError, http.client.HTTPException, ElementTree.ParseError, LookupError)
 
 
@@ -40,24 +42,27 @@ def parse_submission(issue, areas):
     body = issue.get("body") or ""
     match = re.fullmatch(r"Venue Watch submission v1\s+```json\s*(.*?)\s*```\s*", body, re.S)
     if not match or len(body) > 3000:
-        raise ValueError("Open the Add conference form and submit the generated GitHub issue.")
+        raise ValueError("Open the Add venue form and submit the generated GitHub issue.")
     try:
         data = json.loads(match[1])
     except json.JSONDecodeError:
-        raise ValueError("The conference submission could not be read.") from None
+        raise ValueError("The venue submission could not be read.") from None
     if not isinstance(data, dict):
-        raise ValueError("The conference submission could not be read.")
+        raise ValueError("The venue submission could not be read.")
     name, short, area = (data.get(key, "") for key in ("name", "short", "area"))
     if not isinstance(name, str) or not 1 <= len(clean(name)) <= 120 or not normalized(name):
-        raise ValueError("Enter a conference name of 1–120 characters.")
+        raise ValueError("Enter a venue name of 1–120 characters.")
     if not isinstance(short, str) or len(clean(short)) > 40:
         raise ValueError("Use an abbreviation of at most 40 characters.")
     if not isinstance(area, str) or area not in areas:
         raise ValueError("Select a configured research area.")
+    kind = data.get("kind", "conference")
+    if not isinstance(kind, str) or kind not in KINDS:
+        raise ValueError("Select Conference, Workshop, or Journal.")
     url = web_url(data.get("url"))
     name, short = clean(name), clean(short)
     return {"id": f"issue-{issue['number']}", "name": name, "short": short,
-            "area": area, "url": url, "deadlines": [], "publications": [], "discovery": "pending"}
+            "area": area, "kind": kind, "url": url, "deadlines": [], "publications": [], "discovery": "pending"}
 
 
 def github(path, method="GET", payload=None):
@@ -81,7 +86,7 @@ def submissions(catalog):
     while True:
         issues = github(f"/issues?state=open&per_page=100&page={page}")
         for issue in issues:
-            if ("pull_request" in issue or not issue["title"].startswith(PREFIX)
+            if ("pull_request" in issue or not issue["title"].startswith(PREFIXES)
                     or not (issue.get("body") or "").startswith(MARKER)):
                 continue
             login = issue["user"]["login"]
@@ -105,14 +110,15 @@ def submissions(catalog):
                 acknowledgments[number] = "This venue is already saved in Venue Watch."
                 continue
             duplicate = next((item for item in catalog["venues"]
-                              if venue_name(item["name"]) == venue_name(venue["name"])
-                              or (venue["short"] and venue_name(item.get("short", "")) == venue_name(venue["short"]))
-                              or item["url"].rstrip("/") == venue["url"].rstrip("/")), None)
+                              if item.get("kind", "conference") == venue["kind"] and (
+                                  venue_name(venue["name"]) in {venue_name(name) for name in
+                                      [item["name"], item.get("short", ""), *item.get("aliases", [])]}
+                                  or item.get("url", "").rstrip("/") == venue["url"].rstrip("/"))), None)
             if duplicate:
                 acknowledgments[number] = "A matching venue is already tracked. Open a repository issue to request an update."
                 continue
             catalog["venues"].append(venue)
-            acknowledgments[number] = "Saved in Venue Watch. You can follow the catalog from the repository’s Pages site."
+            acknowledgments[number] = "Saved in the shared Venue Watch catalog."
         if len(issues) < 100:
             return acknowledgments
         page += 1
@@ -199,10 +205,15 @@ def lab_works(url, names, source_type):
         if not any(f" {normalized(name)} " in names_text for name in names):
             continue
         year = re.search(r"\b(20\d{2}|19\d{2})\b", venue_details)
-        if not year or not re.search(r"\b(?:conference|symposium|workshop|proceedings|PETS)\b", venue_details, re.I):
+        if not year:
+            continue
+        event = bool(re.search(r"\b(?:conference|symposium|workshop|PETS)\b", venue_details, re.I))
+        journal = bool(re.search(r"\b(?:transactions|journal|magazine|Applied Energy)\b", venue_details, re.I))
+        if not event and not journal:
             continue
         yield {"title": clean(title).rstrip(","), "year": int(year[0]), "url": url, "series": "",
-               "venue": bibliography_venue(venue_details, year), "track": "Lab bibliography"}
+               "venue": bibliography_venue(venue_details, year), "track": "Lab bibliography",
+               "journal": journal and not event}
 
 
 def get_author_data(researcher, profiles):
@@ -224,8 +235,10 @@ def work_matches(work, venue):
     if work["series"]:
         if series:
             return work["series"] in series
-        if not work["series"].startswith("conf/"):
+        if work["series"].startswith("journals/") != (venue.get("kind") == "journal"):
             return False
+    elif "journal" in work and work["journal"] != (venue.get("kind") == "journal"):
+        return False
     titles = [work["venue"]] if isinstance(work["venue"], str) else work["venue"]
     names = {venue_name(name) for name in [venue["name"], venue.get("short", ""), *venue.get("aliases", [])]} - {""}
     return any(venue_name(title) in names for title in titles)
@@ -251,15 +264,19 @@ def update_papers(venue, author_works):
     venue["publications"] = sorted(known.values(), key=lambda paper: (-paper["year"], paper["title"]))
 
 
-def refresh(catalog):
+def refresh(catalog, venues):
+    if not venues:
+        return
     profiles = json.loads(PROFILES.read_text())
     with concurrent.futures.ThreadPoolExecutor(max_workers=5) as pool:
-        dates = [pool.submit(discover, venue) for venue in catalog["venues"]]
+        dates = [pool.submit(discover, venue) for venue in venues if venue.get("url")
+                 and not venue.get("referenceOwned") and not venue.get("archived")
+                 and venue.get("kind") != "journal"]
         works = {person["id"]: pool.submit(get_author_data, person, profiles) for person in catalog["researchers"]}
         for future in dates:
             future.result()
         author_works = {author: future.result() for author, future in works.items()}
-    for venue in catalog["venues"]:
+    for venue in venues:
         update_papers(venue, author_works)
 
 
@@ -281,11 +298,21 @@ def main():
         validate(catalog)
         return
     previous = json.dumps(catalog, sort_keys=True)
+    issue_event = os.environ.get("GITHUB_EVENT_NAME") == "issues"
+    if not issue_event:
+        try:
+            count = sync_security(catalog)
+            print(f"Checked {count} venues in Security Deadlines.")
+            catalog["checkedAt"] = datetime.now(timezone.utc).date().isoformat()
+        except FETCH_ERRORS as exc:
+            print(f"Security Deadlines refresh unavailable. Keeping the last imported catalog. {exc}")
+    existing_ids = {venue["id"] for venue in catalog["venues"]}
     repository = os.environ.get("GITHUB_REPOSITORY")
     if repository:
         catalog["repository"] = repository
         write_json(ACKNOWLEDGMENTS, submissions(catalog))
-    refresh(catalog)
+    venues = [venue for venue in catalog["venues"] if not issue_event or venue["id"] not in existing_ids]
+    refresh(catalog, venues)
     validate(catalog)
     if json.dumps(catalog, sort_keys=True) != previous:
         catalog["updatedAt"] = datetime.now(timezone.utc).date().isoformat()
@@ -298,10 +325,13 @@ def validate(catalog):
     ids = set()
     for venue in catalog["venues"]:
         assert venue["id"] not in ids and venue["area"] in areas, venue["id"]
+        assert set(venue.get("relatedAreas", [])) <= areas, venue["id"]
+        assert venue.get("kind", "conference") in KINDS, venue["id"]
         ids.add(venue["id"])
-        web_url(venue["url"])
-        if venue.get("cfp"):
-            web_url(venue["cfp"])
+        assert venue.get("url") or venue.get("bibliography"), venue["id"]
+        for field in ("url", "cfp", "bibliography"):
+            if venue.get(field):
+                web_url(venue[field])
         for deadline in venue["deadlines"]:
             datetime.fromisoformat(deadline["date"])
             if deadline.get("at"):

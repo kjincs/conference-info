@@ -67,7 +67,7 @@ section { scroll-margin-top: 24px; }
 input, select { padding: .65rem .75rem; min-height: 2.66rem; border: 1px solid #cbd5d2; border-radius: 7px; background: white; color: var(--ink); }
 select { padding-right: 1.25rem; }
 .zone-label select { min-height: 2.2rem; padding: .35rem .45rem .35rem .6rem; }
-.filters { display: grid; grid-template-columns: minmax(220px,1fr) minmax(168px, 215px) minmax(168px, 215px); gap: 10px; }
+.filters { display: grid; grid-template-columns: minmax(220px, 1.65fr) repeat(3, minmax(132px, 1fr)); gap: 10px; }
 .search-box { position: relative; }
 .search-box input { width: 100%; padding-left: 2.55rem; }
 .search-icon { position: absolute; pointer-events: none; left: 16px; top: 14px; border: 1.5px solid #62787c; width: 12px; height: 12px; border-radius: 50%; }
@@ -79,15 +79,18 @@ select { padding-right: 1.25rem; }
 .statuses button[aria-pressed=true] { background: #e4eee8; border-color: #dce7df; color: #214b3e; }
 #results { font: 400 .73rem var(--mono); color: var(--muted); margin: 0; white-space: nowrap; }
 .venue-list { display: grid; gap: 12px; }
+.more-venues { display: flex; margin: 16px auto 0; }
 .venue-card, .researcher-card, .empty { min-width: 0; background: white; border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 2px 3px #253e4010; }
 .venue-main { padding: 20px 22px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(222px, 30%); align-items: start; gap: 20px; }
 .venue-main > div { min-width: 0; }
 .venue-top, .venue-links, .authors, .paper-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; }
 .pill { padding: .23rem .48rem; border-radius: 4px; font: 500 .65rem var(--mono); white-space: nowrap; }
 .pill.area { background: #e6f0eb; color: #315748; }
+.pill.kind { background: #edf0f7; color: #465678; }
 .pill.upcoming { background: #dff3e9; color: #205f45; }
 .pill.unannounced { background: #f5eedd; color: #705219; }
 .pill.closed { background: #eef0f1; color: #475963; }
+.pill.tentative { background: #f5eedd; color: #705219; }
 .venue-main h3 { font-size: 1.38rem; margin: .37rem 0 .12rem; letter-spacing: -.035em; overflow-wrap: anywhere; }
 .full-name, .event-meta, .deadline-date { font-size: .82rem; color: var(--muted); line-height: 1.45; margin: .17rem 0 0; }
 .event-meta { display: flex; flex-wrap: wrap; column-gap: .5rem; }
@@ -124,7 +127,7 @@ select { padding-right: 1.25rem; }
 .researcher-card h3 { margin: .5rem 0 .2rem; font-size: .98rem; }
 .researcher-card p { margin: 0 0 .5rem; color: var(--muted); font-size: .8rem; }
 .researcher-card a { font-size: .8rem; color: var(--green); }
-.footer { display: flex; justify-content: space-between; align-items: center; gap: 1rem; border-top: 1px solid var(--line); color: var(--muted); padding-block: 16px 24px; font-size: .82rem; }
+.footer { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; border-top: 1px solid var(--line); color: var(--muted); padding-block: 16px 24px; font-size: .82rem; }
 .footer-brand .brand-mark { color: var(--green); }
 dialog { margin: auto; border: 1px solid var(--line); border-radius: 14px; width: min(540px, calc(100% - 36px)); max-height: calc(100% - 36px); padding: 25px; box-shadow: 0 20px 70px #0005; color: var(--ink); }
 dialog::backdrop { background: #0d1d2cba; }

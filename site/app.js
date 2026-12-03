@@ -1,7 +1,8 @@
 const $ = (selector) => document.querySelector(selector);
 const elements = {
   venueList: $("#venue-list"), researchers: $("#researcher-list"), search: $("#search"),
-  area: $("#area"), person: $("#person"), zone: $("#timezone"), results: $("#results"),
+  area: $("#area"), kind: $("#kind"), person: $("#person"), zone: $("#timezone"), results: $("#results"),
+  more: $("#more-venues"),
   dialog: $("#submission"), form: $("#submission-form"), formHelp: $("#submission-help"),
   formError: $("#form-error"),
 };
@@ -9,9 +10,12 @@ let catalog;
 let repository;
 let statusFilter = "all";
 let lastDeadlineState;
-const labels = { upcoming: "Upcoming", unannounced: "Awaiting dates", closed: "Closed" };
+const labels = { upcoming: "Upcoming", journal: "Journal submissions", unannounced: "Awaiting dates", closed: "Closed" };
+const kinds = { conference: "Conference", workshop: "Workshop", journal: "Journal" };
 const statuses = Object.keys(labels);
 const dayMs = 86400000;
+const pageSize = 24;
+let visibleLimit = pageSize;
 
 function el(tag, className, content) {
   const node = document.createElement(tag);
@@ -72,6 +76,8 @@ function classify(venue, now) {
   if (next) return { status: "upcoming", deadline: next };
   const mostRecent = papers.at(-1);
   if (mostRecent && cutoff(mostRecent, false) <= now) return { status: "closed", deadline: mostRecent };
+  if (!mostRecent && venue.kind === "journal") return { status: "journal" };
+  if (venue.archived) return { status: "closed" };
   if (!mostRecent && venue.end && Date.parse(venue.end) + dayMs * 1.5 <= now) return { status: "closed" };
   return { status: "unannounced", deadline: mostRecent };
 }
@@ -105,22 +111,27 @@ function renderVenue(venue, state, now) {
   const intro = el("div");
   const badges = el("div", "venue-top");
   const area = catalog.areas.find((item) => item.id === venue.area);
-  badges.append(el("span", "pill area", area?.label || venue.area), el("span", `pill ${state.status}`, labels[state.status]));
+  badges.append(el("span", "pill kind", kinds[venue.kind || "conference"]),
+    el("span", "pill area", area?.label || venue.area));
+  if (state.status !== "journal") badges.append(el("span", `pill ${state.status}`, venue.archived ? "Archived" : labels[state.status]));
   const official = el("div", "venue-links");
-  official.append(link("Official website ↗", venue.url));
+  if (venue.url) official.append(link(venue.kind === "journal" ? "Journal website ↗" : "Official website ↗", venue.url));
+  if (venue.bibliography) official.append(link("Proceedings ↗", venue.bibliography));
   if (venue.cfp && venue.cfp !== venue.url) official.append(link("Call for papers ↗", venue.cfp));
   intro.append(badges, el("h3", "", [venue.short || venue.name, venue.edition].filter(Boolean).join(" ")));
   if (venue.short && venue.short !== venue.name) intro.append(el("p", "full-name", venue.name));
   const event = el("p", "event-meta");
   for (const value of [displayEvent(venue), venue.location].filter(Boolean)) event.append(el("span", "", value));
   if (event.childElementCount) intro.append(event);
-  intro.append(official);
+  if (official.childElementCount) intro.append(official);
 
   const date = el("div", "deadline-card");
   const deadline = state.deadline;
   if (deadline) {
     date.append(el("p", "deadline-label", deadline.cycle ? `${deadline.cycle} · Paper deadline` : "Paper deadline"));
-    if (state.status === "upcoming" && deadline.at) {
+    if (deadline.tentative) {
+      date.append(el("p", "deadline-state", "Tentative date"));
+    } else if (state.status === "upcoming" && deadline.at) {
       const timer = el("span", "countdown", countdown(deadline.at, now));
       timer.dataset.at = deadline.at;
       date.append(timer);
@@ -134,10 +145,14 @@ function renderVenue(venue, state, now) {
       const text = cutoff(registration, false) <= now ? "Registration closed" : "Registration";
       date.append(el("p", "registration", `${text} · ${displayDeadline(registration)}`));
     }
+  } else if (state.status === "journal") {
+    date.append(el("p", "deadline-label", "Manuscript submissions"),
+      el("p", "deadline-state", "See journal guidelines"));
   } else {
     date.append(el("p", "deadline-label", "Paper deadline"));
-    date.append(el("p", "deadline-state", state.status === "closed" ? "Edition concluded" : "Date to be confirmed"));
-    if (state.status !== "closed") date.append(el("p", "deadline-date", venue.discovery === "unavailable" ? "Official site could not be read" : "Check the official website for updates"));
+    date.append(el("p", "deadline-state", state.status === "closed" ? "Edition concluded" :
+      venue.url ? "Date to be confirmed" : "See proceedings"));
+    if (venue.url && state.status !== "closed") date.append(el("p", "deadline-date", venue.discovery === "unavailable" ? "Official site could not be read" : "Check the official website for updates"));
   }
   main.append(intro, date);
 
@@ -168,7 +183,8 @@ function renderVenue(venue, state, now) {
       const kind = item.kind === "paper" ? "Paper deadline" : "Registration";
       row.append(el("strong", "", [item.cycle, kind].filter(Boolean).join(" · ")));
       row.append(el("p", "", displayDeadline(item)));
-      if (item.source) row.append(link("Official source ↗", item.source));
+      if (item.tentative) row.append(el("span", "pill tentative", "Tentative"), " ");
+      if (item.source) row.append(link(item.origin === "sec-deadlines" ? "Security Deadlines source ↗" : "Official source ↗", item.source));
       list.append(row);
     }
     dates.content.append(list);
@@ -187,28 +203,37 @@ function renderList() {
   lastDeadlineState = entries.map(({ status }) => status).join("|");
   const visible = entries.filter(({ venue, status }) => {
     const people = venue.publications.flatMap((paper) => paper.people);
-    const searchable = [venue.name, venue.short, venue.location, venue.edition,
+    const searchable = [venue.name, venue.short, venue.location, venue.edition, ...(venue.aliases || []),
       ...venue.publications.map((paper) => paper.title),
       ...catalog.researchers.filter((person) => people.includes(person.id)).flatMap((person) => [person.name, ...person.aliases]),
     ].join(" ").toLowerCase();
     return (statusFilter === "all" || status === statusFilter) &&
-      (!elements.area.value || elements.area.value === venue.area) &&
+      (!elements.area.value || [venue.area, ...(venue.relatedAreas || [])].includes(elements.area.value)) &&
+      (!elements.kind.value || elements.kind.value === (venue.kind || "conference")) &&
       (!elements.person.value || people.includes(elements.person.value)) &&
       terms.every((term) => searchable.includes(term));
   });
   visible.sort((a, b) => statuses.indexOf(a.status) - statuses.indexOf(b.status) ||
     (a.status === "upcoming" ? cutoff(a.deadline, true) - cutoff(b.deadline, true) : 0) ||
     (a.venue.short || a.venue.name).localeCompare(b.venue.short || b.venue.name));
-  const cards = visible.map(({ venue, ...state }) => {
+  const cards = visible.slice(0, visibleLimit).map(({ venue, ...state }) => {
     const card = renderVenue(venue, state, now);
     for (const detail of card.querySelectorAll("details")) {
       detail.open = openDetails.has(`${venue.id}/${detail.className}`);
     }
     return card;
   });
-  elements.venueList.replaceChildren(...(cards.length ? cards : [el("p", "empty", "No conferences match these filters.")]));
-  elements.results.textContent = `${visible.length} of ${catalog.venues.length} venues`;
-  $("#upcoming-count").textContent = entries.filter((entry) => entry.status === "upcoming").length;
+  elements.venueList.replaceChildren(...(cards.length ? cards : [el("p", "empty", "No venues match these filters.")]));
+  elements.results.textContent = visible.length > cards.length
+    ? `Showing ${cards.length} of ${visible.length} matches`
+    : `${visible.length} of ${catalog.venues.length} venues`;
+  elements.more.hidden = cards.length >= visible.length;
+  $("#upcoming-count").textContent = entries.filter((entry) => entry.status === "upcoming" && !entry.deadline.tentative).length;
+}
+
+function resetList() {
+  visibleLimit = pageSize;
+  renderList();
 }
 
 function addOptions(target, items) {
@@ -225,11 +250,13 @@ function initialize(config) {
   const areas = catalog.areas.map((area) => [area.id, area.label]);
   addOptions(elements.area, areas);
   addOptions(elements.form.elements.area, areas);
+  addOptions(elements.form.elements.kind, Object.entries(kinds));
   addOptions(elements.person, catalog.researchers.map((person) => [person.id, person.name]));
   const papers = catalog.venues.flatMap((venue) => venue.publications);
   $("#tracked-count").textContent = catalog.venues.length;
   $("#paper-count").textContent = papers.length;
-  $("#updated").textContent = catalog.updatedAt ? `Catalog updated ${dateLabel(catalog.updatedAt)}` : "Shared conference catalog";
+  const lastChecked = catalog.checkedAt || catalog.updatedAt;
+  $("#updated").textContent = lastChecked ? `Last checked ${dateLabel(lastChecked)} · Weekly refresh` : "Shared venue catalog";
   for (const person of catalog.researchers) {
     const card = el("article", "researcher-card");
     const initials = person.name.split(" ").map((part) => part[0]).join("");
@@ -239,14 +266,25 @@ function initialize(config) {
       link("Google Scholar ↗", person.scholar));
     elements.researchers.append(card);
   }
-  for (const selector of [elements.area, elements.person, elements.zone]) selector.addEventListener("change", renderList);
-  elements.search.addEventListener("input", renderList);
+  for (const selector of [elements.area, elements.kind, elements.person]) selector.addEventListener("change", resetList);
+  elements.zone.addEventListener("change", renderList);
+  elements.search.addEventListener("input", resetList);
+  elements.more.addEventListener("click", () => {
+    const firstNew = visibleLimit;
+    visibleLimit += pageSize;
+    renderList();
+    const heading = elements.venueList.children[firstNew]?.querySelector("h3");
+    if (heading) {
+      heading.tabIndex = -1;
+      heading.focus();
+    }
+  });
   $("#statuses").addEventListener("click", (event) => {
     const button = event.target.closest("button");
     if (!button) return;
     statusFilter = button.dataset.status;
     for (const item of event.currentTarget.querySelectorAll("button")) item.setAttribute("aria-pressed", String(item === button));
-    renderList();
+    resetList();
   });
   renderList();
   setInterval(() => {
@@ -277,18 +315,19 @@ elements.form.addEventListener("submit", (event) => {
   const url = officialURL(data.get("url").trim());
   const short = data.get("short").trim();
   const area = data.get("area");
+  const kind = data.get("kind");
   let error;
-  if (!repository) error = "A GitHub repository is required to save this conference.";
-  else if (!name) error = "Enter the conference’s name.";
-  else if (!url || url.port || !url.hostname.includes(".")) error = "Enter a public HTTP or HTTPS conference website.";
+  if (!repository) error = "A GitHub repository is required to save this venue.";
+  else if (!name) error = "Enter the venue’s name.";
+  else if (!url || url.port || !url.hostname.includes(".")) error = "Enter a public HTTP or HTTPS venue website.";
   if (error) {
     elements.formError.textContent = error;
     elements.formError.hidden = false;
     return;
   }
   const destination = new URL(`https://github.com/${repository}/issues/new`);
-  destination.searchParams.set("title", `Add conference: ${name}`);
-  destination.searchParams.set("body", `Venue Watch submission v1\n\n\`\`\`json\n${JSON.stringify({ name, url: url.href, short, area }, null, 2)}\n\`\`\``);
+  destination.searchParams.set("title", `Add venue: ${name}`);
+  destination.searchParams.set("body", `Venue Watch submission v1\n\n\`\`\`json\n${JSON.stringify({ name, url: url.href, short, area, kind }, null, 2)}\n\`\`\``);
   location.assign(destination.href);
 });
 
@@ -298,5 +337,5 @@ fetch("./data/catalog.json").then((response) => {
 }).then(initialize).catch((error) => {
   console.error(error);
   $("#updated").textContent = "Catalog unavailable";
-  elements.venueList.replaceChildren(el("p", "empty", "The conference catalog could not be loaded. Refresh to try again."));
+  elements.venueList.replaceChildren(el("p", "empty", "The venue catalog could not be loaded. Refresh to try again."));
 });
