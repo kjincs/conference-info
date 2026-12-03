@@ -172,6 +172,10 @@
         "pages": 13,
         "note": "main text, excluding references and appendices",
         "source": "https://www.usenix.org/conference/usenixsecurity27/call-for-papers"
+      },
+      "coreRank": {
+        "grade": "A*",
+        "source": "https://sec-deadlines.github.io/"
       }
     },
     {
@@ -300,7 +304,11 @@
         "SecureComm"
       ],
       "discovery": "found",
-      "referenceKey": "securecomm"
+      "referenceKey": "securecomm",
+      "coreRank": {
+        "grade": "C",
+        "source": "https://sec-deadlines.github.io/"
+      }
     },
     {
       "id": "sais",
@@ -418,6 +426,10 @@
         "pages": 12,
         "note": "main text",
         "source": "https://petsymposium.org/authors-2027.php"
+      },
+      "coreRank": {
+        "grade": "A",
+        "source": "https://sec-deadlines.github.io/"
       }
     },
     {
@@ -464,6 +476,10 @@
         "pages": 12,
         "note": "excluding references, appendices, and supplementary material",
         "source": "https://www.sigsac.org/ccs/CCS2027/cfp.html"
+      },
+      "coreRank": {
+        "grade": "A*",
+        "source": "https://sec-deadlines.github.io/"
       }
     },
     {
@@ -529,6 +545,10 @@
         "pages": 13,
         "note": "main text, 18 pages total with references and appendices for regular papers",
         "source": "https://sp2027.ieee-security.org/cfpapers.html"
+      },
+      "coreRank": {
+        "grade": "A*",
+        "source": "https://sec-deadlines.github.io/"
       }
     },
     {
@@ -574,6 +594,10 @@
         "pages": 13,
         "note": "excluding ethics considerations, references, and appendices",
         "source": "https://www.ndss-symposium.org/ndss2027/submissions/call-for-papers/"
+      },
+      "coreRank": {
+        "grade": "A*",
+        "source": "https://sec-deadlines.github.io/"
       }
     },
     {
@@ -776,6 +800,10 @@
         "pages": 10,
         "note": "regular papers, including references and appendices, with up to 2 extra pages for a fee",
         "source": "https://pstnet.ca/pst2027/callforpapers.html"
+      },
+      "coreRank": {
+        "grade": "C",
+        "source": "https://sec-deadlines.github.io/"
       }
     },
     {
@@ -827,7 +855,11 @@
         "conf/esorics"
       ],
       "start": "2026-09-14",
-      "end": "2026-09-18"
+      "end": "2026-09-18",
+      "coreRank": {
+        "grade": "A",
+        "source": "https://sec-deadlines.github.io/"
+      }
     },
     {
       "id": "sec-asia-ccs",
@@ -883,6 +915,10 @@
         "pages": 12,
         "note": "main text, plus up to 10 pages for references and appendices",
         "source": "https://asiaccs2027.cityu.edu.mo/call-for-papers/index.html"
+      },
+      "coreRank": {
+        "grade": "A",
+        "source": "https://sec-deadlines.github.io/"
       }
     },
     {
@@ -913,7 +949,11 @@
         "conf/eurosp"
       ],
       "start": "2027-07-05",
-      "end": "2027-07-09"
+      "end": "2027-07-09",
+      "coreRank": {
+        "grade": "A",
+        "source": "https://sec-deadlines.github.io/"
+      }
     },
     {
       "id": "sec-csf",
@@ -963,7 +1003,11 @@
         "conf/csfw"
       ],
       "start": "2027-09-13",
-      "end": "2027-09-17"
+      "end": "2027-09-17",
+      "coreRank": {
+        "grade": "A",
+        "source": "https://sec-deadlines.github.io/"
+      }
     },
     {
       "id": "sec-cans",
@@ -993,7 +1037,11 @@
         "conf/cans"
       ],
       "start": "2026-11-23",
-      "end": "2026-11-25"
+      "end": "2026-11-25",
+      "coreRank": {
+        "grade": "B",
+        "source": "https://sec-deadlines.github.io/"
+      }
     },
     {
       "id": "sec-wisec",
@@ -1064,7 +1112,11 @@
         "conf/wisec"
       ],
       "start": "2027-06-29",
-      "end": "2027-07-02"
+      "end": "2027-07-02",
+      "coreRank": {
+        "grade": "B",
+        "source": "https://sec-deadlines.github.io/"
+      }
     },
     {
       "id": "sec-ifip-sec",
@@ -1099,6 +1151,10 @@
         "pages": 14,
         "note": "including references and appendices",
         "source": "https://ifipsec.org/cfp.html"
+      },
+      "coreRank": {
+        "grade": "B",
+        "source": "https://sec-deadlines.github.io/"
       }
     },
     {
@@ -1129,7 +1185,11 @@
         "conf/isw"
       ],
       "start": "2026-10-28",
-      "end": "2026-10-30"
+      "end": "2026-10-30",
+      "coreRank": {
+        "grade": "C",
+        "source": "https://sec-deadlines.github.io/"
+      }
     },
     {
       "id": "sec-trustcom",
@@ -1159,7 +1219,11 @@
         "conf/trustcom"
       ],
       "start": "2025-11-14",
-      "end": "2025-11-17"
+      "end": "2025-11-17",
+      "coreRank": {
+        "grade": "B",
+        "source": "https://sec-deadlines.github.io/"
+      }
     },
     {
       "id": "sec-fps",
@@ -1189,7 +1253,11 @@
         "conf/fps"
       ],
       "start": "2026-10-13",
-      "end": "2026-10-16"
+      "end": "2026-10-16",
+      "coreRank": {
+        "grade": "B",
+        "source": "https://sec-deadlines.github.io/"
+      }
     },
     {
       "id": "sec-sss",
@@ -1239,7 +1307,11 @@
         "conf/sss"
       ],
       "start": "2026-10-09",
-      "end": "2026-10-11"
+      "end": "2026-10-11",
+      "coreRank": {
+        "grade": "C",
+        "source": "https://sec-deadlines.github.io/"
+      }
     },
     {
       "id": "sec-dfc-europe",
@@ -1299,7 +1371,11 @@
         "conf/soups"
       ],
       "start": "2026-08-23",
-      "end": "2026-08-26"
+      "end": "2026-08-26",
+      "coreRank": {
+        "grade": "A",
+        "source": "https://sec-deadlines.github.io/"
+      }
     },
     {
       "id": "sec-eurousec",
@@ -1416,7 +1492,11 @@
         "conf/crypto"
       ],
       "start": "2026-08-17",
-      "end": "2026-08-20"
+      "end": "2026-08-20",
+      "coreRank": {
+        "grade": "A*",
+        "source": "https://sec-deadlines.github.io/"
+      }
     },
     {
       "id": "sec-eurocrypt",
@@ -1449,7 +1529,11 @@
       "end": "2027-04-15",
       "aliases": [
         "International Conference on Theory and Applications of Cryptographic Techniques"
-      ]
+      ],
+      "coreRank": {
+        "grade": "A*",
+        "source": "https://sec-deadlines.github.io/"
+      }
     },
     {
       "id": "sec-conf-sacrypt",
@@ -1489,7 +1573,11 @@
         "conf/sacrypt"
       ],
       "start": "2027-08-23",
-      "end": "2027-08-27"
+      "end": "2027-08-27",
+      "coreRank": {
+        "grade": "B",
+        "source": "https://sec-deadlines.github.io/"
+      }
     },
     {
       "id": "sec-asiacrypt",
@@ -1519,7 +1607,11 @@
         "conf/asiacrypt"
       ],
       "start": "2026-12-07",
-      "end": "2026-12-11"
+      "end": "2026-12-11",
+      "coreRank": {
+        "grade": "A",
+        "source": "https://sec-deadlines.github.io/"
+      }
     },
     {
       "id": "sec-fc",
@@ -1549,7 +1641,11 @@
         "conf/fc"
       ],
       "start": "2027-02-08",
-      "end": "2027-02-12"
+      "end": "2027-02-12",
+      "coreRank": {
+        "grade": "A",
+        "source": "https://sec-deadlines.github.io/"
+      }
     },
     {
       "id": "sec-aft",
@@ -1579,7 +1675,11 @@
         "conf/aft"
       ],
       "start": "2026-10-06",
-      "end": "2026-10-09"
+      "end": "2026-10-09",
+      "coreRank": {
+        "grade": "B",
+        "source": "https://sec-deadlines.github.io/"
+      }
     },
     {
       "id": "sec-tcc",
@@ -1609,7 +1709,11 @@
         "conf/tcc"
       ],
       "start": "2026-11-10",
-      "end": "2026-11-13"
+      "end": "2026-11-13",
+      "coreRank": {
+        "grade": "B",
+        "source": "https://sec-deadlines.github.io/"
+      }
     },
     {
       "id": "sec-pkc",
@@ -1639,7 +1743,11 @@
         "conf/pkc"
       ],
       "start": "2027-03-01",
-      "end": "2027-03-04"
+      "end": "2027-03-04",
+      "coreRank": {
+        "grade": "B",
+        "source": "https://sec-deadlines.github.io/"
+      }
     },
     {
       "id": "sec-ct-rsa",
@@ -1669,7 +1777,11 @@
         "conf/ctrsa"
       ],
       "start": "2027-04-05",
-      "end": "2027-04-08"
+      "end": "2027-04-08",
+      "coreRank": {
+        "grade": "B",
+        "source": "https://sec-deadlines.github.io/"
+      }
     },
     {
       "id": "sec-secrypt",
@@ -1709,7 +1821,11 @@
         "conf/secrypt"
       ],
       "start": "2027-07-20",
-      "end": "2027-07-22"
+      "end": "2027-07-22",
+      "coreRank": {
+        "grade": "C",
+        "source": "https://sec-deadlines.github.io/"
+      }
     },
     {
       "id": "sec-africacrypt",
@@ -1829,7 +1945,11 @@
         "journals/tosc"
       ],
       "start": "2027-05-24",
-      "end": "2027-05-28"
+      "end": "2027-05-28",
+      "coreRank": {
+        "grade": "B",
+        "source": "https://sec-deadlines.github.io/"
+      }
     },
     {
       "id": "sec-ches",
@@ -1889,7 +2009,11 @@
         "journals/tches"
       ],
       "start": "2027-09-06",
-      "end": "2027-09-09"
+      "end": "2027-09-09",
+      "coreRank": {
+        "grade": "A",
+        "source": "https://sec-deadlines.github.io/"
+      }
     },
     {
       "id": "sec-cic",
@@ -1973,7 +2097,11 @@
         "conf/ima"
       ],
       "start": "2026-12-15",
-      "end": "2026-12-16"
+      "end": "2026-12-16",
+      "coreRank": {
+        "grade": "C",
+        "source": "https://sec-deadlines.github.io/"
+      }
     },
     {
       "id": "sec-pqqs",
@@ -2030,7 +2158,11 @@
         "conf/raid"
       ],
       "start": "2026-10-11",
-      "end": "2026-10-14"
+      "end": "2026-10-14",
+      "coreRank": {
+        "grade": "A",
+        "source": "https://sec-deadlines.github.io/"
+      }
     },
     {
       "id": "sec-conf-sac",
@@ -2101,7 +2233,11 @@
         "conf/acsac"
       ],
       "start": "2026-12-07",
-      "end": "2026-12-11"
+      "end": "2026-12-11",
+      "coreRank": {
+        "grade": "A",
+        "source": "https://sec-deadlines.github.io/"
+      }
     },
     {
       "id": "sec-dsn",
@@ -2162,7 +2298,11 @@
         "conf/dsn"
       ],
       "start": "2027-06-22",
-      "end": "2027-06-25"
+      "end": "2027-06-25",
+      "coreRank": {
+        "grade": "A",
+        "source": "https://sec-deadlines.github.io/"
+      }
     },
     {
       "id": "sec-acns",
@@ -2202,7 +2342,11 @@
         "conf/acns"
       ],
       "start": "2027-06-28",
-      "end": "2027-07-01"
+      "end": "2027-07-01",
+      "coreRank": {
+        "grade": "B",
+        "source": "https://sec-deadlines.github.io/"
+      }
     },
     {
       "id": "sec-dimva",
@@ -2261,6 +2405,10 @@
         "pages": 18,
         "note": "main text, 25 pages total with up to 5 for references and 2 for appendices",
         "source": "https://www.dimva.org/dimva2027/"
+      },
+      "coreRank": {
+        "grade": "B",
+        "source": "https://sec-deadlines.github.io/"
       }
     },
     {
@@ -2301,7 +2449,11 @@
         "conf/sacmat"
       ],
       "start": "2027-07-19",
-      "end": "2027-07-21"
+      "end": "2027-07-21",
+      "coreRank": {
+        "grade": "C",
+        "source": "https://sec-deadlines.github.io/"
+      }
     },
     {
       "id": "sec-ares",
@@ -2342,7 +2494,11 @@
         "conf/IEEEares"
       ],
       "start": "2026-08-24",
-      "end": "2026-08-27"
+      "end": "2026-08-27",
+      "coreRank": {
+        "grade": "B",
+        "source": "https://sec-deadlines.github.io/"
+      }
     },
     {
       "id": "sec-codaspy",
@@ -2402,7 +2558,11 @@
         "conf/dbsec"
       ],
       "start": "2026-07-28",
-      "end": "2026-07-30"
+      "end": "2026-07-30",
+      "coreRank": {
+        "grade": "B",
+        "source": "https://sec-deadlines.github.io/"
+      }
     },
     {
       "id": "sec-www",
@@ -2432,7 +2592,11 @@
         "conf/www"
       ],
       "start": "2027-05-10",
-      "end": "2027-05-14"
+      "end": "2027-05-14",
+      "coreRank": {
+        "grade": "A*",
+        "source": "https://sec-deadlines.github.io/"
+      }
     },
     {
       "id": "sec-atc",
@@ -2462,7 +2626,11 @@
         "conf/usenix"
       ],
       "start": "2027-06-28",
-      "end": "2027-07-01"
+      "end": "2027-07-01",
+      "coreRank": {
+        "grade": "A",
+        "source": "https://sec-deadlines.github.io/"
+      }
     },
     {
       "id": "sec-ecrime",
@@ -2522,7 +2690,11 @@
         "conf/pam"
       ],
       "start": "2027-03-22",
-      "end": "2027-03-24"
+      "end": "2027-03-24",
+      "coreRank": {
+        "grade": "B",
+        "source": "https://sec-deadlines.github.io/"
+      }
     },
     {
       "id": "sec-nca",
@@ -2552,7 +2724,11 @@
         "conf/nca"
       ],
       "start": "2026-11-10",
-      "end": "2026-11-13"
+      "end": "2026-11-13",
+      "coreRank": {
+        "grade": "B",
+        "source": "https://sec-deadlines.github.io/"
+      }
     },
     {
       "id": "sec-crisis",
@@ -2582,7 +2758,11 @@
         "conf/crisis"
       ],
       "start": "2026-11-25",
-      "end": "2026-11-27"
+      "end": "2026-11-27",
+      "coreRank": {
+        "grade": "C",
+        "source": "https://sec-deadlines.github.io/"
+      }
     },
     {
       "id": "sec-provsec",
@@ -2612,7 +2792,11 @@
         "conf/provsec"
       ],
       "start": "2026-09-24",
-      "end": "2026-09-26"
+      "end": "2026-09-26",
+      "coreRank": {
+        "grade": "C",
+        "source": "https://sec-deadlines.github.io/"
+      }
     },
     {
       "id": "sec-imc",
@@ -2671,6 +2855,10 @@
         "pages": 13,
         "note": "full papers, excluding references and appendices",
         "source": "https://conferences.sigcomm.org/imc/2027/cfp/"
+      },
+      "coreRank": {
+        "grade": "A",
+        "source": "https://sec-deadlines.github.io/"
       }
     },
     {
@@ -2902,7 +3090,11 @@
       "publications": [],
       "location": "Hawaii, USA",
       "start": "2028-04-29",
-      "end": "2028-05-07"
+      "end": "2028-05-07",
+      "coreRank": {
+        "grade": "A*",
+        "source": "https://sec-deadlines.github.io/"
+      }
     },
     {
       "id": "sec-ase",
@@ -2929,7 +3121,11 @@
       "publications": [],
       "location": "El Paso, Texas, United States",
       "start": "2027-10-24",
-      "end": "2027-10-28"
+      "end": "2027-10-28",
+      "coreRank": {
+        "grade": "A*",
+        "source": "https://sec-deadlines.github.io/"
+      }
     },
     {
       "id": "sec-esec-fse",
@@ -2956,7 +3152,11 @@
       "publications": [],
       "location": "Shenzhen, China",
       "start": "2027-07-12",
-      "end": "2027-07-16"
+      "end": "2027-07-16",
+      "coreRank": {
+        "grade": "A*",
+        "source": "https://sec-deadlines.github.io/"
+      }
     },
     {
       "id": "sec-issta",
@@ -2983,7 +3183,11 @@
       "publications": [],
       "location": "Singapore",
       "start": "2027-09-07",
-      "end": "2027-09-10"
+      "end": "2027-09-10",
+      "coreRank": {
+        "grade": "A",
+        "source": "https://sec-deadlines.github.io/"
+      }
     },
     {
       "id": "sec-security-for-space-systems-3s",
@@ -3335,7 +3539,11 @@
       "publications": [],
       "location": "Chengdu, China",
       "start": "2027-10-27",
-      "end": "2027-10-30"
+      "end": "2027-10-30",
+      "coreRank": {
+        "grade": "C",
+        "source": "https://sec-deadlines.github.io/"
+      }
     },
     {
       "id": "sec-satml",
@@ -3400,7 +3608,11 @@
       "publications": [],
       "location": "Aarhus, Denmark",
       "start": "2026-11-11",
-      "end": "2026-11-12"
+      "end": "2026-11-12",
+      "coreRank": {
+        "grade": "C",
+        "source": "https://sec-deadlines.github.io/"
+      }
     },
     {
       "id": "sec-secdev",
@@ -3569,7 +3781,11 @@
       "location": "Xi'an, China",
       "series": [
         "conf/ispec"
-      ]
+      ],
+      "coreRank": {
+        "grade": "C",
+        "source": "https://sec-deadlines.github.io/"
+      }
     },
     {
       "id": "sec-secitc",
@@ -5257,7 +5473,11 @@
       "publications": [],
       "location": "Waterloo, Canada",
       "start": "2027-05-12",
-      "end": "2027-05-14"
+      "end": "2027-05-14",
+      "coreRank": {
+        "grade": "C",
+        "source": "https://portal.core.edu.au/conf-ranks/1514/"
+      }
     },
     {
       "id": "sec-waiti",
@@ -7794,7 +8014,11 @@
       ],
       "edition": 2026,
       "cfp": "https://critis2026.com/call-for-papers-2/",
-      "discovery": "found"
+      "discovery": "found",
+      "coreRank": {
+        "grade": "C",
+        "source": "https://portal.core.edu.au/conf-ranks/1463/"
+      }
     },
     {
       "id": "hicss",
@@ -7938,7 +8162,11 @@
       "end": "2027-05-27",
       "location": "Honolulu, Hawaii, USA",
       "cfp": "https://infocom2027.ieee-infocom.org/call-papers",
-      "discovery": "found"
+      "discovery": "found",
+      "coreRank": {
+        "grade": "A*",
+        "source": "https://portal.core.edu.au/conf-ranks/2074/"
+      }
     },
     {
       "id": "nsdi",
@@ -8062,7 +8290,11 @@
       "start": "2026-12-07",
       "end": "2026-12-11",
       "location": "Macau",
-      "discovery": "pending"
+      "discovery": "pending",
+      "coreRank": {
+        "grade": "B",
+        "source": "https://portal.core.edu.au/conf-ranks/2030/"
+      }
     },
     {
       "id": "icdcs",
@@ -8119,6 +8351,10 @@
         "pages": 11,
         "note": "including references, appendices, and AI use disclosure",
         "source": "https://icdcs2027.icdcs.org/calls/call-for-research-papers/"
+      },
+      "coreRank": {
+        "grade": "A",
+        "source": "https://portal.core.edu.au/conf-ranks/1002/"
       }
     },
     {
@@ -8182,6 +8418,10 @@
         "pages": 9,
         "note": "main conference papers, including figures, tables, and references",
         "source": "https://www.icccn.org/icccn27/call-for-papers/index.html"
+      },
+      "coreRank": {
+        "grade": "B",
+        "source": "https://portal.core.edu.au/conf-ranks/2038/"
       }
     },
     {
@@ -8218,7 +8458,11 @@
       ],
       "edition": 2027,
       "cfp": "https://safecomp2027.hosted.york.ac.uk/call-for-papers/",
-      "discovery": "pending"
+      "discovery": "pending",
+      "coreRank": {
+        "grade": "B",
+        "source": "https://portal.core.edu.au/conf-ranks/961/"
+      }
     },
     {
       "id": "issre",
@@ -8256,6 +8500,10 @@
         "pages": 12,
         "note": "research papers and practical experience reports, including references",
         "source": "https://conf.researchr.org/track/issre-2027/issre-2027-papers"
+      },
+      "coreRank": {
+        "grade": "A",
+        "source": "https://portal.core.edu.au/conf-ranks/1411/"
       }
     },
     {
@@ -8288,7 +8536,11 @@
       "bibliography": "https://dblp.org/db/conf/prdc/index.html",
       "relatedAreas": [
         "security-privacy"
-      ]
+      ],
+      "coreRank": {
+        "grade": "C",
+        "source": "https://portal.core.edu.au/conf-ranks/1662/"
+      }
     },
     {
       "id": "sosr",
@@ -8826,7 +9078,11 @@
         "note": "full papers, excluding references and appendices",
         "source": "https://sigsim.acm.org/conf/pads/2027/blog/ifa/"
       },
-      "location": "Atlanta, GA, USA"
+      "location": "Atlanta, GA, USA",
+      "coreRank": {
+        "grade": "B",
+        "source": "https://portal.core.edu.au/conf-ranks/78/"
+      }
     },
     {
       "id": "wsc",
@@ -9380,7 +9636,11 @@
         }
       ],
       "edition": 2026,
-      "discovery": "pending"
+      "discovery": "pending",
+      "coreRank": {
+        "grade": "B",
+        "source": "https://portal.core.edu.au/conf-ranks/2274/"
+      }
     },
     {
       "id": "ieee-tmc",
@@ -9632,7 +9892,11 @@
       ],
       "cfp": "https://mass-conf.github.io/2026/callforpapers.html",
       "edition": 2026,
-      "discovery": "found"
+      "discovery": "found",
+      "coreRank": {
+        "grade": "B",
+        "source": "https://portal.core.edu.au/conf-ranks/663/"
+      }
     },
     {
       "id": "eai-mobiquitous",
@@ -9671,7 +9935,11 @@
       "cfp": "https://mobiquitous.eai-conferences.org/2027/call-for-papers/",
       "start": "2027-06-25",
       "end": "2027-06-27",
-      "discovery": "found"
+      "discovery": "found",
+      "coreRank": {
+        "grade": "C",
+        "source": "https://portal.core.edu.au/conf-ranks/1131/"
+      }
     },
     {
       "id": "eai-security-safety",
@@ -10067,7 +10335,11 @@
       ],
       "cfp": "https://ieeecompsac.computer.org/2027/call-for-papers/",
       "edition": 2027,
-      "discovery": "found"
+      "discovery": "found",
+      "coreRank": {
+        "grade": "B",
+        "source": "https://portal.core.edu.au/conf-ranks/871/"
+      }
     },
     {
       "id": "ieee-iotj",

@@ -9,8 +9,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=2">
-  <script src="./app.js?v=5" type="module"></script>
+  <link rel="stylesheet" href="./styles.css?v=3">
+  <script src="./app.js?v=6" type="module"></script>
 </head>
 <body>
   <a class="skip" href="#conferences">Skip to venues</a>
@@ -65,6 +65,13 @@
           <option value="asia">Asia</option>
           <option value="other">Other regions</option>
           <option value="non-us">All non-US</option>
+        </select>
+        <select id="core-rank" aria-label="CORE ranking">
+          <option value="">All CORE rankings</option>
+          <option value="A*">CORE A*</option>
+          <option value="A">CORE A</option>
+          <option value="B">CORE B</option>
+          <option value="C">CORE C</option>
         </select>
         <select id="person" aria-label="Researcher"><option value="">All researchers</option></select>
       </div>

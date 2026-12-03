@@ -15,7 +15,7 @@ from pathlib import Path
 from urllib.parse import quote
 from xml.etree import ElementTree
 
-from security_catalog import sync_security
+from security_catalog import CORE_RANKS, sync_security
 from sources import Page, clean, discover, fetch, web_url
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -406,6 +406,11 @@ def validate(catalog):
         for field in ("url", "cfp", "bibliography"):
             if venue.get(field):
                 web_url(venue[field])
+        if "coreRank" in venue:
+            rank = venue["coreRank"]
+            assert venue.get("kind", "conference") == "conference", venue["id"]
+            assert rank["grade"] in CORE_RANKS.values(), venue["id"]
+            web_url(rank["source"])
         for deadline in venue["deadlines"]:
             assert deadline["kind"] in {"abstract", "paper", "registration"}, deadline
             datetime.fromisoformat(deadline["date"])

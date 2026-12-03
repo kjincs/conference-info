@@ -67,7 +67,7 @@ section { scroll-margin-top: 24px; }
 input, select { padding: .65rem .75rem; min-height: 2.66rem; border: 1px solid #cbd5d2; border-radius: 7px; background: white; color: var(--ink); }
 select { padding-right: 1.25rem; }
 .zone-label select { min-height: 2.2rem; padding: .35rem .45rem .35rem .6rem; }
-.filters { display: grid; grid-template-columns: minmax(220px, 1.65fr) repeat(4, minmax(145px, 1fr)); gap: 10px; }
+.filters { display: grid; grid-template-columns: minmax(200px, 1.45fr) repeat(5, minmax(130px, 1fr)); gap: 10px; }
 .filters select { min-width: 0; }
 .search-box { position: relative; }
 .search-box input { width: 100%; padding-left: 2.55rem; }
@@ -88,6 +88,8 @@ select { padding-right: 1.25rem; }
 .pill { padding: .23rem .48rem; border-radius: 4px; font: 500 .65rem var(--mono); white-space: nowrap; }
 .pill.area { background: #e6f0eb; color: #315748; }
 .pill.kind { background: #edf0f7; color: #465678; }
+.pill.rank { background: #ece7f5; color: #5e4079; text-decoration: none; }
+.pill.rank:hover { text-decoration: underline; }
 .pill.upcoming { background: #dff3e9; color: #205f45; }
 .pill.unannounced { background: #f5eedd; color: #705219; }
 .pill.closed { background: #eef0f1; color: #475963; }
@@ -105,6 +107,10 @@ select { padding-right: 1.25rem; }
 .deadline-state { font-size: 1.14rem; font-weight: 700; margin: .27rem 0 .4rem; letter-spacing: -.025em; }
 .submission-meta { margin: .45rem 0 0; color: var(--muted); font-size: .74rem; line-height: 1.35; }
 .submission-meta a { color: var(--green); }
+.calendar-actions { display: flex; flex-wrap: wrap; gap: 5px 9px; margin-top: .5rem; }
+.calendar-action { padding: .25rem .45rem; border: 1px solid #cbd5d2; border-radius: 5px; background: white;
+  color: var(--green); font: 600 .72rem/1.4 "DM Sans", system-ui, sans-serif; text-decoration: none; }
+.calendar-action:hover { background: var(--paper); text-decoration: underline; }
 .venue-extra { display: grid; border-top: 1px solid #e6ebe9; background: #fbfcfa; border-radius: 0 0 10px 10px; }
 .venue-extra details + details { border-top: 1px solid #e6ebe9; }
 .venue-extra summary { cursor: pointer; padding: .63rem 22px; font-size: .81rem; font-weight: 700; display: flex; align-items: center; gap: 8px; list-style: none; }
@@ -143,7 +149,10 @@ dialog input, dialog select { width: 100%; min-width: 0; }
 .form-help { font-size: .8rem; }
 .form-error { color: #922727; }
 .dialog-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
-@media (max-width: 920px) {
+@media (max-width: 980px) {
+  .filters { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 620px) {
   .filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .search-box { grid-column: 1 / -1; }
 }

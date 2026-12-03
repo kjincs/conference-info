@@ -1,7 +1,9 @@
+import { calendarEvent, googleCalendarURL, iCalendar } from "./calendar.js";
+
 const $ = (selector) => document.querySelector(selector);
 const elements = {
   venueList: $("#venue-list"), researchers: $("#researcher-list"), search: $("#search"),
-  area: $("#area"), kind: $("#kind"), location: $("#location"), person: $("#person"),
+  area: $("#area"), kind: $("#kind"), location: $("#location"), rank: $("#core-rank"), person: $("#person"),
   zone: $("#timezone"), results: $("#results"),
   more: $("#more-venues"),
   dialog: $("#submission"), form: $("#submission-form"), formHelp: $("#submission-help"),
@@ -195,6 +197,21 @@ function latestPublications(venue) {
   return latest;
 }
 
+function addCalendarActions(container, venue, deadline, now) {
+  const closesAt = cutoff(deadline, false);
+  if (deadline.tentative || closesAt <= now) return;
+  const event = calendarEvent(venue, deadline, deadlineLabels[deadline.kind]);
+  const actions = el("div", "calendar-actions");
+  actions.dataset.calendarUntil = closesAt;
+  actions.setAttribute("role", "group");
+  actions.setAttribute("aria-label", "Add " + event.title + " to calendar");
+  const download = el("a", "calendar-action", "Download .ics");
+  download.href = "data:text/calendar;charset=utf-8," + encodeURIComponent(iCalendar(event, now));
+  download.download = event.filename + ".ics";
+  actions.append(download, link("Add to Google Calendar ↗", googleCalendarURL(event), "calendar-action"));
+  container.append(actions);
+}
+
 function renderVenue(venue, state, now) {
   const article = el("article", "venue-card");
   article.dataset.venue = venue.id;
@@ -204,6 +221,7 @@ function renderVenue(venue, state, now) {
   const area = catalog.areas.find((item) => item.id === venue.area);
   badges.append(el("span", "pill kind", kinds[venue.kind || "conference"]),
     el("span", "pill area", area?.label || venue.area));
+  if (venue.coreRank) badges.append(link("CORE " + venue.coreRank.grade, venue.coreRank.source, "pill rank"));
   if (state.status !== "journal") badges.append(el("span", `pill ${state.status}`, venue.archived ? "Archived" : labels[state.status]));
   const official = el("div", "venue-links");
   if (venue.url) official.append(link(venue.kind === "journal" ? "Journal website ↗" : "Official website ↗", venue.url));
@@ -231,6 +249,7 @@ function renderVenue(venue, state, now) {
       date.append(el("p", "deadline-state", state.status === "upcoming" ? "Date announced" : label));
     }
     date.append(el("p", "deadline-date", displayDeadline(deadline)));
+    addCalendarActions(date, venue, deadline, now);
     if (deadline.kind === "paper") {
       const abstract = venue.deadlines.find((item) => item.kind === "abstract" && item.cycle === deadline.cycle && item.date <= deadline.date);
       if (abstract) {
@@ -291,6 +310,7 @@ function renderVenue(venue, state, now) {
       row.append(el("p", "", displayDeadline(item)));
       if (item.tentative) row.append(el("span", "pill tentative", "Tentative"), " ");
       if (item.source) row.append(link(item.origin === "sec-deadlines" ? "Security Deadlines source ↗" : "Official source ↗", item.source));
+      if (item !== deadline) addCalendarActions(row, venue, item, now);
       list.append(row);
     }
     dates.content.append(list);
@@ -304,6 +324,7 @@ function renderList() {
   const now = Date.now();
   const terms = elements.search.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
   const region = elements.location.value;
+  const rank = elements.rank.value;
   const openDetails = new Set([...elements.venueList.querySelectorAll("details[open]")].map((item) =>
     `${item.closest("article").dataset.venue}/${item.className}`));
   const states = catalog.venues.map((venue) => ({ venue, ...classify(venue, now) }));
@@ -319,6 +340,7 @@ function renderList() {
       (!elements.area.value || [venue.area, ...(venue.relatedAreas || [])].includes(elements.area.value)) &&
       (!elements.kind.value || elements.kind.value === (venue.kind || "conference")) &&
       matchesLocation(venue.location, region) &&
+      (!rank || venue.coreRank?.grade === rank) &&
       (!elements.person.value || latest.has(elements.person.value)) &&
       terms.every((term) => searchable.includes(term));
   });
@@ -373,7 +395,7 @@ function initialize(config) {
       link("Google Scholar ↗", person.scholar));
     elements.researchers.append(card);
   }
-  for (const selector of [elements.area, elements.kind, elements.location, elements.person]) {
+  for (const selector of [elements.area, elements.kind, elements.location, elements.rank, elements.person]) {
     selector.addEventListener("change", resetList);
   }
   elements.zone.addEventListener("change", renderList);
@@ -399,10 +421,13 @@ function initialize(config) {
   setInterval(() => {
     const now = Date.now();
     const deadlineState = catalog.venues.map((venue) => classify(venue, now).status).join("|");
-    if (deadlineState !== lastDeadlineState || [...document.querySelectorAll("[data-at]")].some((timer) => Date.parse(timer.dataset.at) <= now)) {
+    const timers = [...document.querySelectorAll("[data-at]")];
+    const calendarActions = [...document.querySelectorAll("[data-calendar-until]")];
+    if (deadlineState !== lastDeadlineState || timers.some((timer) => Date.parse(timer.dataset.at) <= now)
+        || calendarActions.some((action) => Number(action.dataset.calendarUntil) <= now)) {
       renderList();
     } else {
-      for (const timer of document.querySelectorAll("[data-at]")) timer.textContent = countdown(timer.dataset.at, now);
+      for (const timer of timers) timer.textContent = countdown(timer.dataset.at, now);
     }
   }, 15000);
 }

@@ -10,6 +10,7 @@ from sources import MONTH, clean, fetch, web_url
 FEED = "https://raw.githubusercontent.com/sec-deadlines/sec-deadlines.github.io/master/_data/conferences.yml"
 REFERENCE = "https://sec-deadlines.github.io/"
 ORIGIN = "sec-deadlines"
+CORE_RANKS = {"ASTAR": "A*", "CORE-A": "A", "CORE-B": "B", "CORE-C": "C"}
 STARTER_VENUES = {
     "s-p-oakland": "ieee-sp", "ccs": "acm-ccs", "usenix-security": "usenix-security",
     "ndss": "ndss", "securecomm": "securecomm", "pets": "pets", "sais": "sais",
@@ -87,6 +88,9 @@ def reference_record(row):
     }
     if row.get("place") and str(row["place"]).strip().lower() not in {"tbd", "tba", "-"}:
         result["location"] = clean(row["place"])
+    rank = next((grade for tag, grade in CORE_RANKS.items() if tag in tags), None)
+    if kind == "conference" and rank:
+        result["coreRank"] = {"grade": rank, "source": REFERENCE}
     if series:
         result["series"] = [series[1]]
     result.update(conference_dates(row.get("date"), row["year"]))
@@ -127,6 +131,11 @@ def merge_reference(catalog, rows):
             catalog["venues"].append(item)
             continue
         old["referenceKey"] = key
+        if item["kind"] == old.get("kind", "conference") == "conference":
+            if "coreRank" in item:
+                old["coreRank"] = item["coreRank"]
+            elif old.get("coreRank", {}).get("source") == REFERENCE:
+                old.pop("coreRank")
         if item.get("series"):
             old["series"] = list(dict.fromkeys([*old.get("series", []), *item["series"]]))
         if item["edition"] < (old.get("edition") or 0):
