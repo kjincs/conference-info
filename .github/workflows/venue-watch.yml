@@ -1,0 +1,76 @@
+name: Update Venue Watch
+
+on:
+  push:
+    branches: [main]
+  issues:
+    types: [opened, edited, reopened]
+  schedule:
+    - cron: "23 12 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: venue-watch
+  cancel-in-progress: false
+
+jobs:
+  update:
+    if: github.event_name != 'issues' || startsWith(github.event.issue.title, 'Add conference:')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      issues: write
+      pages: read
+    outputs:
+      deploy: ${{ steps.pages.outputs.deploy }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Refresh catalog
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/refresh.py refresh
+      - name: Save catalog
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add site/data/catalog.json
+          if ! git diff --cached --quiet; then
+            git commit -m 'Refresh conference catalog'
+            git push origin HEAD:main
+          fi
+      - name: Acknowledge saved submissions
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/refresh.py acknowledge
+      - name: Check Pages configuration
+        id: pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          if [[ "$(gh api "repos/$REPO/pages" --jq .build_type 2>/dev/null)" == "workflow" ]]; then
+            echo "deploy=true" >> "$GITHUB_OUTPUT"
+          else
+            echo '::notice::Enable GitHub Actions under Settings > Pages to publish the tracker.'
+          fi
+      - uses: actions/upload-pages-artifact@v3
+        if: steps.pages.outputs.deploy == 'true'
+        with:
+          path: site
+  publish:
+    needs: update
+    if: needs.update.outputs.deploy == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

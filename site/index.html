@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A shared conference deadline and publication tracker for research collaborators.">
+  <title>Venue Watch · Conference tracker</title>
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" type="module"></script>
+</head>
+<body>
+  <a class="skip" href="#conferences">Skip to conferences</a>
+  <header class="masthead">
+    <div class="container topbar">
+      <a class="brand" href="./"><span class="brand-mark" aria-hidden="true">◈</span> Venue Watch</a>
+      <nav aria-label="Main navigation">
+        <a href="#conferences">Conferences</a>
+        <a href="#researchers">Research group</a>
+      </nav>
+      <button class="button button-accent add-venue" type="button"><span aria-hidden="true">＋</span> Add conference</button>
+    </div>
+    <div class="container hero">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="signal"></span> Shared conference tracker</p>
+        <h1>Conference <em>deadlines</em></h1>
+        <p class="hero-summary">Track calls for papers in security and privacy, and see where your collaborators have published.</p>
+      </div>
+      <div class="radar" aria-hidden="true"><span></span><span></span><span></span><span></span><i></i><i></i><i></i></div>
+    </div>
+    <div class="container overview" aria-label="Catalog overview">
+      <div><strong id="upcoming-count">–</strong><span>Upcoming conferences</span></div>
+      <div><strong id="tracked-count">–</strong><span>Tracked venues</span></div>
+      <div><strong id="paper-count">–</strong><span>Group publications</span></div>
+    </div>
+  </header>
+  <main class="container" id="main">
+    <section id="conferences" aria-labelledby="conferences-title">
+      <div class="section-header">
+        <div><h2 id="conferences-title">Conferences</h2><p id="updated">Loading the shared catalog…</p></div>
+        <label class="zone-label">Times shown in
+          <select id="timezone">
+            <option value="local">My time zone</option>
+            <option value="official">Official time</option>
+            <option value="UTC">UTC</option>
+          </select>
+        </label>
+      </div>
+      <div class="filters">
+        <div class="search-box"><span aria-hidden="true" class="search-icon"></span><input id="search" type="search" aria-label="Search conferences or papers" placeholder="Search venues or papers"></div>
+        <select id="area" aria-label="Research area"><option value="">All research areas</option></select>
+        <select id="person" aria-label="Researcher"><option value="">All researchers</option></select>
+      </div>
+      <div class="list-toolbar">
+        <div id="statuses" class="statuses" role="group" aria-label="Submission status">
+          <button type="button" data-status="all" aria-pressed="true">All venues</button>
+          <button type="button" data-status="upcoming" aria-pressed="false">Upcoming</button>
+          <button type="button" data-status="unannounced" aria-pressed="false">Awaiting dates</button>
+          <button type="button" data-status="closed" aria-pressed="false">Closed</button>
+        </div>
+        <p id="results" aria-live="polite"></p>
+      </div>
+      <div id="venue-list" class="venue-list"><p class="empty">Loading conferences…</p></div>
+    </section>
+    <section id="researchers" class="researchers" aria-labelledby="researchers-title">
+      <div class="section-header"><div><h2 id="researchers-title">Research group</h2><p>Publication counts cover the venues tracked here.</p></div></div>
+      <div id="researcher-list" class="researcher-list"></div>
+    </section>
+  </main>
+  <footer class="container footer"><a class="brand footer-brand" href="./"><span class="brand-mark" aria-hidden="true">◈</span> Venue Watch</a><a id="repository-link" hidden>GitHub repository ↗</a></footer>
+  <dialog id="submission">
+    <form id="submission-form">
+      <div class="dialog-heading"><h2>Add a conference</h2><button class="close" type="button" aria-label="Close">×</button></div>
+      <p>Add the official conference website or call for papers. Venue Watch checks it for submission dates and searches for group publications.</p>
+      <label>Conference name <input name="name" required maxlength="120" placeholder="e.g. IEEE Symposium on Security and Privacy"></label>
+      <label>Official website <input name="url" type="url" required maxlength="500" placeholder="https://"></label>
+      <div class="form-row">
+        <label><span>Abbreviation <span class="optional">(optional)</span></span><input name="short" maxlength="40" placeholder="e.g. IEEE S&P"></label>
+        <label>Research area <select name="area" required></select></label>
+      </div>
+      <p class="form-help" id="submission-help"></p>
+      <p class="form-error" id="form-error" role="alert" hidden></p>
+      <div class="dialog-actions"><button class="button button-outline cancel" type="button">Cancel</button><button class="button button-primary" type="submit">Continue to GitHub ↗</button></div>
+    </form>
+  </dialog>
+  <noscript><p class="container">Enable JavaScript to browse the conference catalog.</p></noscript>
+</body>
+</html>

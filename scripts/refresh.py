@@ -1,0 +1,291 @@
+"""Maintain the shared conference catalog and acknowledge GitHub submissions."""
+
+import argparse
+import concurrent.futures
+import http.client
+import json
+import os
+import re
+import unicodedata
+import urllib.error
+import urllib.request
+from datetime import datetime, timezone
+from html.entities import html5
+from pathlib import Path
+from urllib.parse import quote
+from xml.etree import ElementTree
+
+from sources import Page, clean, discover, fetch, web_url
+
+ROOT = Path(__file__).resolve().parents[1]
+CATALOG = ROOT / "site/data/catalog.json"
+PROFILES = ROOT / "scripts/profiles.json"
+ACKNOWLEDGMENTS = ROOT / ".conference-submissions.json"
+PREFIX = "Add conference: "
+MARKER = "Venue Watch submission v1"
+FETCH_ERRORS = (ValueError, OSError, http.client.HTTPException, ElementTree.ParseError, LookupError)
+
+
+def normalized(text):
+    text = unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode().lower()
+    text = text.replace("&", " and ")
+    return re.sub(r"[^a-z0-9]+", " ", text).strip()
+
+
+def venue_name(text):
+    return re.sub(r"\b20\d{2}\b", "", normalized(text)).strip()
+
+
+def parse_submission(issue, areas):
+    body = issue.get("body") or ""
+    match = re.fullmatch(r"Venue Watch submission v1\s+```json\s*(.*?)\s*```\s*", body, re.S)
+    if not match or len(body) > 3000:
+        raise ValueError("Open the Add conference form and submit the generated GitHub issue.")
+    try:
+        data = json.loads(match[1])
+    except json.JSONDecodeError:
+        raise ValueError("The conference submission could not be read.") from None
+    if not isinstance(data, dict):
+        raise ValueError("The conference submission could not be read.")
+    name, short, area = (data.get(key, "") for key in ("name", "short", "area"))
+    if not isinstance(name, str) or not 1 <= len(clean(name)) <= 120 or not normalized(name):
+        raise ValueError("Enter a conference name of 1–120 characters.")
+    if not isinstance(short, str) or len(clean(short)) > 40:
+        raise ValueError("Use an abbreviation of at most 40 characters.")
+    if not isinstance(area, str) or area not in areas:
+        raise ValueError("Select a configured research area.")
+    url = web_url(data.get("url"))
+    name, short = clean(name), clean(short)
+    return {"id": f"issue-{issue['number']}", "name": name, "short": short,
+            "area": area, "url": url, "deadlines": [], "publications": [], "discovery": "pending"}
+
+
+def github(path, method="GET", payload=None):
+    repo = os.environ["GITHUB_REPOSITORY"]
+    request = urllib.request.Request(
+        "https://api.github.com/repos/" + repo + path,
+        data=json.dumps(payload).encode() if payload is not None else None,
+        headers={"Accept": "application/vnd.github+json", "Authorization": "Bearer " + os.environ["GH_TOKEN"],
+                 "Content-Type": "application/json", "X-GitHub-Api-Version": "2022-11-28"},
+        method=method,
+    )
+    with urllib.request.urlopen(request, timeout=15) as response:
+        return json.load(response)
+
+
+def submissions(catalog):
+    areas = {area["id"] for area in catalog["areas"]}
+    acknowledgments = {}
+    permissions = {}
+    page = 1
+    while True:
+        issues = github(f"/issues?state=open&per_page=100&page={page}")
+        for issue in issues:
+            if ("pull_request" in issue or not issue["title"].startswith(PREFIX)
+                    or not (issue.get("body") or "").startswith(MARKER)):
+                continue
+            login = issue["user"]["login"]
+            if login not in permissions:
+                try:
+                    permissions[login] = github(f"/collaborators/{quote(login, safe='')}/permission")["permission"]
+                except urllib.error.HTTPError as exc:
+                    if exc.code != 404:
+                        raise
+                    permissions[login] = "none"
+            if permissions[login] not in {"admin", "maintain", "write"}:
+                continue
+            number = str(issue["number"])
+            try:
+                venue = parse_submission(issue, areas)
+            except ValueError as exc:
+                acknowledgments[number] = str(exc)
+                continue
+            old = next((item for item in catalog["venues"] if item["id"] == venue["id"]), None)
+            if old:
+                acknowledgments[number] = "This venue is already saved in Venue Watch."
+                continue
+            duplicate = next((item for item in catalog["venues"]
+                              if venue_name(item["name"]) == venue_name(venue["name"])
+                              or (venue["short"] and venue_name(item.get("short", "")) == venue_name(venue["short"]))
+                              or item["url"].rstrip("/") == venue["url"].rstrip("/")), None)
+            if duplicate:
+                acknowledgments[number] = "A matching venue is already tracked. Open a repository issue to request an update."
+                continue
+            catalog["venues"].append(venue)
+            acknowledgments[number] = "Saved in Venue Watch. You can follow the catalog from the repository’s Pages site."
+        if len(issues) < 100:
+            return acknowledgments
+        page += 1
+
+
+def acknowledge():
+    for number, message in json.loads(ACKNOWLEDGMENTS.read_text()).items():
+        # An earlier attempt might have posted the comment before closing the issue.
+        marker = "<!-- venue-watch-processed -->"
+        comments = github(f"/issues/{number}/comments?per_page=100")
+        if not any(marker in comment["body"] and comment["user"]["login"] == "github-actions[bot]"
+                   for comment in comments):
+            github(f"/issues/{number}/comments", "POST", {"body": f"{message}\n\n{marker}"})
+        github(f"/issues/{number}", "PATCH", {"state": "closed"})
+
+
+def dblp_works(url, author):
+    _, xml = fetch(url, ("application/xml", "text/xml"))
+    if not xml.lstrip().startswith("<?xml") or "<!ENTITY" in xml:
+        raise ValueError("Unrecognized DBLP bibliography")
+    def entity(match):
+        name = match[1]
+        value = html5.get(name + ";")
+        if name in {"amp", "lt", "gt", "apos", "quot"} or not value:
+            return match[0]
+        return "".join(f"&#{ord(character)};" for character in value)
+
+    root = ElementTree.fromstring(re.sub(r"&([A-Za-z][A-Za-z0-9]*);", entity, xml))
+    if root.tag != "dblpperson" or not any(normalized(name) == normalized(root.get("name", "")) for name in author):
+        raise ValueError("DBLP author identity did not match")
+    for entry in root.findall("r/*"):
+        key = entry.get("key", "")
+        if entry.tag not in {"inproceedings", "article"} or not key.startswith(("conf/", "journals/")):
+            continue
+        title = entry.find("title")
+        year = entry.findtext("year", "")
+        if title is None or not re.fullmatch(r"20\d{2}|19\d{2}", year):
+            continue
+        yield {"title": clean("".join(title.itertext())), "year": int(year),
+               "url": "https://dblp.org/rec/" + key, "series": "/".join(key.split("/")[:2]),
+               "venue": entry.findtext("booktitle") or entry.findtext("journal") or "",
+               "track": "Publication"}
+
+
+def lab_works(url, names, source_type):
+    _, html = fetch(url, ("text/html", "application/xhtml+xml"))
+    page = Page(html)
+    for row in page.rows:
+        if source_type == "haic":
+            match = re.match(r'^(.+?),\s*[“"](.+?)[”"]\s*,?\s*(.+)$', row)
+        else:
+            match = re.match(r"^(.+?)\. (.+?)\. (.+)$", row)
+        if not match:
+            continue
+        authors, title, venue_details = match.groups()
+        names_text = f" {normalized(authors)} "
+        if not any(f" {normalized(name)} " in names_text for name in names):
+            continue
+        year = re.search(r"\b(20\d{2}|19\d{2})\b", venue_details)
+        if not year or not re.search(r"\b(?:conference|symposium|workshop|proceedings|PETS)\b", venue_details, re.I):
+            continue
+        series = [clean(venue_details[:year.start()].rstrip(" ,("))]
+        series.extend(re.findall(r"\(([^()]{2,36})\)", venue_details))
+        yield {"title": clean(title), "year": int(year[0]), "url": url, "series": "",
+               "venue": series, "track": "Lab bibliography"}
+
+
+def get_author_data(researcher, profiles):
+    works = []
+    for profile in profiles.get(researcher["id"], []):
+        try:
+            names = [researcher["name"], *researcher["aliases"]]
+            if profile["type"] == "dblp":
+                works.extend(dblp_works(profile["url"], names))
+            else:
+                works.extend(lab_works(profile["url"], names, profile["type"]))
+        except FETCH_ERRORS as exc:
+            print(f"Bibliography unavailable for {researcher['id']}: {type(exc).__name__}")
+    return works
+
+
+def work_matches(work, venue):
+    series = venue.get("series", [])
+    if work["series"]:
+        if series:
+            return work["series"] in series
+        if not work["series"].startswith("conf/"):
+            return False
+    titles = [work["venue"]] if isinstance(work["venue"], str) else work["venue"]
+    names = {venue_name(name) for name in [venue["name"], venue.get("short", ""), *venue.get("aliases", [])]} - {""}
+    return any(venue_name(title) in names for title in titles)
+
+
+def paper_key(paper):
+    return normalized(paper["title"]), paper["year"]
+
+
+def update_papers(venue, author_works):
+    known = {paper_key(paper): paper for paper in venue["publications"]}
+    for author, works in author_works.items():
+        for work in works:
+            if not work_matches(work, venue) or not work["title"]:
+                continue
+            key = paper_key(work)
+            if key in known:
+                if author not in known[key]["people"]:
+                    known[key]["people"].append(author)
+                continue
+            known[key] = {"title": work["title"], "year": work["year"], "url": work["url"],
+                          "track": work["track"], "people": [author]}
+    venue["publications"] = sorted(known.values(), key=lambda paper: (-paper["year"], paper["title"]))
+
+
+def refresh(catalog):
+    profiles = json.loads(PROFILES.read_text())
+    with concurrent.futures.ThreadPoolExecutor(max_workers=5) as pool:
+        dates = [pool.submit(discover, venue) for venue in catalog["venues"]]
+        works = {person["id"]: pool.submit(get_author_data, person, profiles) for person in catalog["researchers"]}
+        for future in dates:
+            future.result()
+        author_works = {author: future.result() for author, future in works.items()}
+    for venue in catalog["venues"]:
+        update_papers(venue, author_works)
+
+
+def write_json(path, data):
+    temp = path.with_suffix(".tmp")
+    temp.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    temp.replace(path)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("mode", choices=("refresh", "acknowledge", "check"))
+    args = parser.parse_args()
+    if args.mode == "acknowledge":
+        acknowledge()
+        return
+    catalog = json.loads(CATALOG.read_text(encoding="utf-8"))
+    if args.mode == "check":
+        validate(catalog)
+        return
+    previous = json.dumps(catalog, sort_keys=True)
+    repository = os.environ.get("GITHUB_REPOSITORY")
+    if repository:
+        catalog["repository"] = repository
+        write_json(ACKNOWLEDGMENTS, submissions(catalog))
+    refresh(catalog)
+    validate(catalog)
+    if json.dumps(catalog, sort_keys=True) != previous:
+        catalog["updatedAt"] = datetime.now(timezone.utc).date().isoformat()
+        write_json(CATALOG, catalog)
+
+
+def validate(catalog):
+    areas = {area["id"] for area in catalog["areas"]}
+    researchers = {person["id"] for person in catalog["researchers"]}
+    ids = set()
+    for venue in catalog["venues"]:
+        assert venue["id"] not in ids and venue["area"] in areas, venue["id"]
+        ids.add(venue["id"])
+        web_url(venue["url"])
+        if venue.get("cfp"):
+            web_url(venue["cfp"])
+        for deadline in venue["deadlines"]:
+            datetime.fromisoformat(deadline["date"])
+            if deadline.get("at"):
+                assert datetime.fromisoformat(deadline["at"]).utcoffset() is not None, deadline
+            web_url(deadline["source"])
+        for paper in venue["publications"]:
+            assert paper["people"] and set(paper["people"]) <= researchers, paper["title"]
+            web_url(paper["url"])
+
+
+if __name__ == "__main__":
+    main()

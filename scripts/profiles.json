@@ -1,0 +1,16 @@
+{
+  "qinghua": [
+    {"type": "haic", "url": "https://haic.uark.edu/publications/"}
+  ],
+  "chris": [
+    {"type": "haic", "url": "https://haic.uark.edu/publications/"},
+    {"type": "jinlab", "url": "https://kjincs.github.io/research/publication.html"}
+  ],
+  "hasan": [
+    {"type": "dblp", "url": "https://dblp.org/pid/241/1538.xml"}
+  ],
+  "kevin": [
+    {"type": "dblp", "url": "https://dblp.org/pid/66/360-3.xml"},
+    {"type": "jinlab", "url": "https://kjincs.github.io/research/publication.html"}
+  ]
+}

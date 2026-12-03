@@ -1,0 +1,454 @@
+{
+  "updatedAt": "2026-12-03",
+  "repository": "kjincs/conference-info",
+  "areas": [
+    {
+      "id": "security-privacy",
+      "label": "Security & privacy"
+    }
+  ],
+  "researchers": [
+    {
+      "id": "qinghua",
+      "name": "Qinghua Li",
+      "aliases": [],
+      "scholar": "https://scholar.google.com/citations?hl=en&user=bRTsPsEAAAAJ"
+    },
+    {
+      "id": "chris",
+      "name": "Chris Farnell",
+      "aliases": [
+        "Christopher Farnell"
+      ],
+      "scholar": "https://scholar.google.com/citations?hl=en&user=kQrnsd4AAAAJ"
+    },
+    {
+      "id": "hasan",
+      "name": "Hasan Shahriar",
+      "aliases": [
+        "Md Hasan Shahriar"
+      ],
+      "scholar": "https://scholar.google.com/citations?hl=en&user=TcCzjTQAAAAJ"
+    },
+    {
+      "id": "kevin",
+      "name": "Kevin Jin",
+      "aliases": [
+        "Dong Jin",
+        "Dong Jin 0003"
+      ],
+      "scholar": "https://scholar.google.com/citations?hl=en&user=-ln1Vp0AAAAJ"
+    }
+  ],
+  "venues": [
+    {
+      "id": "vehiclesec",
+      "name": "Symposium on Vehicle Security and Privacy",
+      "short": "VehicleSec",
+      "area": "security-privacy",
+      "edition": 2027,
+      "url": "https://www.usenix.org/conference/vehiclesec27",
+      "deadlines": [
+        {
+          "kind": "paper",
+          "cycle": "Cycle 1",
+          "date": "2026-12-15",
+          "source": "https://www.usenix.org/conference/vehiclesec27/call-for-papers",
+          "verified": true,
+          "time": "23:59",
+          "zone": "AoE",
+          "at": "2026-12-15T23:59:00-12:00"
+        },
+        {
+          "kind": "paper",
+          "cycle": "Cycle 2",
+          "date": "2027-03-11",
+          "source": "https://www.usenix.org/conference/vehiclesec27/call-for-papers",
+          "verified": true,
+          "time": "23:59",
+          "zone": "AoE",
+          "at": "2027-03-11T23:59:00-12:00"
+        }
+      ],
+      "publications": [
+        {
+          "title": "CANtropy: Time Series Feature Extraction-Based Intrusion Detection Systems for Controller Area Networks",
+          "year": 2023,
+          "url": "https://dblp.org/rec/conf/vehiclesec/ShahriarL023",
+          "track": "Poster proceedings",
+          "people": [
+            "hasan"
+          ]
+        }
+      ],
+      "cfp": "https://www.usenix.org/conference/vehiclesec27/call-for-papers",
+      "location": "Denver, Colorado, USA",
+      "start": "2027-08-09",
+      "end": "2027-08-10",
+      "series": [
+        "conf/vehiclesec"
+      ]
+    },
+    {
+      "id": "usenix-security",
+      "name": "USENIX Security Symposium",
+      "short": "USENIX Security",
+      "area": "security-privacy",
+      "edition": 2027,
+      "url": "https://www.usenix.org/conference/usenixsecurity27",
+      "deadlines": [
+        {
+          "kind": "registration",
+          "cycle": "Cycle 1",
+          "date": "2026-08-18",
+          "source": "https://www.usenix.org/conference/usenixsecurity27/call-for-papers",
+          "verified": true,
+          "time": "23:59",
+          "zone": "AoE",
+          "at": "2026-08-18T23:59:00-12:00"
+        },
+        {
+          "kind": "paper",
+          "cycle": "Cycle 1",
+          "date": "2026-08-25",
+          "source": "https://www.usenix.org/conference/usenixsecurity27/call-for-papers",
+          "verified": true,
+          "time": "23:59",
+          "zone": "AoE",
+          "at": "2026-08-25T23:59:00-12:00"
+        },
+        {
+          "kind": "registration",
+          "cycle": "Cycle 2",
+          "date": "2027-01-19",
+          "source": "https://www.usenix.org/conference/usenixsecurity27/call-for-papers",
+          "verified": true,
+          "time": "23:59",
+          "zone": "AoE",
+          "at": "2027-01-19T23:59:00-12:00"
+        },
+        {
+          "kind": "paper",
+          "cycle": "Cycle 2",
+          "date": "2027-01-26",
+          "source": "https://www.usenix.org/conference/usenixsecurity27/call-for-papers",
+          "verified": true,
+          "time": "23:59",
+          "zone": "AoE",
+          "at": "2027-01-26T23:59:00-12:00"
+        }
+      ],
+      "publications": [],
+      "cfp": "https://www.usenix.org/conference/usenixsecurity27/call-for-papers",
+      "location": "Denver, Colorado, USA",
+      "start": "2027-08-11",
+      "end": "2027-08-13",
+      "series": [
+        "conf/uss"
+      ]
+    },
+    {
+      "id": "securecomm",
+      "name": "EAI International Conference on Security and Privacy in Communication Networks",
+      "short": "EAI SecureComm",
+      "area": "security-privacy",
+      "edition": 2027,
+      "url": "https://securecomm.eai-conferences.org/2027/",
+      "deadlines": [
+        {
+          "kind": "paper",
+          "cycle": "Cycle 1",
+          "date": "2027-02-01",
+          "source": "https://securecomm.eai-conferences.org/2027/call-for-papers/",
+          "verified": true
+        },
+        {
+          "kind": "paper",
+          "cycle": "Cycle 2",
+          "date": "2027-04-15",
+          "source": "https://securecomm.eai-conferences.org/2027/call-for-papers/",
+          "verified": true
+        }
+      ],
+      "publications": [
+        {
+          "title": "POP-HIT: Partially Order-Preserving Hash-Induced Transformation for Privacy Protection in Face Recognition Access Control",
+          "year": 2023,
+          "url": "https://haic.uark.edu/publications/",
+          "track": "Proceedings",
+          "people": [
+            "qinghua"
+          ]
+        },
+        {
+          "title": "A Distributed Ledger for Non-Attributable Cyber Threat Intelligence Exchange",
+          "year": 2021,
+          "url": "https://haic.uark.edu/publications/",
+          "track": "Proceedings",
+          "people": [
+            "qinghua"
+          ]
+        }
+      ],
+      "cfp": "https://securecomm.eai-conferences.org/2027/call-for-papers/",
+      "location": "Hefei, China",
+      "start": "2027-10-15",
+      "end": "2027-10-18",
+      "series": [
+        "conf/securecomm"
+      ],
+      "aliases": [
+        "SecureComm"
+      ]
+    },
+    {
+      "id": "sais",
+      "name": "USENIX Conference on Secure Agentic-AI Systems",
+      "short": "USENIX SAIS",
+      "area": "security-privacy",
+      "edition": 2027,
+      "url": "https://www.usenix.org/conference/sais27",
+      "deadlines": [
+        {
+          "kind": "paper",
+          "cycle": "",
+          "date": "2027-02-04",
+          "source": "https://www.usenix.org/conference/sais27/call-for-papers",
+          "verified": true,
+          "time": "23:59",
+          "zone": "AoE",
+          "at": "2027-02-04T23:59:00-12:00"
+        }
+      ],
+      "publications": [],
+      "cfp": "https://www.usenix.org/conference/sais27/call-for-papers",
+      "location": "Santa Clara, California, USA",
+      "start": "2027-06-07",
+      "end": "2027-06-08",
+      "series": [
+        "conf/sais"
+      ]
+    },
+    {
+      "id": "pets",
+      "name": "Privacy Enhancing Technologies Symposium",
+      "short": "PETS / PoPETs",
+      "area": "security-privacy",
+      "edition": 2027,
+      "url": "https://petsymposium.org/",
+      "deadlines": [
+        {
+          "kind": "paper",
+          "cycle": "Issue 1",
+          "date": "2026-05-31",
+          "source": "https://petsymposium.org/",
+          "verified": true,
+          "time": "23:59:59",
+          "zone": "AoE",
+          "at": "2026-05-31T23:59:59-12:00"
+        },
+        {
+          "kind": "paper",
+          "cycle": "Issue 2",
+          "date": "2026-08-31",
+          "source": "https://petsymposium.org/",
+          "verified": true,
+          "time": "23:59:59",
+          "zone": "AoE",
+          "at": "2026-08-31T23:59:59-12:00"
+        },
+        {
+          "kind": "paper",
+          "cycle": "Issue 3",
+          "date": "2026-11-30",
+          "source": "https://petsymposium.org/",
+          "verified": true,
+          "time": "23:59:59",
+          "zone": "AoE",
+          "at": "2026-11-30T23:59:59-12:00"
+        },
+        {
+          "kind": "paper",
+          "cycle": "Issue 4",
+          "date": "2027-02-28",
+          "source": "https://petsymposium.org/",
+          "verified": true,
+          "time": "23:59:59",
+          "zone": "AoE",
+          "at": "2027-02-28T23:59:59-12:00"
+        }
+      ],
+      "publications": [
+        {
+          "title": "Efficient Privacy-Preserving Stream Aggregation in Mobile Sensing with Low Aggregation Error",
+          "year": 2013,
+          "url": "https://dblp.org/rec/conf/pet/LiC13",
+          "track": "Proceedings",
+          "people": [
+            "qinghua"
+          ]
+        }
+      ],
+      "location": "Delft, Netherlands",
+      "start": "2027-07-19",
+      "end": "2027-07-24",
+      "series": [
+        "conf/pet",
+        "journals/popets"
+      ],
+      "aliases": [
+        "Privacy Enhancing Technologies",
+        "PETS",
+        "PoPETs"
+      ]
+    },
+    {
+      "id": "acm-ccs",
+      "name": "ACM Conference on Computer and Communications Security",
+      "short": "ACM CCS",
+      "area": "security-privacy",
+      "edition": 2027,
+      "url": "https://www.sigsac.org/ccs/CCS2027/",
+      "deadlines": [],
+      "publications": [],
+      "location": "Atlanta, Georgia, USA",
+      "start": "2027-10-11",
+      "end": "2027-10-15",
+      "series": [
+        "conf/ccs"
+      ]
+    },
+    {
+      "id": "ieee-sp",
+      "name": "IEEE Symposium on Security and Privacy",
+      "short": "IEEE S&P",
+      "area": "security-privacy",
+      "edition": 2027,
+      "url": "https://sp2027.ieee-security.org/",
+      "deadlines": [
+        {
+          "kind": "registration",
+          "cycle": "Cycle 1",
+          "date": "2026-06-04",
+          "source": "https://sp2027.ieee-security.org/cfpapers.html",
+          "verified": true,
+          "time": "23:59:59",
+          "zone": "AoE",
+          "at": "2026-06-04T23:59:59-12:00"
+        },
+        {
+          "kind": "paper",
+          "cycle": "Cycle 1",
+          "date": "2026-06-11",
+          "source": "https://sp2027.ieee-security.org/cfpapers.html",
+          "verified": true,
+          "time": "23:59:59",
+          "zone": "AoE",
+          "at": "2026-06-11T23:59:59-12:00"
+        },
+        {
+          "kind": "registration",
+          "cycle": "Cycle 2",
+          "date": "2026-11-10",
+          "source": "https://sp2027.ieee-security.org/cfpapers.html",
+          "verified": true,
+          "time": "23:59:59",
+          "zone": "AoE",
+          "at": "2026-11-10T23:59:59-12:00"
+        },
+        {
+          "kind": "paper",
+          "cycle": "Cycle 2",
+          "date": "2026-11-17",
+          "source": "https://sp2027.ieee-security.org/cfpapers.html",
+          "verified": true,
+          "time": "23:59:59",
+          "zone": "AoE",
+          "at": "2026-11-17T23:59:59-12:00"
+        }
+      ],
+      "publications": [],
+      "cfp": "https://sp2027.ieee-security.org/cfpapers.html",
+      "location": "Montréal, Canada",
+      "start": "2027-05-17",
+      "end": "2027-05-20",
+      "series": [
+        "conf/sp"
+      ]
+    },
+    {
+      "id": "ndss",
+      "name": "Network and Distributed System Security Symposium",
+      "short": "NDSS",
+      "area": "security-privacy",
+      "edition": 2027,
+      "url": "https://www.ndss-symposium.org/ndss2027/",
+      "deadlines": [
+        {
+          "kind": "paper",
+          "cycle": "Summer Cycle",
+          "date": "2026-05-06",
+          "source": "https://www.ndss-symposium.org/ndss2027/submissions/call-for-papers/",
+          "verified": true,
+          "time": "23:59",
+          "zone": "AoE",
+          "at": "2026-05-06T23:59:00-12:00"
+        },
+        {
+          "kind": "paper",
+          "cycle": "Fall Cycle",
+          "date": "2026-08-19",
+          "source": "https://www.ndss-symposium.org/ndss2027/submissions/call-for-papers/",
+          "verified": true,
+          "time": "23:59",
+          "zone": "AoE",
+          "at": "2026-08-19T23:59:00-12:00"
+        }
+      ],
+      "publications": [],
+      "cfp": "https://www.ndss-symposium.org/ndss2027/submissions/call-for-papers/",
+      "location": "Seoul, South Korea",
+      "start": "2027-03-22",
+      "end": "2027-03-26",
+      "series": [
+        "conf/ndss"
+      ]
+    },
+    {
+      "id": "ieee-dmc",
+      "name": "IEEE Design Methodologies Conference",
+      "short": "IEEE DMC",
+      "area": "security-privacy",
+      "edition": 2026,
+      "url": "https://attend.ieee.org/dmc-2026/",
+      "deadlines": [],
+      "publications": [
+        {
+          "title": "Developing P4-Based Applications on Academic Cloud Platforms for Smart Grid Security, Resilience, and Workforce Development",
+          "year": 2025,
+          "url": "https://doi.org/10.1109/dmc65958.2025.11475307",
+          "track": "Proceedings",
+          "people": [
+            "chris",
+            "kevin"
+          ]
+        },
+        {
+          "title": "Self-Healing PMU Networks Using Data Plane Programmable Switches",
+          "year": 2025,
+          "url": "https://kjincs.github.io/research/publication.html",
+          "track": "Proceedings",
+          "people": [
+            "kevin"
+          ]
+        }
+      ],
+      "location": "Aalborg, Denmark",
+      "start": "2026-11-18",
+      "end": "2026-11-20",
+      "aliases": [
+        "DMC"
+      ]
+    }
+  ]
+}
