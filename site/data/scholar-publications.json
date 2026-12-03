@@ -731,7 +731,8 @@
         "title": "Efficient and privacy-aware data aggregation in mobile sensing",
         "year": 2014,
         "venue": "IEEE Transactions on Dependable and Secure Computing 11 (2), 115-129",
-        "url": "https://scholar.google.com/scholar?q=%22Efficient+and+privacy-aware+data+aggregation+in+mobile+sensing%22"
+        "url": "https://doi.org/10.1109/TDSC.2013.31",
+        "venueId": "ieee-tdsc"
       },
       {
         "title": "Social-aware multicast in disruption-tolerant networks",
@@ -808,7 +809,8 @@
         "title": "To lie or to comply: Defending against flood attacks in disruption tolerant networks",
         "year": 2013,
         "venue": "IEEE Transactions on Dependable and Secure Computing 10 (3), 168-182",
-        "url": "https://scholar.google.com/scholar?q=%22To+lie+or+to+comply%3A+Defending+against+flood+attacks+in+disruption+tolerant+networks%22"
+        "url": "https://doi.org/10.1109/TDSC.2012.84",
+        "venueId": "ieee-tdsc"
       },
       {
         "title": "Automated security patch and vulnerability remediation tool for electric utilities",

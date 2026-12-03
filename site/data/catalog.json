@@ -408,7 +408,8 @@
       "aliases": [
         "Privacy Enhancing Technologies",
         "PETS",
-        "PoPETs"
+        "PoPETs",
+        "Proceedings on Privacy Enhancing Technologies"
       ],
       "discovery": "found",
       "cfp": "https://petsymposium.org/cfp27.php",
@@ -1445,7 +1446,10 @@
         "conf/eurocrypt"
       ],
       "start": "2027-04-11",
-      "end": "2027-04-15"
+      "end": "2027-04-15",
+      "aliases": [
+        "International Conference on Theory and Applications of Cryptographic Techniques"
+      ]
     },
     {
       "id": "sec-conf-sacrypt",
@@ -10108,6 +10112,117 @@
           "scholar": true
         }
       ]
+    },
+    {
+      "id": "computers-security",
+      "name": "Computers & Security",
+      "short": "COSE",
+      "kind": "journal",
+      "area": "security-privacy",
+      "url": "https://www.sciencedirect.com/journal/computers-and-security",
+      "cfp": "https://www.sciencedirect.com/journal/computers-and-security/publish/guide-for-authors",
+      "deadlines": [],
+      "series": [
+        "journals/compsec"
+      ],
+      "aliases": [
+        "Computers and Security",
+        "Comput. Secur."
+      ],
+      "publications": []
+    },
+    {
+      "id": "ieee-tdsc",
+      "name": "IEEE Transactions on Dependable and Secure Computing",
+      "short": "IEEE TDSC",
+      "kind": "journal",
+      "area": "security-privacy",
+      "url": "https://www.computer.org/csdl/journal/tq",
+      "cfp": "https://www.computer.org/digital-library/journals/tq/cfp-dependable-secure-computing",
+      "deadlines": [],
+      "series": [
+        "journals/tdsc"
+      ],
+      "aliases": [
+        "TDSC",
+        "IEEE Trans. Dependable Secur. Comput."
+      ],
+      "publications": [
+        {
+          "title": "Efficient and privacy-aware data aggregation in mobile sensing",
+          "year": 2014,
+          "url": "https://doi.org/10.1109/TDSC.2013.31",
+          "track": "Publication",
+          "people": [
+            "qinghua"
+          ],
+          "scholar": true
+        },
+        {
+          "title": "To lie or to comply: Defending against flood attacks in disruption tolerant networks",
+          "year": 2013,
+          "url": "https://doi.org/10.1109/TDSC.2012.84",
+          "track": "Publication",
+          "people": [
+            "qinghua"
+          ],
+          "scholar": true
+        }
+      ]
+    },
+    {
+      "id": "jisa",
+      "name": "Journal of Information Security and Applications",
+      "short": "JISA",
+      "kind": "journal",
+      "area": "security-privacy",
+      "url": "https://www.sciencedirect.com/journal/journal-of-information-security-and-applications",
+      "cfp": "https://www.sciencedirect.com/journal/journal-of-information-security-and-applications/publish/guide-for-authors",
+      "deadlines": [],
+      "series": [
+        "journals/istr"
+      ],
+      "aliases": [
+        "J. Inf. Secur. Appl."
+      ],
+      "publications": []
+    },
+    {
+      "id": "ieee-tbbis",
+      "name": "IEEE Transactions on Biometrics, Behavior, and Identity Science",
+      "short": "IEEE TBIOM",
+      "kind": "journal",
+      "area": "security-privacy",
+      "url": "https://ieee-cas.org/publication/ieee-transactions-biometrics-behavior-and-identity-science",
+      "cfp": "https://ieeexplore.ieee.org/abstract/document/10604655",
+      "deadlines": [],
+      "series": [
+        "journals/tbbis"
+      ],
+      "aliases": [
+        "TBIOM",
+        "TBBIS",
+        "IEEE Trans. Biom. Behav. Identity Sci."
+      ],
+      "publications": []
+    },
+    {
+      "id": "ijis",
+      "name": "International Journal of Information Security",
+      "short": "IJIS",
+      "kind": "journal",
+      "area": "security-privacy",
+      "url": "https://link.springer.com/journal/10207",
+      "cfp": "https://link.springer.com/journal/10207/submission-guidelines",
+      "deadlines": [],
+      "series": [
+        "journals/ijisec"
+      ],
+      "aliases": [
+        "Int. J. Inf. Secur.",
+        "Int. J. Inf. Sec."
+      ],
+      "publications": []
     }
   ],
   "checkedAt": "2026-12-03"
