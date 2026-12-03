@@ -12,6 +12,7 @@ let statusFilter = "all";
 let lastDeadlineState;
 const labels = { upcoming: "Upcoming", journal: "Journal submissions", unannounced: "Awaiting dates", closed: "Closed" };
 const kinds = { conference: "Conference", workshop: "Workshop", journal: "Journal" };
+const deadlineLabels = { paper: "Paper deadline", abstract: "Abstract deadline", registration: "Registration" };
 const statuses = Object.keys(labels);
 const dayMs = 86400000;
 const pageSize = 24;
@@ -74,6 +75,8 @@ function classify(venue, now) {
   const papers = venue.deadlines.filter((item) => item.kind === "paper");
   const next = papers.find((item) => cutoff(item, true) > now);
   if (next) return { status: "upcoming", deadline: next };
+  const abstract = venue.deadlines.find((item) => item.kind === "abstract" && cutoff(item, true) > now);
+  if (abstract) return { status: "upcoming", deadline: abstract };
   const mostRecent = papers.at(-1);
   if (mostRecent && cutoff(mostRecent, false) <= now) return { status: "closed", deadline: mostRecent };
   if (!mostRecent && venue.kind === "journal") return { status: "journal" };
@@ -142,7 +145,7 @@ function renderVenue(venue, state, now) {
   const date = el("div", "deadline-card");
   const deadline = state.deadline;
   if (deadline) {
-    date.append(el("p", "deadline-label", deadline.cycle ? `${deadline.cycle} · Paper deadline` : "Paper deadline"));
+    date.append(el("p", "deadline-label", [deadline.cycle, deadlineLabels[deadline.kind]].filter(Boolean).join(" · ")));
     if (deadline.tentative) {
       date.append(el("p", "deadline-state", "Tentative date"));
     } else if (state.status === "upcoming" && deadline.at) {
@@ -154,10 +157,17 @@ function renderVenue(venue, state, now) {
       date.append(el("p", "deadline-state", state.status === "upcoming" ? "Date announced" : label));
     }
     date.append(el("p", "deadline-date", displayDeadline(deadline)));
-    const registration = venue.deadlines.find((item) => item.kind === "registration" && item.cycle === deadline.cycle && item.date <= deadline.date);
-    if (registration && state.status === "upcoming") {
-      const text = cutoff(registration, false) <= now ? "Registration closed" : "Registration";
-      date.append(el("p", "registration", `${text} · ${displayDeadline(registration)}`));
+    if (deadline.kind === "paper") {
+      const abstract = venue.deadlines.find((item) => item.kind === "abstract" && item.cycle === deadline.cycle && item.date <= deadline.date);
+      if (abstract) {
+        const qualifier = abstract.tentative ? " (tentative)" : "";
+        date.append(el("p", "submission-meta", `Abstract deadline${qualifier} · ${displayDeadline(abstract)}`));
+      }
+      const registration = venue.deadlines.find((item) => item.kind === "registration" && item.cycle === deadline.cycle && item.date <= deadline.date);
+      if (registration && state.status === "upcoming") {
+        const text = cutoff(registration, false) <= now ? "Registration closed" : "Registration";
+        date.append(el("p", "submission-meta", `${text} · ${displayDeadline(registration)}`));
+      }
     }
   } else if (state.status === "journal") {
     date.append(el("p", "deadline-label", "Manuscript submissions"),
@@ -167,6 +177,13 @@ function renderVenue(venue, state, now) {
     date.append(el("p", "deadline-state", state.status === "closed" ? "Edition concluded" :
       venue.url ? "Date to be confirmed" : "See proceedings"));
     if (venue.url && state.status !== "closed") date.append(el("p", "deadline-date", venue.discovery === "unavailable" ? "Official site could not be read" : "Check the official website for updates"));
+  }
+  if (venue.pageLimit) {
+    const { pages, note, source } = venue.pageLimit;
+    const limit = el("p", "submission-meta", `Page limit · ${pages} ${pages === 1 ? "page" : "pages"}`);
+    if (note) limit.append(` (${note})`);
+    limit.append(" · ", link("Guidelines ↗", source));
+    date.append(limit);
   }
   main.append(intro, date);
 
@@ -190,12 +207,12 @@ function renderVenue(venue, state, now) {
   }
   extra.append(papers.element);
 
-  if (venue.deadlines.length > 1 || deadline?.source) {
+  if (venue.deadlines.length) {
     const dates = details("Submission dates and sources", "date-details");
     const list = el("ol");
     for (const item of venue.deadlines) {
       const row = el("li");
-      const kind = item.kind === "paper" ? "Paper deadline" : "Registration";
+      const kind = deadlineLabels[item.kind];
       row.append(el("strong", "", [item.cycle, kind].filter(Boolean).join(" · ")));
       row.append(el("p", "", displayDeadline(item)));
       if (item.tentative) row.append(el("span", "pill tentative", "Tentative"), " ");
@@ -274,9 +291,7 @@ function initialize(config) {
   for (const person of catalog.researchers) {
     const card = el("article", "researcher-card");
     const initials = person.name.split(" ").map((part) => part[0]).join("");
-    const count = papers.filter((paper) => paper.people.includes(person.id)).length;
     card.append(el("span", `group-chip group-chip-${person.id}`, initials), el("h3", "", `Dr. ${person.name}`),
-      el("p", "", `${count} ${count === 1 ? "publication" : "publications"} in tracked venues`),
       link("Google Scholar ↗", person.scholar));
     elements.researchers.append(card);
   }

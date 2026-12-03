@@ -21,10 +21,13 @@ PAPER = re.compile(r"\b(?:paper\s+submissions?(?:\s+(?:deadline|due))?|"
                    r"complete paper submissions?|(?:deadline|due date)\s+for\s+(?:full\s+)?papers?|"
                    r"(?:call for )?technical papers?\s+deadline|"
                    r"(?:full |regular )?papers?\s+(?:due|deadline))\b", re.I)
-REGISTRATION = re.compile(r"\b(?:(?:abstract|paper|mandatory|title)\s+registration|"
-                          r"abstract\s+(?:deadline|submissions?(?:\s+(?:deadline|due))?|due))\b", re.I)
-CYCLE = re.compile(r"^\s*(?:(?:Cycle|Round|Issue|Deadline)\s*[1-9]\d?|"
-                   r"(?:Spring|Summer|Fall|Autumn|Winter)(?: (?:Cycle|Deadline))?)\s*[:.–-]?\s*$", re.I)
+ABSTRACT = re.compile(r"\babstract\s+(?:registrations?|submissions?|deadline|due)\b|"
+                      r"\bregistration\s*\([^)]*\babstract\b", re.I)
+REGISTRATION = re.compile(r"\b(?:paper|mandatory|title)\s+registration\b", re.I)
+WORKSHOP_HEADING = re.compile(r"^workshop papers\s*:?$", re.I)
+CYCLE = re.compile(r"^((?:Cycle|Round|Issue|Deadline)\s*[1-9]\d?|"
+                   r"(?:Spring|Summer|Fall|Autumn|Winter)(?: (?:Cycle|Deadline))?)"
+                   r"(?: Deadline)?\s*[:.–-]?$", re.I)
 MONTH = r"(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:t(?:ember)?)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)"
 DATE = re.compile(
     rf"\b(?:(?P<iso>20\d{{2}}-\d{{2}}-\d{{2}})|"
@@ -221,18 +224,24 @@ def add_time(item, text):
                 at=instant.isoformat())
 
 
-def extract_deadlines(page, url):
+def extract_deadlines(page, url, venue_kind="conference"):
     dates = []
     cycle = ""
     general = ""
+    workshop_section = False
     for i, row in enumerate(page.rows):
-        if CYCLE.fullmatch(row):
-            cycle = row.strip(" :.–-").title()
-        if re.search(r"\b(?:all (?:the )?deadlines|important (?:dates|information)|all submissions must be received)\b", row, re.I) and ZONE.search(row):
-            general = row
-        if len(row) > 180 or EXCLUDED_TRACK.search(row):
+        if heading := CYCLE.fullmatch(row):
+            cycle = heading[1].title()
+            workshop_section = False
+        if venue_kind != "workshop" and WORKSHOP_HEADING.fullmatch(row):
+            workshop_section = True
+        if re.search(r"\b(?:all (?:the )?deadlines|important (?:dates|information)|all submissions must be received)\b", row, re.I):
+            workshop_section = False
+            if ZONE.search(row):
+                general = row
+        if workshop_section or len(row) > 180 or EXCLUDED_TRACK.search(row):
             continue
-        kind = "registration" if REGISTRATION.search(row) else "paper" if PAPER.search(row) else None
+        kind = "abstract" if ABSTRACT.search(row) else "registration" if REGISTRATION.search(row) else "paper" if PAPER.search(row) else None
         if not kind:
             continue
         text = row
@@ -343,6 +352,7 @@ def discover(venue):
     seen = set()
     source_failures = 0
     best = []
+    best_score = (0, 0)
     best_source = None
     metadata = {}
     for candidate in candidates:
@@ -355,7 +365,7 @@ def discover(venue):
             found_metadata = event_metadata(page.structured) or event_range(page)
             for key, value in found_metadata.items():
                 metadata.setdefault(key, value)
-            rows = extract_deadlines(page, url)
+            rows = extract_deadlines(page, url, venue.get("kind", "conference"))
         except (ValueError, OSError, http.client.HTTPException, LookupError, RecursionError) as exc:
             source_failures += 1
             print(f"Website could not be read for {venue['id']}: {type(exc).__name__}")
@@ -366,10 +376,9 @@ def discover(venue):
                 metadata.setdefault("edition", int(editions.pop()))
         if candidate == venue["url"] and not venue.get("cfp"):
             candidates.extend(linked_cfps(page, url))
-        count = sum(row["kind"] == "paper" for row in rows)
-        best_count = sum(row["kind"] == "paper" for row in best)
-        if count > best_count or (count and count == best_count and best_source == venue["url"]):
-            best, best_source = rows, url
+        score = (sum(row["kind"] == "paper" for row in rows), sum(row["kind"] == "abstract" for row in rows))
+        if score > best_score or (any(score) and score == best_score and best_source == venue["url"]):
+            best, best_source, best_score = rows, url, score
     if best_source and best_source != venue["url"]:
         venue.setdefault("cfp", best_source)
     for key, value in metadata.items():
@@ -378,6 +387,12 @@ def discover(venue):
     known = {(row["kind"], row["cycle"]): row for row in original}
     for row in best:
         key = (row["kind"], row["cycle"])
+        if row["kind"] == "abstract":
+            registration_key = ("registration", row["cycle"])
+            registration = known.get(registration_key)
+            if registration and registration["date"] == row["date"]:
+                known.pop(registration_key)
+                known.setdefault(key, {**registration, "kind": "abstract"})
         same_day = next((existing for existing in original if existing["kind"] == row["kind"]
                          and existing["date"] == row["date"]), None)
         old = known.get(key) or same_day

@@ -4,6 +4,8 @@ Venue Watch tracks conferences, workshops, journals, submission deadlines, and g
 
 Each venue displays one latest publication per researcher. Publication year determines recency. For tied years, the alphabetically first title appears.
 
+Venue cards show separate abstract deadlines when available. Page limits for initial submissions are maintained in the catalog under \`pageLimit\`, with the number of pages, an optional note about what counts, and a link to the official guidelines.
+
 ## Add a venue
 
 Choose **Add venue**, enter the name and official website, and select a venue type and research area. Then create the prefilled GitHub issue. A GitHub account with write access to this repository can submit to the shared catalog. The optional abbreviation helps match publications.

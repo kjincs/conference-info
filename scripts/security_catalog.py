@@ -141,6 +141,7 @@ def merge_reference(catalog, rows):
                     old.pop(field, None)
             if not same_edition:
                 old.pop("cfp", None)
+                old.pop("pageLimit", None)
             old["deadlines"] = merge_deadlines(local_deadlines, item["deadlines"])
             old["referenceOwned"] = True
         else:

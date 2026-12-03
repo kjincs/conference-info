@@ -405,10 +405,16 @@ def validate(catalog):
             if venue.get(field):
                 web_url(venue[field])
         for deadline in venue["deadlines"]:
+            assert deadline["kind"] in {"abstract", "paper", "registration"}, deadline
             datetime.fromisoformat(deadline["date"])
             if deadline.get("at"):
                 assert datetime.fromisoformat(deadline["at"]).utcoffset() is not None, deadline
             web_url(deadline["source"])
+        if "pageLimit" in venue:
+            limit = venue["pageLimit"]
+            assert type(limit["pages"]) is int and limit["pages"] > 0, limit
+            assert isinstance(limit.get("note", ""), str), limit
+            web_url(limit["source"])
         for paper in venue["publications"]:
             assert paper["people"] and set(paper["people"]) <= researchers, paper["title"]
             web_url(paper["url"])

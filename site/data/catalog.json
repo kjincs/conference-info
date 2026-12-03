@@ -102,7 +102,12 @@
         "conf/vehiclesec"
       ],
       "discovery": "found",
-      "referenceKey": "vehiclesec"
+      "referenceKey": "vehiclesec",
+      "pageLimit": {
+        "pages": 13,
+        "note": "regular papers, excluding references and appendices",
+        "source": "https://www.usenix.org/conference/vehiclesec27/call-for-papers"
+      }
     },
     {
       "id": "usenix-security",
@@ -113,7 +118,7 @@
       "url": "https://www.usenix.org/conference/usenixsecurity27",
       "deadlines": [
         {
-          "kind": "registration",
+          "kind": "abstract",
           "cycle": "Cycle 1",
           "date": "2026-08-18",
           "source": "https://www.usenix.org/conference/usenixsecurity27/call-for-papers",
@@ -133,7 +138,7 @@
           "at": "2026-08-25T23:59:00-12:00"
         },
         {
-          "kind": "registration",
+          "kind": "abstract",
           "cycle": "Cycle 2",
           "date": "2027-01-19",
           "source": "https://www.usenix.org/conference/usenixsecurity27/call-for-papers",
@@ -162,7 +167,12 @@
         "conf/uss"
       ],
       "discovery": "found",
-      "referenceKey": "usenix-security"
+      "referenceKey": "usenix-security",
+      "pageLimit": {
+        "pages": 13,
+        "note": "main text, excluding references and appendices",
+        "source": "https://www.usenix.org/conference/usenixsecurity27/call-for-papers"
+      }
     },
     {
       "id": "securecomm",
@@ -320,7 +330,12 @@
         "conf/sais"
       ],
       "discovery": "found",
-      "referenceKey": "sais"
+      "referenceKey": "sais",
+      "pageLimit": {
+        "pages": 13,
+        "note": "main text, 30 pages total with references and appendices",
+        "source": "https://www.usenix.org/conference/sais27/call-for-papers"
+      }
     },
     {
       "id": "pets",
@@ -397,7 +412,12 @@
       ],
       "discovery": "found",
       "cfp": "https://petsymposium.org/cfp27.php",
-      "referenceKey": "pets"
+      "referenceKey": "pets",
+      "pageLimit": {
+        "pages": 12,
+        "note": "main text",
+        "source": "https://petsymposium.org/authors-2027.php"
+      }
     },
     {
       "id": "acm-ccs",
@@ -438,7 +458,12 @@
         "conf/ccs"
       ],
       "discovery": "found",
-      "referenceKey": "ccs"
+      "referenceKey": "ccs",
+      "pageLimit": {
+        "pages": 12,
+        "note": "excluding references, appendices, and supplementary material",
+        "source": "https://www.sigsac.org/ccs/CCS2027/cfp.html"
+      }
     },
     {
       "id": "ieee-sp",
@@ -449,7 +474,7 @@
       "url": "https://sp2027.ieee-security.org/",
       "deadlines": [
         {
-          "kind": "registration",
+          "kind": "abstract",
           "cycle": "Cycle 1",
           "date": "2026-06-04",
           "source": "https://sp2027.ieee-security.org/cfpapers.html",
@@ -469,7 +494,7 @@
           "at": "2026-06-11T23:59:59-12:00"
         },
         {
-          "kind": "registration",
+          "kind": "abstract",
           "cycle": "Cycle 2",
           "date": "2026-11-10",
           "source": "https://sp2027.ieee-security.org/cfpapers.html",
@@ -498,7 +523,12 @@
         "conf/sp"
       ],
       "discovery": "found",
-      "referenceKey": "s-p-oakland"
+      "referenceKey": "s-p-oakland",
+      "pageLimit": {
+        "pages": 13,
+        "note": "main text, 18 pages total with references and appendices for regular papers",
+        "source": "https://sp2027.ieee-security.org/cfpapers.html"
+      }
     },
     {
       "id": "ndss",
@@ -538,7 +568,12 @@
         "conf/ndss"
       ],
       "discovery": "found",
-      "referenceKey": "ndss"
+      "referenceKey": "ndss",
+      "pageLimit": {
+        "pages": 13,
+        "note": "excluding ethics considerations, references, and appendices",
+        "source": "https://www.ndss-symposium.org/ndss2027/submissions/call-for-papers/"
+      }
     },
     {
       "id": "ieee-dmc",
@@ -736,7 +771,12 @@
       "referenceKey": "pst",
       "series": [
         "conf/pst"
-      ]
+      ],
+      "pageLimit": {
+        "pages": 10,
+        "note": "regular papers, including references and appendices, with up to 2 extra pages for a fee",
+        "source": "https://pstnet.ca/pst2027/callforpapers.html"
+      }
     },
     {
       "id": "sec-esorics",
@@ -838,7 +878,12 @@
         "conf/asiaccs"
       ],
       "start": "2027-07-12",
-      "end": "2027-07-16"
+      "end": "2027-07-16",
+      "pageLimit": {
+        "pages": 12,
+        "note": "main text, plus up to 10 pages for references and appendices",
+        "source": "https://asiaccs2027.cityu.edu.mo/call-for-papers/index.html"
+      }
     },
     {
       "id": "sec-euro-s-p",
@@ -1049,7 +1094,12 @@
         "conf/sec"
       ],
       "start": "2027-06-14",
-      "end": "2027-06-16"
+      "end": "2027-06-16",
+      "pageLimit": {
+        "pages": 14,
+        "note": "including references and appendices",
+        "source": "https://ifipsec.org/cfp.html"
+      }
     },
     {
       "id": "sec-isc",
@@ -2163,6 +2213,13 @@
       "edition": 2027,
       "deadlines": [
         {
+          "kind": "abstract",
+          "cycle": "Cycle 1",
+          "date": "2026-12-03",
+          "source": "https://www.dimva.org/dimva2027/",
+          "verified": true
+        },
+        {
           "kind": "paper",
           "cycle": "Cycle 1",
           "date": "2026-12-10",
@@ -2171,6 +2228,13 @@
           "at": "2026-12-10T23:59:00-12:00",
           "source": "https://sec-deadlines.github.io/",
           "origin": "sec-deadlines"
+        },
+        {
+          "kind": "abstract",
+          "cycle": "Cycle 2",
+          "date": "2027-02-11",
+          "source": "https://www.dimva.org/dimva2027/",
+          "verified": true
         },
         {
           "kind": "paper",
@@ -2189,7 +2253,12 @@
         "conf/dimva"
       ],
       "start": "2027-06-30",
-      "end": "2027-07-02"
+      "end": "2027-07-02",
+      "pageLimit": {
+        "pages": 18,
+        "note": "main text, 25 pages total with up to 5 for references and 2 for appendices",
+        "source": "https://www.dimva.org/dimva2027/"
+      }
     },
     {
       "id": "sec-sacmat",
@@ -2554,6 +2623,13 @@
       "edition": 2027,
       "deadlines": [
         {
+          "kind": "abstract",
+          "cycle": "Cycle 1",
+          "date": "2026-11-10",
+          "source": "https://conferences.sigcomm.org/imc/2027/cfp/",
+          "verified": true
+        },
+        {
           "kind": "paper",
           "cycle": "Cycle 1",
           "date": "2026-11-17",
@@ -2562,6 +2638,13 @@
           "at": "2026-11-17T23:59:00-12:00",
           "source": "https://sec-deadlines.github.io/",
           "origin": "sec-deadlines"
+        },
+        {
+          "kind": "abstract",
+          "cycle": "Cycle 2",
+          "date": "2027-03-31",
+          "source": "https://conferences.sigcomm.org/imc/2027/cfp/",
+          "verified": true
         },
         {
           "kind": "paper",
@@ -2580,7 +2663,12 @@
         "conf/imc"
       ],
       "start": "2027-10-25",
-      "end": "2027-10-29"
+      "end": "2027-10-29",
+      "pageLimit": {
+        "pages": 13,
+        "note": "full papers, excluding references and appendices",
+        "source": "https://conferences.sigcomm.org/imc/2027/cfp/"
+      }
     },
     {
       "id": "sec-host",
@@ -4546,7 +4634,12 @@
       "end": "2027-08-10",
       "series": [
         "conf/woot"
-      ]
+      ],
+      "pageLimit": {
+        "pages": 13,
+        "note": "excluding references and appendices",
+        "source": "https://www.usenix.org/conference/woot27/call-for-papers"
+      }
     },
     {
       "id": "sec-safethings",
@@ -7094,7 +7187,12 @@
       ],
       "relatedAreas": [
         "power-systems"
-      ]
+      ],
+      "pageLimit": {
+        "pages": 10,
+        "note": "initial submission",
+        "source": "https://ieee-pes.org/publications/transactions-on-smart-grid/"
+      }
     },
     {
       "id": "ieee-tpwrs",
@@ -7107,7 +7205,12 @@
       "url": "https://ieee-pes.org/publications/transactions-on-power-systems/",
       "series": [
         "journals/tpwrs"
-      ]
+      ],
+      "pageLimit": {
+        "pages": 10,
+        "note": "initial submission",
+        "source": "https://ieee-pes.org/publications/transactions-on-power-systems/"
+      }
     },
     {
       "id": "applied-energy",
@@ -7988,7 +8091,7 @@
         {
           "date": "2027-01-06",
           "cycle": "",
-          "kind": "registration",
+          "kind": "abstract",
           "source": "https://icdcs2027.icdcs.org/calls/call-for-research-papers/",
           "verified": true
         },
@@ -8028,7 +8131,12 @@
       ],
       "edition": 2027,
       "cfp": "https://icdcs2027.icdcs.org/calls/call-for-research-papers/",
-      "discovery": "found"
+      "discovery": "found",
+      "pageLimit": {
+        "pages": 11,
+        "note": "including references, appendices, and AI use disclosure",
+        "source": "https://icdcs2027.icdcs.org/calls/call-for-research-papers/"
+      }
     },
     {
       "id": "icccn",
@@ -8038,22 +8146,24 @@
       "area": "systems-networking",
       "deadlines": [
         {
-          "kind": "registration",
+          "kind": "abstract",
           "cycle": "",
           "date": "2027-02-12",
           "source": "https://www.icccn.org/icccn27/call-for-papers/index.html",
           "time": "23:59",
           "zone": "AoE",
-          "at": "2027-02-12T23:59:00-12:00"
+          "at": "2027-02-12T23:59:00-12:00",
+          "verified": true
         },
         {
           "kind": "paper",
           "cycle": "",
-          "date": "2027-03-07",
+          "date": "2027-02-19",
           "source": "https://www.icccn.org/icccn27/call-for-papers/index.html",
           "time": "23:59",
           "zone": "AoE",
-          "at": "2027-03-07T23:59:00-12:00"
+          "at": "2027-02-19T23:59:00-12:00",
+          "verified": true
         }
       ],
       "publications": [
@@ -8084,7 +8194,12 @@
       ],
       "edition": 2027,
       "cfp": "https://www.icccn.org/icccn27/call-for-papers/index.html",
-      "discovery": "found"
+      "discovery": "found",
+      "pageLimit": {
+        "pages": 9,
+        "note": "main conference papers, including figures, tables, and references",
+        "source": "https://www.icccn.org/icccn27/call-for-papers/index.html"
+      }
     },
     {
       "id": "iotdi",
@@ -8130,10 +8245,11 @@
       "area": "systems-networking",
       "deadlines": [
         {
-          "kind": "registration",
+          "kind": "abstract",
           "cycle": "",
           "date": "2027-04-09",
-          "source": "https://conf.researchr.org/track/issre-2027/issre-2027-papers"
+          "source": "https://conf.researchr.org/track/issre-2027/issre-2027-papers",
+          "verified": true
         },
         {
           "kind": "paper",
@@ -8152,7 +8268,12 @@
       ],
       "edition": 2027,
       "cfp": "https://conf.researchr.org/track/issre-2027/issre-2027-papers",
-      "discovery": "found"
+      "discovery": "found",
+      "pageLimit": {
+        "pages": 12,
+        "note": "research papers and practical experience reports, including references",
+        "source": "https://conf.researchr.org/track/issre-2027/issre-2027-papers"
+      }
     },
     {
       "id": "ladc",
