@@ -9,8 +9,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css">
-  <script src="./app.js" type="module"></script>
+  <link rel="stylesheet" href="./styles.css?v=2">
+  <script src="./app.js?v=2" type="module"></script>
 </head>
 <body>
   <a class="skip" href="#conferences">Skip to venues</a>
@@ -57,6 +57,11 @@
           <option value="conference">Conferences</option>
           <option value="workshop">Workshops</option>
           <option value="journal">Journals</option>
+        </select>
+        <select id="location" aria-label="Location">
+          <option value="">All locations</option>
+          <option value="us">US</option>
+          <option value="non-us">Non-US</option>
         </select>
         <select id="person" aria-label="Researcher"><option value="">All researchers</option></select>
       </div>

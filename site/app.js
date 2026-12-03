@@ -1,7 +1,8 @@
 const $ = (selector) => document.querySelector(selector);
 const elements = {
   venueList: $("#venue-list"), researchers: $("#researcher-list"), search: $("#search"),
-  area: $("#area"), kind: $("#kind"), person: $("#person"), zone: $("#timezone"), results: $("#results"),
+  area: $("#area"), kind: $("#kind"), location: $("#location"), person: $("#person"),
+  zone: $("#timezone"), results: $("#results"),
   more: $("#more-venues"),
   dialog: $("#submission"), form: $("#submission-form"), formHelp: $("#submission-help"),
   formError: $("#form-error"),
@@ -12,6 +13,18 @@ let statusFilter = "all";
 let lastDeadlineState;
 const labels = { upcoming: "Upcoming", journal: "Journal submissions", unannounced: "Awaiting dates", closed: "Closed" };
 const kinds = { conference: "Conference", workshop: "Workshop", journal: "Journal" };
+const usCountry = /^(?:u\.?s\.?(?:a\.?)?|united states(?: of america)?)$/;
+// These region names and abbreviations can identify a US venue when the country is omitted.
+const usRegions = new Set([
+  "alabama", "alaska", "arizona", "arkansas", "california", "colorado", "connecticut", "delaware",
+  "district of columbia", "florida", "hawaii", "idaho", "illinois", "indiana", "iowa", "kansas",
+  "kentucky", "louisiana", "maine", "maryland", "massachusetts", "michigan", "minnesota",
+  "mississippi", "missouri", "montana", "nebraska", "nevada", "new hampshire", "new jersey",
+  "new mexico", "new york", "north carolina", "north dakota", "ohio", "oklahoma", "oregon",
+  "pennsylvania", "rhode island", "south carolina", "south dakota", "tennessee", "texas", "utah",
+  "vermont", "virginia", "washington", "west virginia", "wisconsin", "wyoming",
+  ..."ak ct dc fl hi ia ks mi nd nj nm nv ny oh ok or ri tx ut vt wa wi wv wy".split(" "),
+]);
 const deadlineLabels = { paper: "Paper deadline", abstract: "Abstract deadline", registration: "Registration" };
 const statuses = Object.keys(labels);
 const dayMs = 86400000;
@@ -64,6 +77,15 @@ function displayEvent(venue) {
     month: "short", day: "numeric", year: "numeric", timeZone: "UTC",
   });
   return formatter.formatRange(new Date(venue.start), new Date(venue.end));
+}
+
+function locationRegion(location) {
+  const place = location?.trim().toLowerCase();
+  if (!place || /^(?:(?:online|virtual|remote)(?:[ -]only)?|tba|tbd|to be (?:announced|determined)|unknown|n\/?a)[.!]?$/.test(place)) {
+    return "";
+  }
+  const region = place.split(/\s*[,(]\s*/).at(-1).replace(/\)$/, "").trim();
+  return usCountry.test(region) || usRegions.has(region) ? "us" : "non-us";
 }
 
 function cutoff(deadline, upcoming) {
@@ -229,6 +251,7 @@ function renderVenue(venue, state, now) {
 function renderList() {
   const now = Date.now();
   const terms = elements.search.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+  const region = elements.location.value;
   const openDetails = new Set([...elements.venueList.querySelectorAll("details[open]")].map((item) =>
     `${item.closest("article").dataset.venue}/${item.className}`));
   const entries = catalog.venues.map((venue) => ({ venue, latest: latestPublications(venue), ...classify(venue, now) }));
@@ -241,6 +264,7 @@ function renderList() {
     return (statusFilter === "all" || status === statusFilter) &&
       (!elements.area.value || [venue.area, ...(venue.relatedAreas || [])].includes(elements.area.value)) &&
       (!elements.kind.value || elements.kind.value === (venue.kind || "conference")) &&
+      (!region || locationRegion(venue.location) === region) &&
       (!elements.person.value || latest.has(elements.person.value)) &&
       terms.every((term) => searchable.includes(term));
   });
@@ -295,7 +319,9 @@ function initialize(config) {
       link("Google Scholar ↗", person.scholar));
     elements.researchers.append(card);
   }
-  for (const selector of [elements.area, elements.kind, elements.person]) selector.addEventListener("change", resetList);
+  for (const selector of [elements.area, elements.kind, elements.location, elements.person]) {
+    selector.addEventListener("change", resetList);
+  }
   elements.zone.addEventListener("change", renderList);
   elements.search.addEventListener("input", resetList);
   elements.more.addEventListener("click", () => {
