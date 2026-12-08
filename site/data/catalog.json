@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-03",
+  "updatedAt": "2026-12-08",
   "repository": "kjincs/conference-info",
   "areas": [
     {
@@ -8039,7 +8039,7 @@
       "end": "2027-01-08",
       "edition": 2027,
       "location": "Hilton Waikoloa Village, Hawaii, USA",
-      "discovery": "pending"
+      "discovery": "unavailable"
     },
     {
       "id": "resilience-week",
@@ -8458,7 +8458,7 @@
       ],
       "edition": 2027,
       "cfp": "https://safecomp2027.hosted.york.ac.uk/call-for-papers/",
-      "discovery": "pending",
+      "discovery": "unavailable",
       "coreRank": {
         "grade": "B",
         "source": "https://portal.core.edu.au/conf-ranks/961/"
